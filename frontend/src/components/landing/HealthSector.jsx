@@ -1,8 +1,11 @@
 import Marquee from "react-fast-marquee";
 import { motion } from "framer-motion";
-import { Quote, Heart, Clock, Lock } from "lucide-react";
-import { IMAGES, MARQUEE_ITEMS } from "@/lib/siteData";
+import { ShieldCheck, Heart, Clock, Lock } from "lucide-react";
+import { MARQUEE_ITEMS } from "@/lib/siteData";
 import { Reveal } from "./Reveal";
+
+const SECTOR_IMAGE =
+  "https://images.unsplash.com/photo-1715313912893-6120d453fab2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtZWRpY2FsJTIwY2xpbmljJTIwaW50ZXJpb3IlMjBjYWxtJTIwZW1wdHl8ZW58MHx8fHwxNzg1ODQ4Nzg3fDA&ixlib=rb-4.1.0&q=85";
 
 const POINTS = [
   { icon: Heart, title: "Continuité des soins", body: "Vos outils restent disponibles, jour après jour, sans interruption qui perturbe vos consultations." },
@@ -24,23 +27,22 @@ export default function HealthSector() {
           >
             <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_40px_80px_-35px_rgba(11,61,143,0.5)]">
               <img
-                src={IMAGES.doctor}
-                alt="Professionnel de santé rassurant un patient"
+                src={SECTOR_IMAGE}
+                alt="Intérieur calme et lumineux d'un établissement de santé moderne"
                 className="h-[420px] sm:h-[520px] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-navy/30 via-transparent to-transparent" />
             </div>
 
-            <div className="absolute -bottom-6 -right-2 sm:right-6 max-w-[300px] rounded-2xl bg-white p-6 shadow-[0_25px_50px_-20px_rgba(11,61,143,0.4)] border border-slate-100" data-testid="health-testimonial">
-              <Quote className="h-7 w-7 text-azure/40" />
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-700 italic">
-                « Je ne pense plus jamais à l'informatique. Je sais qu'ils veillent, et ça change
-                tout dans mon quotidien. »
-              </p>
-              <div className="mt-4 text-sm">
-                <div className="font-semibold text-navy">Dr. praticien</div>
-                <div className="text-slate-400">Cabinet médical, Marrakech</div>
+            <div className="absolute -bottom-6 -right-2 sm:right-6 max-w-[320px] rounded-2xl bg-white p-6 shadow-[0_25px_50px_-20px_rgba(11,61,143,0.4)] border border-slate-100" data-testid="health-commitment">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure/10">
+                <ShieldCheck className="h-6 w-6 text-azure" strokeWidth={2} />
               </div>
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-slate-700">
+                Notre engagement : que vous n'ayez jamais à penser à la sécurité de vos systèmes.
+                On veille, vous vous concentrez sur vos patients.
+              </p>
+              <div className="mt-4 text-sm font-semibold text-navy">Infonexus Consulting</div>
             </div>
           </motion.div>
 

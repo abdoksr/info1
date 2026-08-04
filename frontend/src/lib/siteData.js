@@ -1,8 +1,9 @@
+import logoImg from "../assets/infonexus-logo.png";
+
 export const PHONE_DISPLAY = "+212 705 034 031";
 export const PHONE_TEL = "+212705034031";
 export const EMAIL_DISPLAY = "contact@infonexus.ma";
-export const LOGO_URL =
-  "https://customer-assets-0z36b82j.emergentagent.net/job_7499627b-8c6a-4945-ab55-c89dedc4df61/artifacts/b9m66wjz_Design%20sans%20titre%20%281%29.png";
+export const LOGO_URL = logoImg;
 
 export const NAV_LINKS = [
   { label: "Accueil", href: "#accueil" },
