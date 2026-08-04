@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import { initLenis } from "@/lib/lenis";
+import { LanguageProvider } from "@/lib/i18n";
 import Grain from "@/components/landing/Grain";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
@@ -20,20 +21,22 @@ function App() {
   }, []);
 
   return (
-    <div className="App relative bg-[#FDFDFD] text-ink antialiased">
-      <Grain />
-      <Header />
-      <main>
-        <Hero />
-        <WhyInfonexus />
-        <Solutions onSelectPack={setSelectedPack} />
-        <HealthSector />
-        <Process />
-        <Contact selectedPack={selectedPack} />
-      </main>
-      <Footer />
-      <Toaster position="top-center" richColors />
-    </div>
+    <LanguageProvider>
+      <div className="App relative bg-[#FDFDFD] text-ink antialiased">
+        <Grain />
+        <Header />
+        <main>
+          <Hero />
+          <WhyInfonexus />
+          <Solutions onSelectPack={setSelectedPack} />
+          <HealthSector />
+          <Process />
+          <Contact selectedPack={selectedPack} />
+        </main>
+        <Footer />
+        <Toaster position="top-center" richColors />
+      </div>
+    </LanguageProvider>
   );
 }
 

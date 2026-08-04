@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X } from "lucide-react";
-import { NAV_LINKS, PHONE_DISPLAY, PHONE_TEL, LOGO_URL } from "@/lib/siteData";
+import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, LOGO_URL } from "@/lib/siteData";
+import { useI18n, LanguageToggle } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,20 +44,21 @@ export default function Header() {
         </button>
 
         <div className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
+          {NAV_ITEMS.map((item) => (
             <button
-              key={link.href}
-              data-testid={`nav-${link.href.replace("#", "")}`}
-              onClick={() => handleNav(link.href)}
+              key={item.href}
+              data-testid={`nav-${item.href.replace("#", "")}`}
+              onClick={() => handleNav(item.href)}
               className="relative px-4 py-2 text-sm font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
             >
-              {link.label}
+              {t.nav[item.key]}
               <span className="absolute left-4 right-4 -bottom-0.5 h-px bg-azure scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
             </button>
           ))}
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
+          <LanguageToggle />
           <a
             data-testid="header-phone-link"
             href={`tel:${PHONE_TEL}`}
@@ -69,18 +72,21 @@ export default function Header() {
             onClick={() => handleNav("#contact")}
             className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(30,136,229,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,61,143,0.28)] transition-[transform,background-color,box-shadow] duration-300"
           >
-            Prendre rendez-vous
+            {t.common.appointment}
           </button>
         </div>
 
-        <button
-          data-testid="mobile-menu-toggle"
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full text-navy hover:bg-navy/5 transition-colors"
-          aria-label="Menu"
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="lg:hidden flex items-center gap-2">
+          <LanguageToggle />
+          <button
+            data-testid="mobile-menu-toggle"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex items-center justify-center h-11 w-11 rounded-full text-navy hover:bg-navy/5 transition-colors"
+            aria-label="Menu"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -94,14 +100,14 @@ export default function Header() {
             className="lg:hidden overflow-hidden bg-white/95 backdrop-blur-xl border-b border-black/5"
           >
             <div className="px-5 py-4 flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
+              {NAV_ITEMS.map((item) => (
                 <button
-                  key={link.href}
-                  data-testid={`mobile-nav-${link.href.replace("#", "")}`}
-                  onClick={() => handleNav(link.href)}
+                  key={item.href}
+                  data-testid={`mobile-nav-${item.href.replace("#", "")}`}
+                  onClick={() => handleNav(item.href)}
                   className="text-left px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-navy/5 hover:text-navy transition-colors"
                 >
-                  {link.label}
+                  {t.nav[item.key]}
                 </button>
               ))}
               <a
@@ -116,7 +122,7 @@ export default function Header() {
                 onClick={() => handleNav("#contact")}
                 className="rounded-full bg-azure px-5 py-3 text-base font-semibold text-white"
               >
-                Prendre rendez-vous
+                {t.common.appointment}
               </button>
             </div>
           </motion.div>

@@ -1,34 +1,34 @@
 import { motion } from "framer-motion";
 import { Check, ArrowRight, Sparkles } from "lucide-react";
-import { PACKS } from "@/lib/siteData";
+import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import { scrollToId } from "@/lib/lenis";
 
 export default function Solutions({ onSelectPack }) {
+  const { t } = useI18n();
   return (
     <section id="solutions" className="relative py-24 md:py-32 bg-[#F6F9FD]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <Reveal>
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-azure">
-              Nos solutions
+              {t.solutions.label}
             </span>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-4 font-display font-bold tracking-tight text-ink text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
-              Trois niveaux d'accompagnement, une seule promesse.
+              {t.solutions.heading}
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-5 text-base leading-relaxed text-slate-600">
-              Du suivi essentiel à la gouvernance complète : choisissez le niveau de sérénité qui
-              correspond à votre structure. On s'occupe du reste.
+              {t.solutions.paragraph}
             </p>
           </Reveal>
         </div>
 
         <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {PACKS.map((pack, i) => (
+          {t.solutions.packs.map((pack, i) => (
             <motion.div
               key={pack.name}
               initial={{ opacity: 0, y: 32 }}
@@ -44,7 +44,7 @@ export default function Solutions({ onSelectPack }) {
             >
               {pack.highlighted && (
                 <div className="absolute -top-3 left-8 inline-flex items-center gap-1.5 rounded-full bg-azure px-3 py-1 text-xs font-semibold text-white shadow-lg">
-                  <Sparkles className="h-3.5 w-3.5" /> Le plus choisi
+                  <Sparkles className="h-3.5 w-3.5" /> {t.solutions.popular}
                 </div>
               )}
               <h3
@@ -102,7 +102,7 @@ export default function Solutions({ onSelectPack }) {
                     : "bg-navy text-white hover:bg-azure"
                 }`}
               >
-                Demander un devis
+                {t.solutions.cta}
                 <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
               </button>
             </motion.div>

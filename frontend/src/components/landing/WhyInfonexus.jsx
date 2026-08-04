@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { REASONS } from "@/lib/siteData";
+import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 export default function WhyInfonexus() {
+  const { t } = useI18n();
   return (
     <section id="pourquoi" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -10,25 +11,23 @@ export default function WhyInfonexus() {
           <div className="lg:sticky lg:top-28 self-start">
             <Reveal>
               <span className="text-sm font-semibold uppercase tracking-[0.2em] text-azure">
-                Pourquoi Infonexus
+                {t.why.label}
               </span>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-4 font-display font-bold tracking-tight text-ink text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
-                La confiance se construit sur des gestes simples.
+                {t.why.heading}
               </h2>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-5 max-w-md text-base leading-relaxed text-slate-600">
-                Nous ne vendons pas de la peur. Nous offrons un partenaire fiable qui prend en
-                charge la sécurité de vos systèmes pour que vous puissiez vous consacrer à
-                l'essentiel : votre métier et vos patients.
+                {t.why.paragraph}
               </p>
             </Reveal>
           </div>
 
           <div className="space-y-2">
-            {REASONS.map((r, i) => (
+            {t.why.items.map((r, i) => (
               <motion.div
                 key={r.num}
                 initial={{ opacity: 0, y: 28 }}

@@ -2,13 +2,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Phone, ArrowRight, ShieldCheck, MapPin } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, IMAGES } from "@/lib/siteData";
+import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
-
-const LINES = [
-  [{ t: "Vous vous concentrez" }],
-  [{ t: "sur vos " }, { t: "patients.", accent: false }],
-  [{ t: "On s'occupe de la " }, { t: "sécurité.", accent: true }],
-];
 
 const container = {
   hidden: {},
@@ -24,6 +19,7 @@ const fadeUp = {
 };
 
 export default function Hero() {
+  const { t } = useI18n();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], [0, 90]);
@@ -48,7 +44,7 @@ export default function Hero() {
             data-testid="hero-badge"
           >
             <span className="h-2 w-2 rounded-full bg-azure animate-pulse" />
-            MSSP local · Marrakech
+            {t.hero.badge}
           </motion.div>
 
           <motion.h1
@@ -58,7 +54,7 @@ export default function Hero() {
             className="mt-6 font-display font-extrabold tracking-tight text-ink text-[2.6rem] leading-[1.04] sm:text-5xl lg:text-6xl"
             data-testid="hero-title"
           >
-            {LINES.map((line, i) => (
+            {t.hero.lines.map((line, i) => (
               <span key={i} className="block overflow-hidden py-[0.06em]">
                 <motion.span variants={lineVar} className="block">
                   {line.map((seg, j) => (
@@ -79,8 +75,7 @@ export default function Hero() {
             className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-600"
             data-testid="hero-subtitle"
           >
-            La cybersécurité discrète et fiable pour les professionnels de santé et les PME à
-            Marrakech. Sans jargon, sans stress — juste la tranquillité d'esprit.
+            {t.hero.subtitle}
           </motion.p>
 
           <motion.div
@@ -95,7 +90,7 @@ export default function Hero() {
               onClick={() => scrollToId("#contact")}
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(11,61,143,0.28)] hover:bg-azure hover:-translate-y-0.5 transition-[transform,background-color] duration-300"
             >
-              Prendre rendez-vous
+              {t.hero.ctaPrimary}
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
             </button>
             <button
@@ -103,7 +98,7 @@ export default function Hero() {
               onClick={() => scrollToId("#solutions")}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-navy/20 bg-white/50 px-7 py-3.5 text-sm font-semibold text-navy hover:border-navy hover:bg-white transition-[border-color,background-color] duration-300"
             >
-              Découvrir nos solutions
+              {t.hero.ctaSecondary}
             </button>
           </motion.div>
 
@@ -115,10 +110,10 @@ export default function Hero() {
             className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500"
           >
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-azure" strokeWidth={2.2} /> Surveillance continue
+              <ShieldCheck className="h-4 w-4 text-azure" strokeWidth={2.2} /> {t.hero.chipMonitoring}
             </span>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-azure" strokeWidth={2.2} /> Marrakech et environs
+              <MapPin className="h-4 w-4 text-azure" strokeWidth={2.2} /> {t.common.zone}
             </span>
             <a
               href={`tel:${PHONE_TEL}`}
@@ -158,7 +153,7 @@ export default function Hero() {
               </div>
               <div>
                 <div className="font-display text-lg font-bold text-navy leading-none">100%</div>
-                <div className="text-xs text-slate-500 mt-1">dédié à votre sérénité</div>
+                <div className="text-xs text-slate-500 mt-1">{t.hero.cardLabel}</div>
               </div>
             </div>
           </motion.div>

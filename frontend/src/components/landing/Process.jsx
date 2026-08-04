@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { STEPS } from "@/lib/siteData";
+import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 export default function Process() {
+  const { t } = useI18n();
   return (
     <section id="process" className="relative py-24 md:py-32 bg-navy overflow-hidden">
       <div
@@ -17,19 +18,19 @@ export default function Process() {
         <div className="max-w-2xl">
           <Reveal>
             <span className="text-sm font-semibold uppercase tracking-[0.2em] text-azure/90">
-              Comment ça se passe
+              {t.process.label}
             </span>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-4 font-display font-bold tracking-tight text-white text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
-              Un parcours simple, du premier appel au suivi.
+              {t.process.heading}
             </h2>
           </Reveal>
         </div>
 
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 relative">
           <div className="hidden lg:block absolute top-7 left-0 right-0 h-px bg-white/10" />
-          {STEPS.map((s, i) => (
+          {t.process.steps.map((s, i) => (
             <motion.div
               key={s.num}
               initial={{ opacity: 0, y: 28 }}

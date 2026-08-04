@@ -5,6 +5,14 @@ export const PHONE_TEL = "+212705034031";
 export const EMAIL_DISPLAY = "contact@infonexus.ma";
 export const LOGO_URL = logoImg;
 
+export const NAV_ITEMS = [
+  { key: "accueil", href: "#accueil" },
+  { key: "solutions", href: "#solutions" },
+  { key: "pourquoi", href: "#pourquoi" },
+  { key: "sante", href: "#sante" },
+  { key: "contact", href: "#contact" },
+];
+
 export const NAV_LINKS = [
   { label: "Accueil", href: "#accueil" },
   { label: "Nos solutions", href: "#solutions" },

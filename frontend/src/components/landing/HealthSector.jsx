@@ -1,19 +1,16 @@
 import Marquee from "react-fast-marquee";
 import { motion } from "framer-motion";
 import { ShieldCheck, Heart, Clock, Lock } from "lucide-react";
-import { MARQUEE_ITEMS } from "@/lib/siteData";
+import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 const SECTOR_IMAGE =
   "https://images.unsplash.com/photo-1715313912893-6120d453fab2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtZWRpY2FsJTIwY2xpbmljJTIwaW50ZXJpb3IlMjBjYWxtJTIwZW1wdHl8ZW58MHx8fHwxNzg1ODQ4Nzg3fDA&ixlib=rb-4.1.0&q=85";
 
-const POINTS = [
-  { icon: Heart, title: "Continuité des soins", body: "Vos outils restent disponibles, jour après jour, sans interruption qui perturbe vos consultations." },
-  { icon: Lock, title: "Confidentialité des dossiers", body: "Les données de vos patients sont protégées avec le plus grand soin, en toute discrétion." },
-  { icon: Clock, title: "Disponibilité permanente", body: "Une veille continue de vos systèmes pour que rien ne s'arrête au mauvais moment." },
-];
+const ICONS = [Heart, Lock, Clock];
 
 export default function HealthSector() {
+  const { t } = useI18n();
   return (
     <section id="sante" className="relative py-24 md:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -39,33 +36,33 @@ export default function HealthSector() {
                 <ShieldCheck className="h-6 w-6 text-azure" strokeWidth={2} />
               </div>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-slate-700">
-                Notre engagement : que vous n'ayez jamais à penser à la sécurité de vos systèmes.
-                On veille, vous vous concentrez sur vos patients.
+                {t.health.commitment}
               </p>
-              <div className="mt-4 text-sm font-semibold text-navy">Infonexus Consulting</div>
+              <div className="mt-4 text-sm font-semibold text-navy">{t.health.signature}</div>
             </div>
           </motion.div>
 
           <div className="order-1 lg:order-2">
             <Reveal>
               <span className="text-sm font-semibold uppercase tracking-[0.2em] text-azure">
-                Secteur santé
+                {t.health.label}
               </span>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-4 font-display font-bold tracking-tight text-ink text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
-                Pensé pour le quotidien des cliniques et cabinets.
+                {t.health.heading}
               </h2>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-5 text-base leading-relaxed text-slate-600 max-w-lg">
-                Les établissements de santé ont des exigences particulières. Nous les avons faites
-                nôtres, avec une approche calme et attentive, adaptée à la réalité du terrain.
+                {t.health.paragraph}
               </p>
             </Reveal>
 
             <div className="mt-8 space-y-5">
-              {POINTS.map((p, i) => (
+              {t.health.points.map((p, i) => {
+                const Icon = ICONS[i];
+                return (
                 <motion.div
                   key={p.title}
                   initial={{ opacity: 0, y: 20 }}
@@ -76,7 +73,7 @@ export default function HealthSector() {
                   data-testid={`health-point-${i}`}
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-azure/10">
-                    <p.icon className="h-5 w-5 text-azure" strokeWidth={2} />
+                    <Icon className="h-5 w-5 text-azure" strokeWidth={2} />
                   </div>
                   <div>
                     <h3 className="font-display text-lg font-bold text-ink">{p.title}</h3>
@@ -85,7 +82,7 @@ export default function HealthSector() {
                     </p>
                   </div>
                 </motion.div>
-              ))}
+              );})}
             </div>
           </div>
         </div>
@@ -93,7 +90,7 @@ export default function HealthSector() {
 
       <div className="mt-20 md:mt-28 border-y border-slate-200 py-6">
         <Marquee gradient={false} speed={28} autoFill>
-          {MARQUEE_ITEMS.map((item) => (
+          {t.health.marquee.map((item) => (
             <div key={item} className="flex items-center" data-testid="marquee-item">
               <span className="mx-8 font-display text-2xl sm:text-3xl font-semibold text-slate-300">
                 {item}
