@@ -1,0 +1,154 @@
+{
+  "project_context": {
+    "name": "Infonexus Consulting",
+    "description": "Professional one-page website for an MSSP in Marrakech, Morocco, targeting clinics, medical practices, and SMEs. The goal is to convey peace of mind, trust, and professional cybersecurity without fear-mongering.",
+    "theme_preference": "light",
+    "vibe": "Reassuring, institutional, human B2B with premium Awwwards-level kinetic craft."
+  },
+  "colors": {
+    "primary": "#0B3D8F",
+    "secondary": "#1E88E5",
+    "background": "#FDFDFD",
+    "surface": "#FFFFFF",
+    "surface_glass": "rgba(255, 255, 255, 0.75)",
+    "text_primary": "#0F172A",
+    "text_secondary": "#475569",
+    "border_subtle": "rgba(11, 61, 143, 0.08)",
+    "accent_subtle": "#EFF6FF",
+    "forbidden_colors": ["#FF0000", "#7351B7", "aggressive tech gradients"]
+  },
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "Plus Jakarta Sans",
+    "rules": [
+      "DO NOT use Inter for headings. Use Manrope for a sleek, modern, yet human feel.",
+      "Headings should have tight letter-spacing (tracking-tight or tracking-tighter).",
+      "Maximum heading size should not exceed text-6xl on desktop, using fluid clamp techniques.",
+      "Never center-align paragraphs; left-align dense text for readability."
+    ]
+  },
+  "visual_enhancers": {
+    "motion": [
+      "Kinetic Hero: Signature on-load masked line-by-line reveal using Framer Motion (staggered overflow-hidden containers).",
+      "Smooth Scrolling: Integrate Lenis for premium, weighty scroll momentum.",
+      "Editorial Marquee: One very slow-moving marquee (react-fast-marquee) with medical sector keywords ('Cliniques • Cabinets Médicaux • PME • Laboratoires').",
+      "Scroll Reveals: Subtle opacity and slight vertical translations (e.g., y: 20 -> 0) on scroll using Framer Motion."
+    ],
+    "photography": [
+      "Real photography treated deliberately with clipped frames (e.g., rounded-2xl with subtle 1px inner border).",
+      "Avoid pure white backgrounds on images; blend them organically or frame them explicitly.",
+      "No hacker imagery, no red alerts. Focus on calm professionals and secure networks."
+    ],
+    "textures": [
+      "Implement a subtle grain/noise overlay across the site to kill 'digital flatness'.",
+      "Use optical clarity glassmorphism (backdrop-blur-xl + saturate-150 + 1px white border) for sticky elements like the header."
+    ]
+  },
+  "layouts": {
+    "spacing": "Generous Spacing Philosophy. Use py-24 or py-32 for section padding. gap-8 or gap-12 for grids.",
+    "grids": "Use The Bento Grid Protocol (asymmetrical). Avoid equal Bootstrap-style columns where possible. Play with span-2 and span-1 combinations.",
+    "alignment": "Prioritize optical alignment over strict geometric alignment. Use tension and asymmetry."
+  },
+  "sections": [
+    {
+      "name": "Header",
+      "features": [
+        "Logo: Stylized 3D blue hexagon forming an 'N' (mocked via SVG/Lucide icon + text).",
+        "Navigation: Accueil, Nos solutions, Pourquoi Infonexus, Secteur santé, Contact.",
+        "CTAs: 'Prendre rendez-vous' button + Phone number (+212 705 034 031) with click-to-call link (tel:).",
+        "Style: Sticky, Crystal Glassmorphism (backdrop-blur-xl bg-white/70 border-b border-black/5). Links visible on desktop."
+      ]
+    },
+    {
+      "name": "Hero",
+      "features": [
+        "Headline: 'Vous vous concentrez sur vos patients. On s'occupe de la sécurité.' (Masked line-by-line kinetic reveal).",
+        "Subheadline: 'La cybersécurité invisible et infaillible pour les professionnels de santé et PME à Marrakech.'",
+        "CTAs: 2 buttons (Primary: Prendre rendez-vous, Secondary: Découvrir nos solutions).",
+        "Background: Subtle abstract calm blue network pattern (opacity-10) or a clean, highly structured layout with an offset framed image."
+      ]
+    },
+    {
+      "name": "Pourquoi Infonexus",
+      "features": [
+        "Style: Numbered manifesto chapters (01, 02, 03) forming trust arguments.",
+        "Arguments: 'Expertise Médicale', 'Tranquillité Totale', 'Accompagnement Local'.",
+        "Layout: Asymmetric layout with plenty of negative space. Large chapter numbers (text-5xl text-blue-100) behind or beside the text."
+      ]
+    },
+    {
+      "name": "Nos Solutions",
+      "features": [
+        "Packs: 'Protection Essentielle', 'Sécurité Managée', 'RSSI Externalisé'.",
+        "Style: Cardless or very subtle 1px border cards. Hover state brings a subtle layered shadow and shifts the border tint towards the primary blue.",
+        "Layout: 3-column grid (md:grid-cols-3) with tight internal spacing but generous padding around the section."
+      ]
+    },
+    {
+      "name": "Secteur Santé",
+      "features": [
+        "Focus: Dedicated block for clinics and medical practices.",
+        "Visual: High-end doctor/patient image in a clipped frame with spotlight styling.",
+        "Component: Slow Editorial Marquee passing behind or below the image.",
+        "Content: Mini testimonial or trust quote."
+      ]
+    },
+    {
+      "name": "Comment ça se passe",
+      "features": [
+        "Layout: Scrollytelling or sticky side column with scrolling steps.",
+        "Steps: 3-4 clear steps (e.g., Audit, Déploiement Invisible, Monitoring 24/7).",
+        "Visuals: Clean typography, connecting lines or progress indicators."
+      ]
+    },
+    {
+      "name": "Contact & Footer",
+      "features": [
+        "Form: Fields for Nom, Établissement, Téléphone, Message. Clean Shadcn inputs.",
+        "CTA: Click-to-call prominent block.",
+        "Footer: Minimalist, clear hierarchy, dark or contrasting background (e.g., #0B3D8F) to ground the page."
+      ]
+    }
+  ],
+  "components": {
+    "button": "Pill-shaped or rounded-lg with clear hover states (slight lift, shadow). Primary button in #1E88E5, Secondary in transparent with #0B3D8F border.",
+    "cards": "Avoid standard dropshadow box cards. Use flat surfaces with 1px borders, or soft Neumorphic touches where appropriate."
+  },
+  "images": [
+    {
+      "url": "https://images.unsplash.com/photo-1581056771107-24ca5f033842?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjB0YWxraW5nJTIwdG8lMjBwYXRpZW50JTIwcmVhc3N1cmluZ3xlbnwwfHx8fDE3ODU4NDY5NjJ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Doctor reassuring patient with tablet. High-end, clean.",
+      "placement": "Secteur Santé section"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGNhbG0lMjBibHVlJTIwbmV0d29yayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1ODQ2OTYyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract calm blue network background.",
+      "placement": "Hero background (low opacity) or decorative texture."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1777269749032-d8d458ae594d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjbGluaWMlMjBpbnRlcmlvciUyMGNhbG18ZW58MHx8fHwxNzg1ODQ2OTYxfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Clean, bright, modern medical corridor.",
+      "placement": "Pourquoi Infonexus or background overlay element."
+    }
+  ],
+  "accessibility_and_testing": {
+    "contrast": "Ensure minimum 4.5:1 text contrast. White text on primary blue is acceptable. Blue text on white is perfect.",
+    "testing": "All interactive elements MUST include data-testid attribute (e.g., data-testid='contact-submit-button')."
+  },
+  "instructions_to_main_agent": [
+    "Install framer-motion, lenis, react-fast-marquee, and lucide-react.",
+    "Use pure HTML + Tailwind for structural layouts to ensure maximum creative freedom. Use Shadcn ONLY for interactive logical components (Forms, Inputs, Select).",
+    "For the Kinetic Hero, map over the words/lines of the headline, wrap each in an overflow-hidden span, and use framer-motion to translate them from y: 100% to y: 0.",
+    "Do NOT use pure #000000. Use text-slate-900 or the defined #0F172A.",
+    "Ensure the contact form click-to-call link works via standard <a href='tel:...'> tags.",
+    "Build as a single page app (.js/.jsx format since .tsx is not strictly required per instructions, or standard React approach) with anchor links matching the nav items (e.g., href='#solutions')."
+  ],
+  "universal_guidelines_for_main_agent": [
+    "You tend to converge toward generic outputs. Break the mold: use asymmetrical bento grids, overlapping elements, and generous negative space.",
+    "Do not apply global 'transition: all' in CSS. Target transitions explicitly.",
+    "Do not center align the App container.",
+    "Every interaction needs micro-animations (hover lifts, border color shifts).",
+    "NEVER use placeholder imagery (via.placeholder.com). Use the provided Unsplash URLs.",
+    "Ensure the hero feels weighty and intentional, balancing Awwwards aesthetics with medical trustworthiness."
+  ]
+}
