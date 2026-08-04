@@ -4,6 +4,7 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import html
 import httpx
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
@@ -54,22 +55,27 @@ class StatusCheckCreate(BaseModel):
 
 
 class ContactSubmission(BaseModel):
-    nom: str = Field(..., min_length=1)
-    etablissement: Optional[str] = ""
-    telephone: str = Field(..., min_length=1)
-    message: Optional[str] = ""
-    pack: Optional[str] = ""
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    nom: str = Field(..., min_length=1, max_length=120)
+    etablissement: Optional[str] = Field("", max_length=160)
+    telephone: str = Field(..., min_length=1, max_length=40)
+    message: Optional[str] = Field("", max_length=3000)
+    pack: Optional[str] = Field("", max_length=120)
 
 
 def build_contact_email_html(data: ContactSubmission) -> str:
+    nom = html.escape(data.nom)
+    etablissement = html.escape(data.etablissement or "—")
+    telephone = html.escape(data.telephone)
     pack_row = ""
     if data.pack:
         pack_row = f"""
             <tr>
               <td style="padding:8px 0;color:#475569;font-size:14px;width:150px;">Pack concerné</td>
-              <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;">{data.pack}</td>
+              <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;">{html.escape(data.pack)}</td>
             </tr>"""
-    message = (data.message or "—").replace("\n", "<br/>")
+    message = html.escape(data.message or "—").replace("\n", "<br/>")
     return f"""
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F7FB;padding:32px 0;font-family:Arial,Helvetica,sans-serif;">
       <tr><td align="center">
@@ -82,15 +88,15 @@ def build_contact_email_html(data: ContactSubmission) -> str:
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td style="padding:8px 0;color:#475569;font-size:14px;width:150px;">Nom</td>
-                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;">{data.nom}</td>
+                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;">{nom}</td>
               </tr>
               <tr>
                 <td style="padding:8px 0;color:#475569;font-size:14px;">Établissement</td>
-                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;">{data.etablissement or "—"}</td>
+                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;">{etablissement}</td>
               </tr>
               <tr>
                 <td style="padding:8px 0;color:#475569;font-size:14px;">Téléphone</td>
-                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;"><a href="tel:{data.telephone}" style="color:#1E88E5;text-decoration:none;">{data.telephone}</a></td>
+                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;"><a href="tel:{telephone}" style="color:#1E88E5;text-decoration:none;">{telephone}</a></td>
               </tr>{pack_row}
             </table>
             <div style="margin-top:20px;padding-top:20px;border-top:1px solid #E2E8F0;">

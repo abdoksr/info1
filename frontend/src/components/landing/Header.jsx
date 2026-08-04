@@ -38,7 +38,7 @@ export default function Header() {
           className="flex items-center shrink-0"
           aria-label="Infonexus Consulting — accueil"
         >
-          <img src={LOGO_URL} alt="Infonexus Consulting" className="h-9 w-auto object-contain" />
+          <img src={LOGO_URL} alt="Infonexus Consulting" className="h-11 w-auto object-contain" />
         </button>
 
         <div className="hidden lg:flex items-center gap-1">

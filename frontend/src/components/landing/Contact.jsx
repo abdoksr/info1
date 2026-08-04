@@ -178,7 +178,7 @@ export default function Contact({ selectedPack }) {
                   </>
                 )}
               </button>
-              <p className="text-xs text-slate-400 text-center">
+              <p className="text-xs text-slate-500 text-center">
                 Vos informations restent confidentielles et ne servent qu'à vous recontacter.
               </p>
             </form>

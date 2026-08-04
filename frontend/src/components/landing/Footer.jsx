@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="inline-flex items-center rounded-xl bg-white px-4 py-3">
-              <img src={LOGO_URL} alt="Infonexus Consulting" className="h-8 w-auto object-contain" />
+              <img src={LOGO_URL} alt="Infonexus Consulting" className="h-11 w-auto object-contain" />
             </div>
             <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-blue-100/70">
               Votre partenaire cybersécurité de proximité à Marrakech. Vous vous concentrez sur
@@ -58,7 +58,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-blue-100/50">
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-blue-100/80">
           <p>© {new Date().getFullYear()} Infonexus Consulting. Tous droits réservés.</p>
           <p>Cybersécurité sereine · Santé & PME</p>
         </div>
