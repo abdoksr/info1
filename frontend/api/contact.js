@@ -8,7 +8,7 @@
 //   SMTP_PASS   - mot de passe (ou mot de passe d'application) de cette adresse
 //   EMAIL_TO    - adresse qui reçoit les demandes de contact
 
-import nodemailer from "nodemailer";
+const nodemailer = require("nodemailer");
 
 const MAX_LENGTHS = {
   nom: 120,
@@ -97,7 +97,7 @@ function getTransporter() {
   return cachedTransporter;
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ detail: "Méthode non autorisée." });
@@ -141,4 +141,4 @@ export default async function handler(req, res) {
     status: "success",
     message: "Votre demande a bien été envoyée. Nous vous recontactons rapidement.",
   });
-}
+};
