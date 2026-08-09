@@ -81,6 +81,11 @@
     ]
   },
   "devDependencies": {
+    "overrides": {
+    "react-day-picker": {
+      "date-fns": "4.1.0"
+    }
+  },
     "ajv": "8.12.0",
     "ajv-keywords": "5.1.0",
     "@babel/plugin-proposal-private-property-in-object": "7.21.11",
