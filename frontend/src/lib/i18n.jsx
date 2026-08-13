@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 export const translations = {
   fr: {
+    dir: "ltr",
     nav: {
       accueil: "Accueil",
       solutions: "Nos solutions",
@@ -21,7 +22,7 @@ export const translations = {
         [{ t: "On s'occupe de la " }, { t: "sécurité.", accent: true }],
       ],
       subtitle:
-        "La cybersécurité discrète et fiable pour les professionnels de santé et les PME à Marrakech. Sans jargon, sans stress — juste la tranquillité d'esprit.",
+        "La cybersécurité discrète et fiable pour les cliniques, cabinets médicaux, laboratoires, centres médicaux et PME à Marrakech. Sans jargon, sans stress — juste la tranquillité d'esprit.",
       ctaPrimary: "Prendre rendez-vous",
       ctaSecondary: "Découvrir nos solutions",
       chipMonitoring: "Surveillance continue",
@@ -33,30 +34,39 @@ export const translations = {
       paragraph:
         "Nous ne vendons pas de la peur. Nous offrons un partenaire fiable qui prend en charge la sécurité de vos systèmes pour que vous puissiez vous consacrer à l'essentiel : votre métier et vos patients.",
       items: [
-        { num: "01", title: "Une expertise dédiée à la santé", body: "Nous connaissons le quotidien des cliniques et cabinets médicaux. Vos contraintes deviennent notre point de départ, pas une découverte." },
+        { num: "01", title: "Une expertise réseau & cybersécurité au service de la santé", body: "Nous connaissons le quotidien des cliniques et cabinets médicaux. Vos contraintes deviennent notre point de départ, pas une découverte." },
         { num: "02", title: "La tranquillité d'esprit, avant tout", body: "Notre travail est de rendre la sécurité invisible pour vous. Vous continuez votre activité pendant que nous veillons, en arrière-plan." },
         { num: "03", title: "Un accompagnement de proximité", body: "Basés à Marrakech, nous sommes présents et réactifs. Un interlocuteur qui vous connaît, joignable quand vous en avez besoin." },
-        { num: "04", title: "Des échanges clairs, sans jargon", body: "Nous expliquons chaque décision avec des mots simples. Vous comprenez toujours ce qui est fait, et pourquoi." },
+        { num: "04", title: "Une méthode claire, sans jargon", body: "Nous expliquons chaque décision avec des mots simples. Vous comprenez toujours ce qui est fait, et pourquoi." },
       ],
     },
     solutions: {
       label: "Nos solutions",
       heading: "Trois niveaux d'accompagnement, une seule promesse.",
       paragraph:
-        "Du suivi essentiel à la gouvernance complète : choisissez le niveau de sérénité qui correspond à votre structure. On s'occupe du reste.",
+        "Du suivi essentiel à la gouvernance complète : choisissez le niveau de sérénité qui correspond à votre établissement. On s'occupe du reste.",
       popular: "Le plus choisi",
       cta: "Demander un devis",
       packs: [
-        { name: "Protection Essentielle", tagline: "Quelqu'un surveille votre informatique à votre place.", highlighted: false, benefits: ["Audit initial et scan mensuel des vulnérabilités", "Vérification régulière des sauvegardes", "Rapport mensuel clair et lisible", "Assistance par email sous 8h ouvrées"] },
-        { name: "Sécurité Managée", tagline: "Une équipe cyber dédiée, sans avoir à recruter.", highlighted: true, benefits: ["Tous les services du Pack Essentiel", "Surveillance de sécurité renforcée", "Tableau de bord de sécurité en ligne", "Simulation de phishing trimestrielle et assistance prioritaire"] },
-        { name: "RSSI Externalisé", tagline: "Un directeur cybersécurité à la demande.", highlighted: false, benefits: ["Tous les services du Pack Sécurité Managée", "RSSI externalisé dédié à votre structure", "Gouvernance cybersécurité et audits réguliers", "Comité de pilotage et accompagnement conformité"] },
+        { name: "Protection Essentielle", tagline: "Quelqu'un surveille votre informatique à votre place.", highlighted: false, benefits: ["Chaque mois, on repère les failles avant qu'elles ne posent problème.", "Vos données patients restent récupérables, même en cas de coup dur.", "Un point mensuel simple et clair sur l'état de votre sécurité.", "Une réponse à vos questions par email sous 8h ouvrées."] },
+        { name: "Sécurité Managée", tagline: "Une équipe cyber dédiée, sans avoir à recruter.", highlighted: true, benefits: ["Tout ce qui est inclus dans Protection Essentielle.", "Une surveillance active qui détecte les menaces en continu.", "Un tableau de bord en ligne pour suivre votre sécurité à tout moment.", "Vos équipes entraînées à repérer les arnaques, avec une aide prioritaire."] },
+        { name: "RSSI Externalisé", tagline: "Un directeur cybersécurité à la demande.", highlighted: false, benefits: ["Tout ce qui est inclus dans Sécurité Managée.", "Un responsable cybersécurité dédié à votre établissement, sans l'embaucher.", "Une sécurité pilotée dans la durée, avec des audits réguliers.", "Un accompagnement pour rester conforme et prendre les bonnes décisions."] },
       ],
+    },
+    audit: {
+      label: "Audit Flash",
+      title: "Un premier diagnostic de votre sécurité, sans engagement.",
+      desc:
+        "En quelques jours, nous dressons un état des lieux clair de votre établissement : ce qui protège vos données patients, ce qui mérite attention, et par où commencer.",
+      cta: "Demander un diagnostic",
+      interest: "Audit Flash — Diagnostic",
+      chips: ["Spécialisation santé", "Méthode structurée", "Confidentialité", "Accompagnement local"],
     },
     health: {
       label: "Secteur santé",
       heading: "Pensé pour le quotidien des cliniques et cabinets.",
       paragraph:
-        "Les établissements de santé ont des exigences particulières. Nous les avons faites nôtres, avec une approche calme et attentive, adaptée à la réalité du terrain.",
+        "Cliniques privées, cabinets médicaux, laboratoires, centres médicaux : chaque établissement de santé a ses exigences. Nous les avons faites nôtres, avec une approche calme et attentive, adaptée à la réalité du terrain.",
       points: [
         { title: "Continuité des soins", body: "Vos outils restent disponibles, jour après jour, sans interruption qui perturbe vos consultations." },
         { title: "Confidentialité des dossiers", body: "Les données de vos patients sont protégées avec le plus grand soin, en toute discrétion." },
@@ -65,7 +75,7 @@ export const translations = {
       commitment:
         "Notre engagement : que vous n'ayez jamais à penser à la sécurité de vos systèmes. On veille, vous vous concentrez sur vos patients.",
       signature: "Infonexus Consulting",
-      marquee: ["Cliniques", "Cabinets médicaux", "PME", "Laboratoires", "Centres d'imagerie", "Cabinets dentaires", "Pharmacies"],
+      marquee: ["Cliniques privées", "Cabinets médicaux", "Laboratoires", "Centres médicaux", "Centres d'imagerie", "Cabinets dentaires", "Pharmacies"],
     },
     process: {
       label: "Comment ça se passe",
@@ -83,11 +93,13 @@ export const translations = {
       paragraph:
         "Un premier échange sans engagement pour comprendre votre situation. Nous vous recontactons rapidement.",
       callDirect: "Appelez-nous directement",
+      whatsapp: "WhatsApp",
+      whatsappSub: "Écrivez-nous sur WhatsApp",
       writeUs: "Écrivez-nous",
       zoneLabel: "Zone d'intervention",
       interest: "Intérêt :",
       fields: { nom: "Nom", etablissement: "Établissement", telephone: "Téléphone", message: "Message" },
-      placeholders: { nom: "Votre nom", etablissement: "Clinique, cabinet, entreprise…", telephone: "+212 …", message: "Parlez-nous de votre activité et de vos besoins…" },
+      placeholders: { nom: "Votre nom", etablissement: "Clinique, cabinet, laboratoire…", telephone: "+212 …", message: "Parlez-nous de votre établissement et de vos besoins…" },
       submit: "Envoyer ma demande",
       submitting: "Envoi en cours…",
       privacy: "Vos informations restent confidentielles et ne servent qu'à vous recontacter.",
@@ -97,115 +109,129 @@ export const translations = {
     },
     footer: {
       tagline:
-        "Votre partenaire cybersécurité de proximité à Marrakech. Vous vous concentrez sur votre activité, on veille sur vos systèmes.",
+        "Votre partenaire cybersécurité de proximité à Marrakech, spécialisé pour les établissements de santé. Vous vous concentrez sur vos patients, on veille sur vos systèmes.",
       navTitle: "Navigation",
       contactTitle: "Contact",
+      social: "Suivez-nous",
       rights: "Tous droits réservés.",
       baseline: "Cybersécurité sereine · Santé & PME",
     },
   },
 
-  en: {
+  ar: {
+    dir: "rtl",
     nav: {
-      accueil: "Home",
-      solutions: "Our solutions",
-      pourquoi: "Why Infonexus",
-      sante: "Healthcare",
-      contact: "Contact",
+      accueil: "الرئيسية",
+      solutions: "حلولنا",
+      pourquoi: "لماذا إنفونيكسوس",
+      sante: "قطاع الصحة",
+      contact: "اتصل بنا",
     },
     common: {
-      appointment: "Book a call",
-      zone: "Marrakesh and surroundings",
+      appointment: "احجز موعداً",
+      zone: "مراكش والنواحي",
     },
     hero: {
-      badge: "Local MSSP · Marrakesh",
+      badge: "مزوّد خدمات أمنية محلي · مراكش",
       lines: [
-        [{ t: "You focus on" }],
-        [{ t: "your patients." }],
-        [{ t: "We handle the " }, { t: "security.", accent: true }],
+        [{ t: "أنتم تركّزون على" }],
+        [{ t: "مرضاكم." }],
+        [{ t: "ونحن نتولّى " }, { t: "الأمن.", accent: true }],
       ],
       subtitle:
-        "Discreet, reliable cybersecurity for healthcare professionals and SMEs in Marrakesh. No jargon, no stress — just peace of mind.",
-      ctaPrimary: "Book a call",
-      ctaSecondary: "Explore our solutions",
-      chipMonitoring: "Continuous monitoring",
-      cardLabel: "dedicated to your peace of mind",
+        "أمن سيبراني موثوق ودون تعقيد للعيادات والمكاتب الطبية والمختبرات والمراكز الطبية والشركات الصغيرة والمتوسطة في مراكش. دون مصطلحات تقنية ودون قلق — فقط راحة البال.",
+      ctaPrimary: "احجز موعداً",
+      ctaSecondary: "اكتشف حلولنا",
+      chipMonitoring: "مراقبة مستمرة",
+      cardLabel: "مكرّسون لراحة بالكم",
     },
     why: {
-      label: "Why Infonexus",
-      heading: "Trust is built on simple, everyday actions.",
+      label: "لماذا إنفونيكسوس",
+      heading: "الثقة تُبنى على أفعال بسيطة يومية.",
       paragraph:
-        "We don't sell fear. We offer a reliable partner who takes care of your systems' security so you can focus on what matters: your work and your patients.",
+        "نحن لا نبيع الخوف. نقدّم لكم شريكاً موثوقاً يتولّى أمن أنظمتكم كي تتفرّغوا لما يهمّ حقاً: عملكم ومرضاكم.",
       items: [
-        { num: "01", title: "Expertise dedicated to healthcare", body: "We know the daily reality of clinics and medical practices. Your constraints are our starting point, not a surprise." },
-        { num: "02", title: "Peace of mind, above all", body: "Our job is to make security invisible to you. You carry on with your work while we watch over things in the background." },
-        { num: "03", title: "Local, hands-on support", body: "Based in Marrakesh, we're present and responsive. A single contact who knows you, reachable whenever you need them." },
-        { num: "04", title: "Clear conversations, no jargon", body: "We explain every decision in plain words. You always understand what's being done, and why." },
+        { num: "01", title: "خبرة في الشبكات والأمن السيبراني في خدمة الصحة", body: "نعرف يوميّات العيادات والمكاتب الطبية. قيودكم هي نقطة انطلاقنا، لا مفاجأة نكتشفها." },
+        { num: "02", title: "راحة البال قبل كل شيء", body: "مهمّتنا أن نجعل الأمن غير مرئي بالنسبة لكم. تواصلون عملكم بينما نسهر نحن في الخلفية." },
+        { num: "03", title: "مرافقة قريبة منكم", body: "مقرّنا في مراكش، فنحن حاضرون وسريعو الاستجابة. جهة اتصال واحدة تعرفكم، متاحة عند الحاجة." },
+        { num: "04", title: "منهجية واضحة دون مصطلحات معقّدة", body: "نشرح كلّ قرار بكلمات بسيطة. تفهمون دائماً ما يُنجَز، ولماذا." },
       ],
     },
     solutions: {
-      label: "Our solutions",
-      heading: "Three levels of support, one single promise.",
+      label: "حلولنا",
+      heading: "ثلاثة مستويات من المرافقة، ووعد واحد.",
       paragraph:
-        "From essential monitoring to full governance: choose the level of peace of mind that fits your organization. We handle the rest.",
-      popular: "Most chosen",
-      cta: "Request a quote",
+        "من المتابعة الأساسية إلى الحوكمة الكاملة: اختاروا مستوى راحة البال المناسب لمؤسستكم. ونحن نتكفّل بالباقي.",
+      popular: "الأكثر اختياراً",
+      cta: "اطلب عرض سعر",
       packs: [
-        { name: "Essential Protection", tagline: "Someone watches over your IT for you.", highlighted: false, benefits: ["Initial audit and monthly vulnerability scan", "Regular backup verification", "Clear, readable monthly report", "Email support within 8 business hours"] },
-        { name: "Managed Security", tagline: "A dedicated cyber team, without hiring one.", highlighted: true, benefits: ["Everything in the Essential pack", "Enhanced security monitoring", "Online security dashboard", "Quarterly phishing simulation and priority support"] },
-        { name: "Outsourced CISO", tagline: "A cybersecurity director on demand.", highlighted: false, benefits: ["Everything in the Managed Security pack", "A dedicated outsourced CISO for your organization", "Cybersecurity governance and regular audits", "Steering committee and compliance support"] },
+        { name: "الحماية الأساسية", tagline: "من يراقب نظامكم المعلوماتي نيابةً عنكم.", highlighted: false, benefits: ["كل شهر نكتشف الثغرات قبل أن تسبّب لكم أي مشكلة.", "تبقى بيانات مرضاكم قابلة للاسترجاع حتى عند وقوع عطل.", "تقرير شهري بسيط وواضح عن حالة أمنكم.", "ردّ على أسئلتكم عبر البريد الإلكتروني خلال 8 ساعات عمل."] },
+        { name: "الأمن المُدار", tagline: "فريق أمن سيبراني مخصّص، دون الحاجة إلى التوظيف.", highlighted: true, benefits: ["كل ما تتضمّنه باقة الحماية الأساسية.", "مراقبة نشطة تكشف التهديدات باستمرار.", "لوحة تحكّم عبر الإنترنت لمتابعة أمنكم في أي وقت.", "تدريب فرقكم على كشف عمليات الاحتيال، مع دعم ذي أولوية."] },
+        { name: "مدير أمن معلومات خارجي", tagline: "مدير أمن سيبراني عند الطلب.", highlighted: false, benefits: ["كل ما تتضمّنه باقة الأمن المُدار.", "مدير أمن سيبراني مخصّص لمؤسستكم، دون الحاجة إلى توظيفه.", "أمن مُدار على المدى الطويل مع تدقيقات منتظمة.", "مرافقة للبقاء متوافقين ولاتخاذ القرارات الصحيحة."] },
       ],
+    },
+    audit: {
+      label: "تشخيص سريع",
+      title: "تشخيص أوّلي لأمنكم، دون أي التزام.",
+      desc:
+        "في بضعة أيام، نضع بين أيديكم صورة واضحة عن وضع مؤسستكم: ما يحمي بيانات مرضاكم، وما يستحقّ الانتباه، ومن أين تبدؤون.",
+      cta: "اطلب تشخيصاً",
+      interest: "تشخيص سريع",
+      chips: ["تخصّص في قطاع الصحة", "منهجية منظّمة", "سرّية تامة", "مرافقة محلية"],
     },
     health: {
-      label: "Healthcare",
-      heading: "Designed for the daily life of clinics and practices.",
+      label: "قطاع الصحة",
+      heading: "مصمَّم ليواكب يوميّات العيادات والمكاتب الطبية.",
       paragraph:
-        "Healthcare organizations have specific requirements. We've made them our own, with a calm, attentive approach suited to the reality on the ground.",
+        "العيادات الخاصة، المكاتب الطبية، المختبرات، المراكز الطبية: لكلّ منشأة صحية متطلّباتها. جعلناها متطلّباتنا، بنهجٍ هادئ ومتنبّه يلائم واقع الميدان.",
       points: [
-        { title: "Continuity of care", body: "Your tools stay available, day after day, with no disruption to your consultations." },
-        { title: "Confidentiality of records", body: "Your patients' data is protected with the utmost care, discreetly." },
-        { title: "Constant availability", body: "Continuous monitoring of your systems so nothing stops at the wrong moment." },
+        { title: "استمرارية الرعاية", body: "تبقى أدواتكم متاحة يوماً بعد يوم، دون انقطاع يعكّر استشاراتكم." },
+        { title: "سرّية الملفّات", body: "تُحمى بيانات مرضاكم بأقصى عناية وبكلّ تكتّم." },
+        { title: "توفّر دائم", body: "مراقبة مستمرة لأنظمتكم كي لا يتوقّف شيء في اللحظة الخطأ." },
       ],
       commitment:
-        "Our commitment: that you never have to think about the security of your systems. We watch over it, you focus on your patients.",
-      signature: "Infonexus Consulting",
-      marquee: ["Clinics", "Medical practices", "SMEs", "Laboratories", "Imaging centers", "Dental practices", "Pharmacies"],
+        "التزامنا: ألّا تضطرّوا يوماً للتفكير في أمن أنظمتكم. نحن نسهر، وأنتم تتفرّغون لمرضاكم.",
+      signature: "إنفونيكسوس كونسلتينغ",
+      marquee: ["العيادات الخاصة", "المكاتب الطبية", "المختبرات", "المراكز الطبية", "مراكز التصوير", "عيادات الأسنان", "الصيدليات"],
     },
     process: {
-      label: "How it works",
-      heading: "A simple journey, from first call to ongoing support.",
+      label: "كيف تسير الأمور",
+      heading: "مسار بسيط، من أول اتصال إلى المتابعة.",
       steps: [
-        { num: "01", title: "First conversation", body: "We take the time to listen and understand your business. No commitment, no technical jargon." },
-        { num: "02", title: "Gentle assessment", body: "We evaluate your systems and usage to identify what really matters to you, fully transparently." },
-        { num: "03", title: "Discreet setup", body: "We secure your tools without disrupting your daily routine. You keep working as usual." },
-        { num: "04", title: "Ongoing support", body: "We monitor continuously and keep you informed simply. You breathe, we keep watch." },
+        { num: "01", title: "أول تواصل", body: "نأخذ وقتنا للاستماع إليكم وفهم نشاطكم. دون التزام ودون خطاب تقني." },
+        { num: "02", title: "تشخيص هادئ", body: "نقيّم أنظمتكم واستخداماتكم لتحديد ما يهمّكم فعلاً، بكل شفافية." },
+        { num: "03", title: "تفعيل غير ملحوظ", body: "نؤمّن أدواتكم دون إزعاج يوميّاتكم. تواصلون العمل كالمعتاد." },
+        { num: "04", title: "متابعة مستمرة", body: "نسهر باستمرار ونُطلعكم بكلّ بساطة. أنتم ترتاحون، ونحن نبقى يقظين." },
       ],
     },
     contact: {
-      label: "Contact",
-      heading: "Let's talk about your needs.",
+      label: "اتصل بنا",
+      heading: "لنتحدّث عن احتياجاتكم.",
       paragraph:
-        "A first, no-commitment conversation to understand your situation. We'll get back to you quickly.",
-      callDirect: "Call us directly",
-      writeUs: "Write to us",
-      zoneLabel: "Service area",
-      interest: "Interested in:",
-      fields: { nom: "Name", etablissement: "Organization", telephone: "Phone", message: "Message" },
-      placeholders: { nom: "Your name", etablissement: "Clinic, practice, company…", telephone: "+212 …", message: "Tell us about your business and your needs…" },
-      submit: "Send my request",
-      submitting: "Sending…",
-      privacy: "Your information stays confidential and is only used to get back to you.",
-      validationError: "Please provide at least your name and phone number.",
-      success: "Your request has been sent. We'll get back to you shortly.",
-      error: "Something went wrong. Please try again or call us.",
+        "تواصلٌ أوّل دون التزام لفهم وضعكم. سنعاود الاتصال بكم بسرعة.",
+      callDirect: "اتصلوا بنا مباشرة",
+      whatsapp: "واتساب",
+      whatsappSub: "راسلونا عبر واتساب",
+      writeUs: "راسلونا",
+      zoneLabel: "منطقة التدخّل",
+      interest: "مهتمّ بـ:",
+      fields: { nom: "الاسم", etablissement: "المؤسسة", telephone: "الهاتف", message: "الرسالة" },
+      placeholders: { nom: "اسمكم", etablissement: "عيادة، مكتب، مختبر…", telephone: "+212 …", message: "حدّثونا عن مؤسستكم واحتياجاتكم…" },
+      submit: "أرسل طلبي",
+      submitting: "جارٍ الإرسال…",
+      privacy: "تبقى معلوماتكم سرّية ولا تُستخدم إلا لمعاودة الاتصال بكم.",
+      validationError: "يرجى إدخال اسمكم ورقم هاتفكم على الأقل.",
+      success: "تمّ إرسال طلبكم بنجاح. سنعاود الاتصال بكم قريباً.",
+      error: "حدث خطأ. حاولوا مجدّداً أو اتصلوا بنا.",
     },
     footer: {
       tagline:
-        "Your local cybersecurity partner in Marrakesh. You focus on your business, we watch over your systems.",
-      navTitle: "Navigation",
-      contactTitle: "Contact",
-      rights: "All rights reserved.",
-      baseline: "Serene cybersecurity · Healthcare & SMEs",
+        "شريككم القريب في الأمن السيبراني بمراكش، المتخصّص في منشآت الصحة. أنتم تركّزون على مرضاكم، ونحن نسهر على أنظمتكم.",
+      navTitle: "التنقّل",
+      contactTitle: "اتصل بنا",
+      social: "تابعونا",
+      rights: "جميع الحقوق محفوظة.",
+      baseline: "أمن سيبراني هادئ · الصحة والشركات الصغيرة والمتوسطة",
     },
   },
 };
@@ -221,10 +247,11 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     localStorage.setItem("infonexus_lang", lang);
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
 
   return (
-    <I18nContext.Provider value={{ lang, setLang, t: translations[lang] }}>
+    <I18nContext.Provider value={{ lang, setLang, t: translations[lang], isRTL: lang === "ar" }}>
       {children}
     </I18nContext.Provider>
   );
@@ -239,9 +266,10 @@ export function LanguageToggle({ className = "" }) {
   return (
     <div
       data-testid="lang-toggle"
+      dir="ltr"
       className={`inline-flex items-center rounded-full border border-navy/15 bg-white/60 p-0.5 text-xs font-bold ${className}`}
     >
-      {["fr", "en"].map((l) => (
+      {["fr", "ar"].map((l) => (
         <button
           key={l}
           data-testid={`lang-toggle-${l}`}

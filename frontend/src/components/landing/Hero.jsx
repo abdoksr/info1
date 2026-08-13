@@ -88,10 +88,10 @@ export default function Hero() {
             <button
               data-testid="hero-cta-appointment"
               onClick={() => scrollToId("#contact")}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(11,61,143,0.28)] hover:bg-azure hover:-translate-y-0.5 transition-[transform,background-color] duration-300"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(1,13,31,0.28)] hover:bg-azure hover:-translate-y-0.5 transition-[transform,background-color] duration-300"
             >
               {t.hero.ctaPrimary}
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300 rtl:rotate-180" />
             </button>
             <button
               data-testid="hero-cta-solutions"
@@ -120,7 +120,7 @@ export default function Hero() {
               data-testid="hero-phone-link"
               className="inline-flex items-center gap-2 font-semibold text-navy hover:text-azure transition-colors"
             >
-              <Phone className="h-4 w-4" strokeWidth={2.2} /> {PHONE_DISPLAY}
+              <Phone className="h-4 w-4" strokeWidth={2.2} /> <span dir="ltr">{PHONE_DISPLAY}</span>
             </a>
           </motion.div>
         </div>
@@ -132,7 +132,7 @@ export default function Hero() {
           className="relative"
         >
           <motion.div style={{ y: imgY }} className="relative">
-            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_40px_80px_-30px_rgba(11,61,143,0.45)]">
+            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_40px_80px_-30px_rgba(1,13,31,0.45)]">
               <img
                 src={IMAGES.clinic}
                 alt="Environnement médical moderne et serein"
@@ -144,7 +144,7 @@ export default function Hero() {
 
           <motion.div
             style={{ y: badgeY }}
-            className="absolute -left-4 sm:-left-8 bottom-10 max-w-[230px] rounded-2xl bg-white/85 backdrop-blur-md border border-white/60 p-4 shadow-[0_20px_40px_-15px_rgba(11,61,143,0.35)]"
+            className="absolute -left-4 sm:-left-8 bottom-10 max-w-[230px] rounded-2xl bg-white/85 backdrop-blur-md border border-white/60 p-4 shadow-[0_20px_40px_-15px_rgba(1,13,31,0.35)]"
             data-testid="hero-floating-card"
           >
             <div className="flex items-center gap-3">

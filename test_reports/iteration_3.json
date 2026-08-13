@@ -1,0 +1,62 @@
+{
+  "summary": "Frontend i18n/RTL regression completed on the public preview at desktop 1440px and mobile 390px. FR↔AR switching, html lang/dir, localStorage persistence, representative Arabic content, desktop mirroring, CTA arrows, anchors, localized FR/AR contact success/reset, LinkedIn, logo, favicon, and stable mobile width passed. Three RTL/i18n defects remain: mobile nav text is left-aligned, phone groups render in reversed visual order in Arabic outside the footer, and a selected solution pack stays in its old language after switching.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Arabic mobile menu",
+        "issue": "All five Arabic mobile navigation labels are left-aligned instead of RTL/right-aligned. Computed text-align is left at 390px.",
+        "selector": "[data-testid^='mobile-nav-']",
+        "priority": "HIGH"
+      },
+      {
+        "component": "Phone displays in Arabic RTL",
+        "issue": "The header/mobile-menu, hero, and contact phone values inherit direction: rtl with unicode-bidi: normal and no LTR wrapper, so '+212 705 034 031' is visually rendered as '031 034 705 212+' in Arabic. The footer is correct because it wraps the number in span dir='ltr'.",
+        "selector": "[data-testid='header-phone-link'], [data-testid='mobile-phone-link'], [data-testid='hero-phone-link'], [data-testid='contact-phone-block']",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Select solution pack, then change language",
+        "issue": "The selected-pack badge becomes mixed-language. FR→AR shows 'مهتمّ بـ: Protection Essentielle'; AR→FR shows 'Intérêt : الأمن المُدار'.",
+        "affected_selectors": [
+          "[data-testid='pack-cta-0']",
+          "[data-testid='pack-cta-1']",
+          "[data-testid='selected-pack-badge']",
+          "[data-testid='lang-toggle-fr']",
+          "[data-testid='lang-toggle-ar']"
+        ]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Replace the mobile nav buttons' physical text-left class with text-start or an RTL-aware rtl:text-right rule.",
+    "Wrap PHONE_DISPLAY in dir='ltr' spans (or apply direction:ltr/unicode-bidi:isolate) in desktop header, mobile menu, hero, and contact, matching the footer implementation.",
+    "Store a language-neutral pack key/index in App state and resolve its display name from the current t.solutions.packs when rendering the contact badge and submitting.",
+    "Retest both language-switch directions on desktop and the Arabic menu/phone presentation at 390px."
+  ],
+  "critical_code_review_comments": [
+    "Header.jsx line 108 hardcodes text-left on mobile nav buttons, overriding the inherited RTL direction.",
+    "App.js/Contact.jsx store and render localized pack.name directly, so language changes cannot re-translate already selected state.",
+    "PHONE_DISPLAY is inserted directly into RTL links/cards in Header.jsx, Hero.jsx, and Contact.jsx; only Footer.jsx isolates it with dir='ltr'.",
+    "public/index.html still starts with <html lang='en'> even though French is the default; use lang='fr' to avoid a pre-React accessibility/SEO language mismatch."
+  ],
+  "updated_files": [
+    "/app/test_reports/iteration_3.json"
+  ],
+  "success_rate": {
+    "backend": "Not tested (frontend-only request)",
+    "frontend": "80% (all core flows work; 3 reproducible RTL/i18n defects remain)"
+  },
+  "seed_data_creation": "Submitted two public contact requests: TEST_T1_AR_لغة and TEST_T1_FR_i18n. Both returned 200, showed the correct localized toast, reset the fields, and may have created contact records/sent configured emails.",
+  "should_call_test_agent_after_fix": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Desktop 1440 RTL passed: logo/nav mirrored, hero text uses RTL start alignment, hero and all three pack arrows rotate left, Health and Contact columns mirror, footer columns mirror, and LinkedIn remains correctly placed. Mobile 390 has no stable horizontal overflow across all six sections; logo natural size 1513x861 renders at 84.34x48 without distortion. Language preference persisted across reload in both directions. Favicon link is /favicon-shield.png and the shield-only files are present. Browser console had no errors, only a Framer Motion useScroll container-position warning.",
+  "rca_of_the_issue": "Mobile alignment is caused by the physical Tailwind text-left class in Header.jsx. Phone reversal is a Unicode bidi-context defect: Western digit groups and the leading plus are embedded directly in RTL containers without LTR isolation. Mixed pack labels occur because Solutions passes the current localized pack.name into App selectedPack state, and Contact later renders that stale string rather than deriving a label from the active translation. Reproduction: select pack 0 in FR, switch AR, inspect selected-pack-badge; or switch AR at 390px, open mobile-menu, and inspect menu alignment/phone visual order."
+}

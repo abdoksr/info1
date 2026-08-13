@@ -18,8 +18,8 @@ module.exports = {
       },
       colors: {
         ink: '#0F172A',
-        navy: '#0B3D8F',
-        azure: '#1E88E5',
+        navy: '#010D1F',
+        azure: '#0F81FD',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

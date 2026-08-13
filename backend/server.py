@@ -80,7 +80,7 @@ def build_contact_email_html(data: ContactSubmission) -> str:
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F7FB;padding:32px 0;font-family:Arial,Helvetica,sans-serif;">
       <tr><td align="center">
         <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0;">
-          <tr><td style="background:#0B3D8F;padding:24px 32px;">
+          <tr><td style="background:#010D1F;padding:24px 32px;">
             <div style="color:#FFFFFF;font-size:18px;font-weight:700;letter-spacing:-0.5px;">INFONEXUS CONSULTING</div>
             <div style="color:#BFDBFE;font-size:13px;margin-top:4px;">Nouvelle demande de contact</div>
           </td></tr>
@@ -96,7 +96,7 @@ def build_contact_email_html(data: ContactSubmission) -> str:
               </tr>
               <tr>
                 <td style="padding:8px 0;color:#475569;font-size:14px;">Téléphone</td>
-                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;"><a href="tel:{telephone}" style="color:#1E88E5;text-decoration:none;">{telephone}</a></td>
+                <td style="padding:8px 0;color:#0F172A;font-size:14px;font-weight:600;"><a href="tel:{telephone}" style="color:#0F81FD;text-decoration:none;">{telephone}</a></td>
               </tr>{pack_row}
             </table>
             <div style="margin-top:20px;padding-top:20px;border-top:1px solid #E2E8F0;">

@@ -9,12 +9,13 @@ import Hero from "@/components/landing/Hero";
 import WhyInfonexus from "@/components/landing/WhyInfonexus";
 import Solutions from "@/components/landing/Solutions";
 import HealthSector from "@/components/landing/HealthSector";
+import AuditFlash from "@/components/landing/AuditFlash";
 import Process from "@/components/landing/Process";
 import Contact from "@/components/landing/Contact";
 import Footer from "@/components/landing/Footer";
 
 function App() {
-  const [selectedPack, setSelectedPack] = useState("");
+  const [selectedPackIndex, setSelectedPackIndex] = useState(null);
 
   useEffect(() => {
     initLenis();
@@ -28,10 +29,11 @@ function App() {
         <main>
           <Hero />
           <WhyInfonexus />
-          <Solutions onSelectPack={setSelectedPack} />
+          <Solutions onSelectPack={setSelectedPackIndex} />
           <HealthSector />
+          <AuditFlash onRequestDiagnostic={() => setSelectedPackIndex("diagnostic")} />
           <Process />
-          <Contact selectedPack={selectedPack} />
+          <Contact selectedPackIndex={selectedPackIndex} />
         </main>
         <Footer />
         <Toaster position="top-center" richColors />

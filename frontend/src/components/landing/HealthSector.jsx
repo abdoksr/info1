@@ -22,7 +22,7 @@ export default function HealthSector() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="relative order-2 lg:order-1"
           >
-            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_40px_80px_-35px_rgba(11,61,143,0.5)]">
+            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_40px_80px_-35px_rgba(1,13,31,0.5)]">
               <img
                 src={SECTOR_IMAGE}
                 alt="Intérieur calme et lumineux d'un établissement de santé moderne"
@@ -31,7 +31,7 @@ export default function HealthSector() {
               <div className="absolute inset-0 bg-gradient-to-tr from-navy/30 via-transparent to-transparent" />
             </div>
 
-            <div className="absolute -bottom-6 -right-2 sm:right-6 max-w-[320px] rounded-2xl bg-white p-6 shadow-[0_25px_50px_-20px_rgba(11,61,143,0.4)] border border-slate-100" data-testid="health-commitment">
+            <div className="absolute -bottom-6 -right-2 sm:right-6 max-w-[320px] rounded-2xl bg-white p-6 shadow-[0_25px_50px_-20px_rgba(1,13,31,0.4)] border border-slate-100" data-testid="health-commitment">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure/10">
                 <ShieldCheck className="h-6 w-6 text-azure" strokeWidth={2} />
               </div>

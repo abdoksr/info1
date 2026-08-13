@@ -29,7 +29,7 @@ export default function Header() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
-          ? "bg-white/70 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 shadow-[0_1px_20px_rgba(11,61,143,0.05)]"
+          ? "bg-white/70 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 shadow-[0_1px_20px_rgba(1,13,31,0.05)]"
           : "bg-transparent"
       }`}
     >
@@ -40,7 +40,7 @@ export default function Header() {
           className="flex items-center shrink-0"
           aria-label="Infonexus Consulting — accueil"
         >
-          <img src={LOGO_URL} alt="Infonexus Consulting" className="h-11 w-auto object-contain" />
+          <img src={LOGO_URL} alt="Infonexus Consulting" className="h-12 lg:h-14 w-auto object-contain" />
         </button>
 
         <div className="hidden lg:flex items-center gap-1">
@@ -65,12 +65,12 @@ export default function Header() {
             className="flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200"
           >
             <Phone className="h-4 w-4" strokeWidth={2.2} />
-            {PHONE_DISPLAY}
+            <span dir="ltr">{PHONE_DISPLAY}</span>
           </a>
           <button
             data-testid="header-cta-button"
             onClick={() => handleNav("#contact")}
-            className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(30,136,229,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(11,61,143,0.28)] transition-[transform,background-color,box-shadow] duration-300"
+            className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(15,129,253,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,13,31,0.28)] transition-[transform,background-color,box-shadow] duration-300"
           >
             {t.common.appointment}
           </button>
@@ -105,7 +105,7 @@ export default function Header() {
                   key={item.href}
                   data-testid={`mobile-nav-${item.href.replace("#", "")}`}
                   onClick={() => handleNav(item.href)}
-                  className="text-left px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-navy/5 hover:text-navy transition-colors"
+                  className="text-start px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-navy/5 hover:text-navy transition-colors"
                 >
                   {t.nav[item.key]}
                 </button>
@@ -115,7 +115,7 @@ export default function Header() {
                 href={`tel:${PHONE_TEL}`}
                 className="mt-2 flex items-center justify-center gap-2 rounded-full border border-navy/15 px-5 py-3 text-base font-semibold text-navy"
               >
-                <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
+                <Phone className="h-4 w-4" /> <span dir="ltr">{PHONE_DISPLAY}</span>
               </a>
               <button
                 data-testid="mobile-cta-button"

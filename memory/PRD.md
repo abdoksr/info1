@@ -32,6 +32,22 @@ One-page French marketing site (with anchor navigation) for **Infonexus Consulti
 ## Verified
 - Testing agent iteration_1: all requested functional flows pass (Lenis full-page scroll, anchors, packs, contact E2E with success toast + reset, tel: links, mobile menu). Backend security fixes re-verified via curl (whitespace → 422, injection escaped).
 
+## Update (2026-06) — Bilingual FR/AR + RTL, new logo, LinkedIn
+- Added a full i18n layer (`src/lib/i18n.jsx`): FR + Modern Standard Arabic for every section. Header FR/AR switcher, choice persisted in localStorage.
+- RTL support: `<html dir>` flips to rtl in AR; nav/columns mirror, CTA arrows flip (`rtl:rotate-180`), Arabic font (Cairo). Phone number kept in Western digits via `dir="ltr"` wrappers. Selected-pack badge stored as index so it re-translates on language switch.
+- New brand logo (shield + medical cross + circuit) swapped in header/footer (transparent, cropped); shield-only favicon added (`/favicon-shield.png`).
+- LinkedIn icon in footer → https://www.linkedin.com/company/infonexusconsulting (new tab).
+- Verified (iteration_3 + retest): FR↔AR toggle, RTL desktop mirroring + arrows, mobile RTL alignment, phone bidi, pack-language sync, LinkedIn, favicon, localized contact submit.
+
+## Update (2026-06) — Optimisation commerciale santé (targeted)
+- Palette recalée sur le logo : navy #010D1F + bleu électrique #0F81FD (tokens, ombres, glows, email). Aucun reste de l'ancienne charte.
+- Hero : sous-titre cible explicitement cliniques, cabinets médicaux, laboratoires, centres médicaux, PME (titre inchangé).
+- 3 packs conservés (noms/nombre) ; bénéfices reformulés en gains concrets, sans jargon.
+- Section santé recentrée (cibles nommées + marquee santé).
+- Nouveau bloc « Audit Flash » (diagnostic initial, sans engagement) + CTA secondaire « Demander un diagnostic » (badge d'intérêt localisé FR/AR) + 4 puces de confiance factuelles.
+- WhatsApp (wa.me, même numéro) dans Contact + Footer ; bouton « Prendre rendez-vous » ajouté au footer.
+- Vérifié (iteration_4, 100%) : desktop + mobile 390px sans débordement, FR/AR + RTL, soumission contact localisée, aucune donnée inventée.
+
 ## Backlog (P1/P2)
 - P2: Replace square logo asset with a cropped/wide wordmark for maximum crispness.
 - P2: Social links in footer (none provided yet).

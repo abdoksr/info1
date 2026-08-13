@@ -38,8 +38,8 @@ export default function Solutions({ onSelectPack }) {
               data-testid={`pack-card-${i}`}
               className={`group relative flex flex-col rounded-3xl p-8 transition-[transform,box-shadow,border-color] duration-400 hover:-translate-y-1.5 ${
                 pack.highlighted
-                  ? "bg-navy text-white shadow-[0_40px_70px_-30px_rgba(11,61,143,0.6)]"
-                  : "bg-white border border-slate-200 hover:border-azure/40 hover:shadow-[0_30px_60px_-30px_rgba(11,61,143,0.3)]"
+                  ? "bg-navy text-white shadow-[0_40px_70px_-30px_rgba(1,13,31,0.6)]"
+                  : "bg-white border border-slate-200 hover:border-azure/40 hover:shadow-[0_30px_60px_-30px_rgba(1,13,31,0.3)]"
               }`}
             >
               {pack.highlighted && (
@@ -93,7 +93,7 @@ export default function Solutions({ onSelectPack }) {
               <button
                 data-testid={`pack-cta-${i}`}
                 onClick={() => {
-                  onSelectPack?.(pack.name);
+                  onSelectPack?.(i);
                   scrollToId("#contact");
                 }}
                 className={`group/btn mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-[transform,background-color,color] duration-300 ${
@@ -103,7 +103,7 @@ export default function Solutions({ onSelectPack }) {
                 }`}
               >
                 {t.solutions.cta}
-                <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
+                <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform duration-300 rtl:rotate-180" />
               </button>
             </motion.div>
           ))}
