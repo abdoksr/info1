@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only Cal.com integration and regression testing completed on the public preview. Header, hero, footer, and mobile booking CTAs all expose the required Cal attributes and open a fixed Cal.com iframe overlay without navigation; the mobile CTA also closes its menu. Contact, diagnostic, scrolling, FR/AR, RTL, and production build checks passed. One minor maintenance warning remains: the Cal embed reports that its styles option is deprecated.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Open any Cal.com booking popup",
+        "issue": "The browser logs a Cal.com Embed warning that the `styles` prop passed to cal('ui', ...) is deprecated and should be replaced by `cssVarsPerTheme`. Popup behavior is currently unaffected.",
+        "affected_selectors": [
+          "[data-testid='header-cta-button']",
+          "[data-testid='hero-cta-appointment']",
+          "[data-testid='footer-cta-button']",
+          "[data-testid='mobile-cta-button']"
+        ]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Replace the deprecated Cal.com `styles` UI option in calBooking.jsx with the supported `cssVarsPerTheme` configuration when convenient."
+  ],
+  "critical_code_review_comments": [],
+  "updated_files": [
+    "/app/test_reports/iteration_5.json"
+  ],
+  "success_rate": {
+    "backend": "Not tested (frontend-only request)",
+    "frontend": "98% (all requested functional checks passed; one non-blocking deprecation warning)"
+  },
+  "seed_data_creation": "Submitted one public contact request through the UI: TEST_T1_Cal_Regression with phone +212600000505. POST /api/contact returned 200, the French success toast appeared, and fields reset; this may have created a contact record or sent configured email.",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Public preview returned 200 and yarn build compiled successfully. Required data-cal-link, namespace, and JSON config passed on all four booking CTAs. Each desktop CTA opened a fixed z-index 2147483647 backdrop and visible Cal iframe while preserving the page URL. Mobile 390px CTA closed the menu and opened a 390x658 iframe overlay. The Cal event currently returns 404 and shows 'Cal Link seems to be wrong'; the review request explicitly permits this until the account/event is live. The normal page had no console errors; opening the accepted not-found event produces its expected resource 404 plus a non-blocking deprecated-styles warning. Hero solutions scroll, Audit-to-contact flow/badge/no-popup behavior, FR contact submit/reset, and FR↔AR html lang/dir changes passed.",
+  "rca_of_the_issue": "The only actionable minor issue is caused by calBooking.jsx passing `styles: { branding: ... }` to cal('ui', ...); @calcom/embed-react reports that this option is deprecated in favor of `cssVarsPerTheme`. The current Cal iframe 404 is external event/account availability, explicitly accepted by the test criteria, and does not prevent modal creation."
+}

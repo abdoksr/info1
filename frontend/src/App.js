@@ -3,6 +3,7 @@ import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import { initLenis } from "@/lib/lenis";
 import { LanguageProvider } from "@/lib/i18n";
+import { CalBookingInit } from "@/lib/calBooking";
 import Grain from "@/components/landing/Grain";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
@@ -24,6 +25,7 @@ function App() {
   return (
     <LanguageProvider>
       <div className="App relative bg-[#FDFDFD] text-ink antialiased">
+        <CalBookingInit />
         <Grain />
         <Header />
         <main>

@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Phone, ArrowRight, ShieldCheck, MapPin } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL, IMAGES } from "@/lib/siteData";
 import { useI18n } from "@/lib/i18n";
+import { calAttrs } from "@/lib/calBooking";
 import { scrollToId } from "@/lib/lenis";
 
 const container = {
@@ -87,7 +88,7 @@ export default function Hero() {
           >
             <button
               data-testid="hero-cta-appointment"
-              onClick={() => scrollToId("#contact")}
+              {...calAttrs}
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(1,13,31,0.28)] hover:bg-azure hover:-translate-y-0.5 transition-[transform,background-color] duration-300"
             >
               {t.hero.ctaPrimary}

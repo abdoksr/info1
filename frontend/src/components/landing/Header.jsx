@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, LOGO_URL } from "@/lib/siteData";
 import { useI18n, LanguageToggle } from "@/lib/i18n";
+import { calAttrs } from "@/lib/calBooking";
 import { scrollToId } from "@/lib/lenis";
 
 export default function Header() {
@@ -69,7 +70,7 @@ export default function Header() {
           </a>
           <button
             data-testid="header-cta-button"
-            onClick={() => handleNav("#contact")}
+            {...calAttrs}
             className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(15,129,253,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,13,31,0.28)] transition-[transform,background-color,box-shadow] duration-300"
           >
             {t.common.appointment}
@@ -119,7 +120,8 @@ export default function Header() {
               </a>
               <button
                 data-testid="mobile-cta-button"
-                onClick={() => handleNav("#contact")}
+                onClick={() => setOpen(false)}
+                {...calAttrs}
                 className="rounded-full bg-azure px-5 py-3 text-base font-semibold text-white"
               >
                 {t.common.appointment}

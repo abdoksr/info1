@@ -1,6 +1,7 @@
 import { Phone, MapPin, Mail, Linkedin, MessageCircle } from "lucide-react";
 import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL, LOGO_URL } from "@/lib/siteData";
 import { useI18n } from "@/lib/i18n";
+import { calAttrs } from "@/lib/calBooking";
 import { scrollToId } from "@/lib/lenis";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/infonexusconsulting";
@@ -78,7 +79,7 @@ export default function Footer() {
             </ul>
             <button
               data-testid="footer-cta-button"
-              onClick={() => scrollToId("#contact")}
+              {...calAttrs}
               className="mt-6 inline-flex items-center rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy transition-colors duration-300"
             >
               {t.common.appointment}
