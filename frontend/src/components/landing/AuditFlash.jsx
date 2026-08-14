@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import { Stethoscope, ArrowRight, ShieldCheck, ClipboardList, Lock, MapPin } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { scrollToId } from "@/lib/lenis";
+import { calAttrs } from "@/lib/calBooking";
 
 const CHIP_ICONS = [ShieldCheck, ClipboardList, Lock, MapPin];
 
-export default function AuditFlash({ onRequestDiagnostic }) {
+export default function AuditFlash() {
   const { t } = useI18n();
   return (
-    <section id="audit" className="relative py-16 md:py-20">
+    <section id="diagnostic" className="relative py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -52,10 +52,7 @@ export default function AuditFlash({ onRequestDiagnostic }) {
             <div className="lg:justify-self-end">
               <button
                 data-testid="audit-cta-diagnostic"
-                onClick={() => {
-                  onRequestDiagnostic?.();
-                  scrollToId("#contact");
-                }}
+                {...calAttrs}
                 className="group inline-flex w-full lg:w-auto items-center justify-center gap-2 rounded-full border-2 border-navy bg-transparent px-8 py-4 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5"
               >
                 {t.audit.cta}

@@ -11,7 +11,7 @@ export const translations = {
       contact: "Contact",
     },
     common: {
-      appointment: "Prendre rendez-vous",
+      appointment: "Demander mon diagnostic IT gratuit",
       zone: "Marrakech et environs",
     },
     hero: {
@@ -22,8 +22,8 @@ export const translations = {
         [{ t: "On s'occupe de la " }, { t: "sécurité.", accent: true }],
       ],
       subtitle:
-        "La cybersécurité discrète et fiable pour les cliniques, cabinets médicaux, laboratoires, centres médicaux et PME à Marrakech. Sans jargon, sans stress — juste la tranquillité d'esprit.",
-      ctaPrimary: "Prendre rendez-vous",
+        "Une informatique fiable pour les cliniques, cabinets médicaux, laboratoires, centres médicaux et PME à Marrakech : une infrastructure solide, la continuité de votre activité et la protection de vos données — sans jargon, sans stress.",
+      ctaPrimary: "Demander mon diagnostic IT gratuit",
       ctaSecondary: "Découvrir nos solutions",
       chipMonitoring: "Surveillance continue",
       cardLabel: "dédié à votre sérénité",
@@ -40,27 +40,26 @@ export const translations = {
         { num: "04", title: "Une méthode claire, sans jargon", body: "Nous expliquons chaque décision avec des mots simples. Vous comprenez toujours ce qui est fait, et pourquoi." },
       ],
     },
+    audit: {
+      label: "Diagnostic IT",
+      title: "Diagnostic IT initial — Gratuit",
+      desc:
+        "Un premier échange pour comprendre votre situation et identifier ce qui compte vraiment pour votre établissement. Selon vos besoins, on peut ensuite vous accompagner en mise à niveau (SETUP), en suivi (CARE), en sécurisation (SECURE) — ou une combinaison des trois.",
+      cta: "Demander mon diagnostic IT gratuit",
+      chips: ["Spécialisation santé", "Méthode structurée", "Confidentialité", "Accompagnement local"],
+    },
     solutions: {
-      label: "Nos solutions",
-      heading: "Trois niveaux d'accompagnement, une seule promesse.",
+      label: "Nos services",
+      heading: "Nos solutions informatiques.",
       paragraph:
-        "Du suivi essentiel à la gouvernance complète : choisissez le niveau de sérénité qui correspond à votre établissement. On s'occupe du reste.",
-      popular: "Le plus choisi",
+        "Du diagnostic à la sécurisation, on adapte l'accompagnement à votre situation réelle.",
+      duration: "Suivi dans la durée",
       cta: "Demander un devis",
       packs: [
-        { name: "Protection Essentielle", tagline: "Quelqu'un surveille votre informatique à votre place.", highlighted: false, benefits: ["Chaque mois, on repère les failles avant qu'elles ne posent problème.", "Vos données patients restent récupérables, même en cas de coup dur.", "Un point mensuel simple et clair sur l'état de votre sécurité.", "Une réponse à vos questions par email sous 8h ouvrées."] },
-        { name: "Sécurité Managée", tagline: "Une équipe cyber dédiée, sans avoir à recruter.", highlighted: true, benefits: ["Tout ce qui est inclus dans Protection Essentielle.", "Une surveillance active qui détecte les menaces en continu.", "Un tableau de bord en ligne pour suivre votre sécurité à tout moment.", "Vos équipes entraînées à repérer les arnaques, avec une aide prioritaire."] },
-        { name: "RSSI Externalisé", tagline: "Un directeur cybersécurité à la demande.", highlighted: false, benefits: ["Tout ce qui est inclus dans Sécurité Managée.", "Un responsable cybersécurité dédié à votre établissement, sans l'embaucher.", "Une sécurité pilotée dans la durée, avec des audits réguliers.", "Un accompagnement pour rester conforme et prendre les bonnes décisions."] },
+        { name: "SETUP — Mise à niveau informatique", tagline: "Corriger, installer ou moderniser les éléments nécessaires pour obtenir une base informatique fiable.", note: "Mission ponctuelle, définie sur devis selon le besoin réel.", highlighted: false, benefits: ["On corrige et fiabilise les postes, le réseau et les sauvegardes.", "On installe ou modernise les éléments essentiels manquants.", "Une base informatique saine, prête pour la suite.", "Un point clair de ce qui a été fait, en mots simples."] },
+        { name: "CARE — Suivi & maintenance", tagline: "Suivre, maintenir et assister l'environnement informatique dans la durée.", highlighted: true, benefits: ["Un suivi régulier de votre environnement informatique.", "Des sauvegardes vérifiées et un environnement maintenu à jour.", "Une assistance quand vous en avez besoin, sans stress.", "Un point périodique clair sur l'état de vos systèmes."] },
+        { name: "SECURE — Sécurisation", tagline: "Renforcer la protection des accès, données, réseau et équipements selon les risques.", highlighted: false, benefits: ["On renforce la protection des accès et des données patients.", "On sécurise le réseau et les équipements selon vos risques.", "Vos équipes sensibilisées aux arnaques les plus courantes.", "Une sécurité adaptée à votre établissement, sans jargon."] },
       ],
-    },
-    audit: {
-      label: "Audit Flash",
-      title: "Un premier diagnostic de votre sécurité, sans engagement.",
-      desc:
-        "En quelques jours, nous dressons un état des lieux clair de votre établissement : ce qui protège vos données patients, ce qui mérite attention, et par où commencer.",
-      cta: "Demander un diagnostic",
-      interest: "Audit Flash — Diagnostic",
-      chips: ["Spécialisation santé", "Méthode structurée", "Confidentialité", "Accompagnement local"],
     },
     health: {
       label: "Secteur santé",
@@ -114,7 +113,7 @@ export const translations = {
       contactTitle: "Contact",
       social: "Suivez-nous",
       rights: "Tous droits réservés.",
-      baseline: "Cybersécurité sereine · Santé & PME",
+      baseline: "INFORMATIQUE • CONTINUITÉ • SÉCURITÉ",
     },
   },
 
@@ -128,7 +127,7 @@ export const translations = {
       contact: "اتصل بنا",
     },
     common: {
-      appointment: "احجز موعداً",
+      appointment: "اطلب تشخيصاً معلوماتياً مجانياً",
       zone: "مراكش والنواحي",
     },
     hero: {
@@ -139,8 +138,8 @@ export const translations = {
         [{ t: "ونحن نتولّى " }, { t: "الأمن.", accent: true }],
       ],
       subtitle:
-        "أمن سيبراني موثوق ودون تعقيد للعيادات والمكاتب الطبية والمختبرات والمراكز الطبية والشركات الصغيرة والمتوسطة في مراكش. دون مصطلحات تقنية ودون قلق — فقط راحة البال.",
-      ctaPrimary: "احجز موعداً",
+        "معلوماتية موثوقة للعيادات والمكاتب الطبية والمختبرات والمراكز الطبية والشركات الصغيرة والمتوسطة في مراكش: بنية تحتية متينة، واستمرارية نشاطكم، وحماية بياناتكم — دون مصطلحات تقنية ودون قلق.",
+      ctaPrimary: "اطلب تشخيصاً معلوماتياً مجانياً",
       ctaSecondary: "اكتشف حلولنا",
       chipMonitoring: "مراقبة مستمرة",
       cardLabel: "مكرّسون لراحة بالكم",
@@ -157,27 +156,26 @@ export const translations = {
         { num: "04", title: "منهجية واضحة دون مصطلحات معقّدة", body: "نشرح كلّ قرار بكلمات بسيطة. تفهمون دائماً ما يُنجَز، ولماذا." },
       ],
     },
+    audit: {
+      label: "تشخيص معلوماتي",
+      title: "تشخيص معلوماتي أوّلي — مجاني",
+      desc:
+        "تواصلٌ أوّل لفهم وضعكم وتحديد ما يهمّ فعلاً مؤسستكم. وحسب احتياجاتكم، يمكننا بعد ذلك مرافقتكم في التحديث (SETUP)، والمتابعة (CARE)، والتأمين (SECURE) — أو الثلاثة معاً.",
+      cta: "اطلب تشخيصاً معلوماتياً مجانياً",
+      chips: ["تخصّص في قطاع الصحة", "منهجية منظّمة", "سرّية تامة", "مرافقة محلية"],
+    },
     solutions: {
-      label: "حلولنا",
-      heading: "ثلاثة مستويات من المرافقة، ووعد واحد.",
+      label: "خدماتنا",
+      heading: "حلولنا المعلوماتية.",
       paragraph:
-        "من المتابعة الأساسية إلى الحوكمة الكاملة: اختاروا مستوى راحة البال المناسب لمؤسستكم. ونحن نتكفّل بالباقي.",
-      popular: "الأكثر اختياراً",
+        "من التشخيص إلى التأمين، نكيّف المرافقة حسب وضعكم الحقيقي.",
+      duration: "متابعة على المدى الطويل",
       cta: "اطلب عرض سعر",
       packs: [
-        { name: "الحماية الأساسية", tagline: "من يراقب نظامكم المعلوماتي نيابةً عنكم.", highlighted: false, benefits: ["كل شهر نكتشف الثغرات قبل أن تسبّب لكم أي مشكلة.", "تبقى بيانات مرضاكم قابلة للاسترجاع حتى عند وقوع عطل.", "تقرير شهري بسيط وواضح عن حالة أمنكم.", "ردّ على أسئلتكم عبر البريد الإلكتروني خلال 8 ساعات عمل."] },
-        { name: "الأمن المُدار", tagline: "فريق أمن سيبراني مخصّص، دون الحاجة إلى التوظيف.", highlighted: true, benefits: ["كل ما تتضمّنه باقة الحماية الأساسية.", "مراقبة نشطة تكشف التهديدات باستمرار.", "لوحة تحكّم عبر الإنترنت لمتابعة أمنكم في أي وقت.", "تدريب فرقكم على كشف عمليات الاحتيال، مع دعم ذي أولوية."] },
-        { name: "مدير أمن معلومات خارجي", tagline: "مدير أمن سيبراني عند الطلب.", highlighted: false, benefits: ["كل ما تتضمّنه باقة الأمن المُدار.", "مدير أمن سيبراني مخصّص لمؤسستكم، دون الحاجة إلى توظيفه.", "أمن مُدار على المدى الطويل مع تدقيقات منتظمة.", "مرافقة للبقاء متوافقين ولاتخاذ القرارات الصحيحة."] },
+        { name: "SETUP — تحديث المعدات المعلوماتية", tagline: "إصلاح أو تركيب أو تحديث ما يلزم للحصول على أساس معلوماتي موثوق.", note: "مهمة ظرفية، تُحدَّد بعرض سعر حسب الحاجة الفعلية.", highlighted: false, benefits: ["نصلح ونعزّز موثوقية الأجهزة والشبكة والنسخ الاحتياطية.", "نركّب أو نحدّث العناصر الأساسية الناقصة.", "أساس معلوماتي سليم وجاهز لما بعده.", "بيان واضح لما تمّ إنجازه، بكلمات بسيطة."] },
+        { name: "CARE — المتابعة والصيانة", tagline: "متابعة وصيانة ومساندة البيئة المعلوماتية على المدى الطويل.", highlighted: true, benefits: ["متابعة منتظمة لبيئتكم المعلوماتية.", "نسخ احتياطية مُتحقَّق منها وبيئة محدّثة باستمرار.", "مساندة عند الحاجة، دون قلق.", "تقرير دوري واضح عن حالة أنظمتكم."] },
+        { name: "SECURE — التأمين", tagline: "تعزيز حماية الولوج والبيانات والشبكة والمعدات وفق المخاطر.", highlighted: false, benefits: ["نعزّز حماية الولوج وبيانات المرضى.", "نؤمّن الشبكة والمعدات حسب مخاطركم.", "توعية فرقكم بأكثر عمليات الاحتيال شيوعاً.", "أمن ملائم لمؤسستكم، دون مصطلحات معقّدة."] },
       ],
-    },
-    audit: {
-      label: "تشخيص سريع",
-      title: "تشخيص أوّلي لأمنكم، دون أي التزام.",
-      desc:
-        "في بضعة أيام، نضع بين أيديكم صورة واضحة عن وضع مؤسستكم: ما يحمي بيانات مرضاكم، وما يستحقّ الانتباه، ومن أين تبدؤون.",
-      cta: "اطلب تشخيصاً",
-      interest: "تشخيص سريع",
-      chips: ["تخصّص في قطاع الصحة", "منهجية منظّمة", "سرّية تامة", "مرافقة محلية"],
     },
     health: {
       label: "قطاع الصحة",
@@ -231,7 +229,7 @@ export const translations = {
       contactTitle: "اتصل بنا",
       social: "تابعونا",
       rights: "جميع الحقوق محفوظة.",
-      baseline: "أمن سيبراني هادئ · الصحة والشركات الصغيرة والمتوسطة",
+      baseline: "معلوماتية • استمرارية • أمن",
     },
   },
 };

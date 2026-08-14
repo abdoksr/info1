@@ -30,10 +30,10 @@ function App() {
         <Header />
         <main>
           <Hero />
+          <AuditFlash />
           <WhyInfonexus />
           <Solutions onSelectPack={setSelectedPackIndex} />
           <HealthSector />
-          <AuditFlash onRequestDiagnostic={() => setSelectedPackIndex("diagnostic")} />
           <Process />
           <Contact selectedPackIndex={selectedPackIndex} />
         </main>

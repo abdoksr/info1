@@ -63,7 +63,7 @@ export default function Header() {
           <a
             data-testid="header-phone-link"
             href={`tel:${PHONE_TEL}`}
-            className="flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200"
+            className="flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
           >
             <Phone className="h-4 w-4" strokeWidth={2.2} />
             <span dir="ltr">{PHONE_DISPLAY}</span>

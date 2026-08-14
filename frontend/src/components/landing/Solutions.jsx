@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Sparkles } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import { scrollToId } from "@/lib/lenis";
@@ -43,8 +43,8 @@ export default function Solutions({ onSelectPack }) {
               }`}
             >
               {pack.highlighted && (
-                <div className="absolute -top-3 left-8 inline-flex items-center gap-1.5 rounded-full bg-azure px-3 py-1 text-xs font-semibold text-white shadow-lg">
-                  <Sparkles className="h-3.5 w-3.5" /> {t.solutions.popular}
+                <div className="absolute -top-3 left-8 rtl:left-auto rtl:right-8 inline-flex items-center rounded-full bg-azure px-3 py-1 text-xs font-semibold text-white shadow-lg">
+                  {t.solutions.duration}
                 </div>
               )}
               <h3
@@ -61,6 +61,11 @@ export default function Solutions({ onSelectPack }) {
               >
                 {pack.tagline}
               </p>
+              {pack.note && (
+                <p className={`mt-2 text-xs ${pack.highlighted ? "text-blue-200" : "text-slate-400"}`}>
+                  {pack.note}
+                </p>
+              )}
 
               <div
                 className={`my-6 h-px w-full ${pack.highlighted ? "bg-white/15" : "bg-slate-100"}`}
