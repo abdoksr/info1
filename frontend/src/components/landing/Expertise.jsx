@@ -1,9 +1,10 @@
-import { MessagesSquare, FolderOpen, PanelsTopLeft, ArrowDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
 import { Reveal } from "./Reveal";
+import { Assessment, Documents, PracticeSoftware } from "./ServiceIllustrations";
 
-const icons = [MessagesSquare, FolderOpen, PanelsTopLeft];
+const illustrations = [Assessment, Documents, PracticeSoftware];
 
 export default function Expertise() {
   const { t } = useI18n();
@@ -22,10 +23,10 @@ export default function Expertise() {
         </Reveal>
         <div className="divide-y divide-[#d1deef]">
           {copy.areas.map((area, i) => {
-            const Icon = icons[i];
+            const Illustration = illustrations[i];
             return (
-              <article className="flex items-start gap-4 sm:gap-6 py-6 first:pt-0 last:pb-0" key={i}>
-                <Icon className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 mt-0.5 text-azure" strokeWidth={1.7} aria-hidden="true" />
+              <article className="flex items-start gap-3 sm:gap-6 py-6 first:pt-0 last:pb-0" key={i}>
+                <Illustration />
                 <div>
                   <h3 className="text-navy font-bold text-lg sm:text-xl">{area.title}</h3>
                   <p className="mt-2 text-[0.965rem] leading-relaxed text-slate-700">{area.text}</p>

@@ -16,9 +16,9 @@ export default function Specialties({ onContact, open, onToggle }) {
           const text = copy[key];
           return (
             <article key={key} className="flex flex-col items-start">
-              <img src={isDental ? dental : consultation} alt={text.alt} width={isDental ? 1536 : 1254}
-                height={isDental ? 1024 : 1254} loading="lazy" decoding="async"
-                className={`w-full aspect-[1.9/1] object-cover rounded-3xl ring-1 ring-black/5 ${isDental ? "object-[center_32%]" : "object-[center_33%]"}`} />
+              <img src={isDental ? dental : consultation} alt={text.alt} width={1400}
+                height={isDental ? 936 : 2097} loading="lazy" decoding="async"
+                className={`w-full aspect-[8/5] object-cover rounded-3xl ring-1 ring-black/5 ${isDental ? "object-center" : "object-[center_78%]"}`} />
               <h3 className="mt-6 text-xl sm:text-2xl font-bold tracking-tight text-navy">{text.title}</h3>
               <p className="mt-2 text-[0.825rem] font-semibold text-azure">{text.status}</p>
               <p className="mt-3 mb-3 leading-relaxed text-slate-700">{text.text}</p>

@@ -15,7 +15,7 @@ export const translations = {
       subtitle: "INFONEXUS accompagne les professionnels de santé au Maroc. Nous conseillons votre équipe sur le choix de ses outils, l’organisation des documents et le stockage. Nous concevons aussi des logiciels adaptés à votre pratique.",
       discover: "Nos expertises",
       sectors: "Voir les spécialités",
-      imageAlt: "Un conseiller et deux professionnelles de santé échangent autour d’un ordinateur dans un cabinet.",
+      imageAlt: "Salle d’attente lumineuse avec des chaises blanches, des plantes et un écran mural.",
     },
     expertise: {
       label: "Nos expertises",
@@ -35,7 +35,7 @@ export const translations = {
         status: "Étude des besoins documentaires",
         text: "Comment retrouver les radios, les photos et les devis liés à un plan de traitement ? Nous étudions avec vous le classement des dossiers et vos besoins de stockage.",
         action: "Parler du stockage de mes fichiers",
-        alt: "Un dentiste consulte une radiographie panoramique sur son poste de travail.",
+        alt: "Fauteuil de soins et écran sur bras articulé dans un cabinet dentaire.",
       },
       gyn: {
         title: "Gynécologie et obstétrique",
@@ -43,7 +43,7 @@ export const translations = {
         text: "D’une visite à l’autre, comment garder le fil du suivi de grossesse ? Explorez un dossier fictif dans la maquette d’INFONEXUS MEDICAL.",
         action: "Explorer la maquette",
         hide: "Masquer la maquette",
-        alt: "Une gynécologue reçoit une patiente enceinte dans son cabinet.",
+        alt: "Échographe avec son écran de contrôle et ses sondes en salle d’examen.",
       },
       other: {
         title: "Vous exercez une autre spécialité ?",
@@ -111,7 +111,7 @@ export const translations = {
       subtitle: "تواكب إنفونكسوس مهنيي الصحة في المغرب. نقدّم لفريقكم المشورة في اختيار الأدوات وتنظيم الوثائق وتخزينها، ونطوّر برامج تناسب طبيعة عملكم.",
       discover: "مجالات خبرتنا",
       sectors: "استكشفوا التخصصات",
-      imageAlt: "مستشار يناقش مع مهنيّتين في قطاع الصحة طرق العمل في العيادة أمام حاسوب.",
+      imageAlt: "قاعة انتظار مضيئة فيها كراسٍ بيضاء ونباتات وشاشة على الحائط.",
     },
     expertise: {
       label: "مجالات خبرتنا",
@@ -131,7 +131,7 @@ export const translations = {
         status: "دراسة احتياجات إدارة الوثائق",
         text: "كيف تجدون صور الأشعة والصور الفوتوغرافية وتقديرات التكلفة المرتبطة بكل خطة علاج؟ ندرس معكم طريقة تصنيف الملفات وسعة التخزين المطلوبة.",
         action: "مناقشة احتياجات التخزين",
-        alt: "طبيب أسنان يراجع صورة أشعة بانورامية على شاشة الحاسوب.",
+        alt: "كرسي علاج وشاشة مثبّتة على ذراع متحرّكة في عيادة طب الأسنان.",
       },
       gyn: {
         title: "طب النساء والتوليد",
@@ -139,7 +139,7 @@ export const translations = {
         text: "كيف تتابعون الحمل من زيارة إلى أخرى؟ استكشفوا ملف مريضة افتراضياً في النموذج التفاعلي لتطبيق إنفونكسوس ميديكال.",
         action: "استكشاف النموذج",
         hide: "إخفاء النموذج",
-        alt: "طبيبة نساء وتوليد تستقبل مريضة حاملاً في عيادتها.",
+        alt: "جهاز تصوير بالموجات فوق الصوتية مع شاشة ومجسّات في غرفة الفحص.",
       },
       other: {
         title: "هل تعملون في تخصص آخر؟",

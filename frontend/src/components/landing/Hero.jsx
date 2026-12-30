@@ -99,10 +99,10 @@ export default function Hero() {
           <img
             src={conseil}
             alt={t.hero.imageAlt}
-            width="1254"
-            height="1254"
+            width="1800"
+            height="1201"
             fetchPriority="high"
-            className="aspect-square w-full object-cover"
+            className="w-full aspect-[4/3] lg:aspect-square object-cover object-[65%_center]"
           />
         </motion.div>
       </div>

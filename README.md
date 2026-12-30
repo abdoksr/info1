@@ -5,10 +5,20 @@ La vitrine présente l’entreprise et ses activités auprès des professionnels
 ## Version de travail
 
 - Le dossier [frontend](frontend/README.md) contient le site React bilingue et sa fonction de contact pour Vercel.
-- Les trois scènes sont des illustrations générées par IA. Les polices et les visuels sont intégrés au site.
+- Les photographies, les pictogrammes et les polices sont intégrés au site.
 - Le parcours dentaire propose un échange sur les besoins de stockage. Le parcours gynécologique ouvre une maquette de suivi sur un dossier fictif, puis une demande de présentation guidée. Les autres professionnels peuvent décrire leurs besoins.
 - Le formulaire permet de modifier les choix proposés ou de laisser la spécialité et le sujet vides. Les messages ne doivent contenir aucune donnée de patient.
 - Les dossiers historiques `backend/`, `memory/` et `test_reports/` documentent la version antérieure. Le déploiement de cette branche utilise uniquement `frontend/`. Aucune migration des anciennes demandes de contact n’est réalisée.
+
+## Crédits photographiques
+
+Les photos illustrent des lieux de soins sans personne visible. Elles ne représentent ni des locaux d’INFONEXUS ni des références clients. Le site utilise des copies locales au format WebP et adapte leur cadrage en CSS.
+
+| Emplacement | Photographie | Crédit | Licence |
+| --- | --- | --- | --- |
+| Accueil | [Salle d’attente](https://unsplash.com/photos/modern-waiting-room-with-white-chairs-and-plants-VBzRklOb7JA) | Hanna Yamamoto © 2022, publiée par Amelia Lowell (@keyhealthcare) | [Unsplash](https://unsplash.com/license) |
+| Médecine dentaire | [Cabinet dentaire](https://unsplash.com/photos/modern-dental-office-with-chair-and-equipment-e7MJLM5VGjY) | Benyamin Bohlouli | [Unsplash](https://unsplash.com/license) |
+| Gynécologie et obstétrique | [Échographe](https://www.pexels.com/photo/photo-of-an-ultrasound-machine-7108390/) | Pavel Danilyuk | [Pexels](https://www.pexels.com/license/) |
 
 ## Vérifications avant diffusion
 
