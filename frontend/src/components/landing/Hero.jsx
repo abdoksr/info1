@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
-import conseil from "@/assets/conseil.webp";
+import cabinet from "@/assets/conseil.webp";
+import hopital from "@/assets/hopital.webp";
 import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
 
@@ -21,7 +22,7 @@ export default function Hero() {
   const { t } = useI18n();
   return (
     <section id="accueil" className="relative overflow-hidden hero-glow pt-[76px]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-7 pb-12 md:pt-14 md:pb-20 grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-12 items-center">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-7 pb-12 md:pt-14 md:pb-20 grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-6 sm:gap-8 lg:gap-12 items-center">
         <div className="relative z-10 min-w-0">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -59,7 +60,7 @@ export default function Hero() {
             custom={0}
             initial="hidden"
             animate="show"
-            className="mt-6 max-w-[33rem] text-base sm:text-lg leading-relaxed text-slate-600"
+            className="mt-5 sm:mt-6 max-w-[33rem] text-base sm:text-lg leading-relaxed text-slate-600"
             data-testid="hero-subtitle"
           >
             {t.hero.subtitle}
@@ -70,7 +71,7 @@ export default function Hero() {
             custom={0.12}
             initial="hidden"
             animate="show"
-            className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+            className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
           >
             <button
               data-testid="hero-cta-discover"
@@ -94,15 +95,22 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.98, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-xl mx-auto overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_34px_72px_-34px_rgba(1,13,31,0.42)]"
+          className="relative w-full aspect-[1.33] lg:aspect-[1.08] max-w-xl mx-auto"
         >
           <img
-            src={conseil}
+            src={cabinet}
             alt={t.hero.imageAlt}
-            width="1800"
-            height="1201"
+            width="1500"
+            height="1000"
             fetchPriority="high"
-            className="w-full aspect-[4/3] lg:aspect-square object-cover object-[65%_center]"
+            className="absolute top-0 right-0 w-[92%] h-[88%] object-cover object-[49%_center] rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_28px_65px_-36px_rgba(1,13,31,0.42)]"
+          />
+          <img
+            src={hopital}
+            alt={t.hero.hospitalAlt}
+            width="700"
+            height="700"
+            className="absolute bottom-0 left-0 w-[40%] aspect-[1.1] object-cover rounded-3xl sm:rounded-[1.75rem] border-[5px] sm:border-[7px] border-white shadow-[0_16px_40px_-20px_rgba(1,13,31,0.38)]"
           />
         </motion.div>
       </div>

@@ -74,8 +74,18 @@ def scenario(browser, origin, width, language):
     assert not re.search(r"Demander une démo|Découvrir ce module|Fonctionnalités|Module choisi|استكشاف هذا القسم",
                          page.locator("body").inner_text(), re.I)
     expect(page.locator('[data-testid^="pack-card-"]')).to_have_count(0)
-    expect(page.locator('#accueil img')).to_have_count(1)
-    assert "conseil." in page.locator("#accueil img").get_attribute("src")
+    for section, assets in {
+        "accueil": ["conseil", "hopital"],
+        "expertises": ["outils", "classement", "portable"],
+    }.items():
+        expect(page.locator(f"#{section} img")).to_have_count(len(assets))
+        for asset in assets:
+            photo = page.locator(f'#{section} img[src*="{asset}."]')
+            expect(photo).to_be_visible()
+            expect(photo).to_have_attribute("alt", re.compile(r"\S"))
+    schedule = page.locator("#expertises svg").filter(has_text="09:30")
+    expect(schedule).to_have_count(1)
+    expect(schedule).to_contain_text("Exemple" if language == "fr" else "مثال")
     for photo in ("dentaire", "consultation"):
         expect(page.locator(f'#specialites img[src*="{photo}."]')).to_have_count(1)
 

@@ -12,13 +12,19 @@ La vitrine présente l’entreprise et ses activités auprès des professionnels
 
 ## Crédits photographiques
 
-Les photos illustrent des lieux de soins sans personne visible. Elles ne représentent ni des locaux d’INFONEXUS ni des références clients. Le site utilise des copies locales au format WebP et adapte leur cadrage en CSS.
+Les photos illustrent des lieux de soins et des outils de travail sans personne visible. Elles ne représentent ni des locaux d’INFONEXUS ni des références clients. Le site utilise des copies locales au format WebP et adapte leur cadrage en CSS.
 
 | Emplacement | Photographie | Crédit | Licence |
 | --- | --- | --- | --- |
-| Accueil | [Salle d’attente](https://unsplash.com/photos/modern-waiting-room-with-white-chairs-and-plants-VBzRklOb7JA) | Hanna Yamamoto © 2022, publiée par Amelia Lowell (@keyhealthcare) | [Unsplash](https://unsplash.com/license) |
+| Accueil | [Salle de consultation](https://www.pexels.com/photo/special-medical-bed-desk-and-chairs-in-medical-cabinet-7789616/) | Ivan Babydov | [Pexels](https://www.pexels.com/license/) |
+| Accueil | [Couloir d’hôpital](https://www.pexels.com/photo/bright-hospital-corridor-with-windows-37036967/) | Renata Rafa | [Pexels](https://www.pexels.com/license/) |
+| Conseil | [Poste de travail et stéthoscope](https://www.pexels.com/photo/computer-desk-laptop-stethoscope-48604/) | Negative Space | [Pexels](https://www.pexels.com/license/) |
+| Documents | [Trieur de documents](https://www.pexels.com/photo/opened-folder-for-documents-on-table-4792288/) | Anete Lusina | [Pexels](https://www.pexels.com/license/) |
+| Logiciels | [Ordinateur portable](https://www.pexels.com/photo/close-up-shot-of-a-laptop-near-pens-in-a-glass-and-a-plant-8534092/) | Hanna Pad | [Pexels](https://www.pexels.com/license/) |
 | Médecine dentaire | [Cabinet dentaire](https://unsplash.com/photos/modern-dental-office-with-chair-and-equipment-e7MJLM5VGjY) | Benyamin Bohlouli | [Unsplash](https://unsplash.com/license) |
 | Gynécologie et obstétrique | [Échographe](https://www.pexels.com/photo/photo-of-an-ultrasound-machine-7108390/) | Pavel Danilyuk | [Pexels](https://www.pexels.com/license/) |
+
+L’agenda affiché sur l’ordinateur est une illustration bilingue en SVG avec des créneaux fictifs. Il ne s’agit pas d’une capture de données réelles.
 
 ## Vérifications avant diffusion
 
