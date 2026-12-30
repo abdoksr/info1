@@ -56,7 +56,7 @@ export default function Header() {
           <Brand />
         </button>
 
-        <div className="hidden xl:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-3">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.href}
@@ -70,12 +70,12 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="hidden xl:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <LanguageToggle />
           <a
             data-testid="header-phone-link"
             href={`tel:${PHONE_TEL}`}
-            className="flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
+            className="hidden xl:flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
           >
             <Phone className="h-4 w-4" strokeWidth={2.2} />
             <span dir="ltr">{PHONE_DISPLAY}</span>
@@ -85,11 +85,11 @@ export default function Header() {
             onClick={() => handleNav("#contact")}
             className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(15,129,253,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,13,31,0.28)] transition-[transform,background-color,box-shadow] duration-300"
           >
-            {t.common.appointment}
+            {t.common.presentation}
           </button>
         </div>
 
-        <div className="xl:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <LanguageToggle />
           <button
             data-testid="mobile-menu-toggle"
@@ -115,7 +115,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="xl:hidden overflow-y-auto max-h-[calc(100dvh-76px)] bg-white/95 backdrop-blur-xl border-b border-black/5"
+            className="lg:hidden overflow-y-auto max-h-[calc(100dvh-76px)] bg-white/95 backdrop-blur-xl border-b border-black/5"
           >
             <div className="px-5 py-4 flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -140,7 +140,7 @@ export default function Header() {
                 onClick={() => handleNav("#contact")}
                 className="rounded-full bg-azure px-5 py-3 text-base font-semibold text-white"
               >
-                {t.common.appointment}
+                {t.common.presentation}
               </button>
             </div>
           </motion.div>

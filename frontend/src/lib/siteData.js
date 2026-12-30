@@ -8,15 +8,6 @@ export const LOGO_URL = logoImg;
 
 export const NAV_ITEMS = [
   { key: "accueil", href: "#accueil" },
-  { key: "solutions", href: "#solutions" },
-  { key: "pourquoi", href: "#pourquoi" },
-  { key: "sante", href: "#sante" },
+  { key: "application", href: "#application" },
   { key: "contact", href: "#contact" },
 ];
-
-export const IMAGES = {
-  network:
-    "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGNhbG0lMjBibHVlJTIwbmV0d29yayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1ODQ2OTYyfDA&ixlib=rb-4.1.0&q=85&w=1400",
-  clinic:
-    "https://images.unsplash.com/photo-1777269749032-d8d458ae594d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjbGluaWMlMjBpbnRlcmlvciUyMGNhbG18ZW58MHx8fHwxNzg1ODQ2OTYxfDA&ixlib=rb-4.1.0&q=85&w=1400",
-};

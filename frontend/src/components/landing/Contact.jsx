@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import { Phone, Mail, MapPin, ArrowRight, Loader2, MessageCircle, X } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Loader2, MessageCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -13,12 +13,11 @@ const emptyForm = { nom: "", etablissement: "", telephone: "", message: "", webs
 const offlinePreview = window.location.protocol === "file:" ||
   document.querySelector('meta[name="offline-preview"]') !== null;
 
-export default function Contact({ selectedPackIndex, onClearPack }) {
+export default function Contact() {
   const { t } = useI18n();
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
-  const selectedPackName = t.solutions.packs[selectedPackIndex]?.name || "";
 
   const update = (k) => (e) => {
     const value = e.target.value;
@@ -42,7 +41,7 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, pack: selectedPackName }),
+        body: JSON.stringify(form),
         signal: controller.signal,
         redirect: "error",
       });
@@ -52,7 +51,6 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
       setFeedback("success");
       toast.success(t.contact.success);
       setForm(emptyForm);
-      onClearPack();
     } catch {
       setFeedback("error");
     } finally {
@@ -64,7 +62,7 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
   return (
     <section id="contact" className="relative py-16 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-y-7 lg:gap-x-16 items-start">
           <div>
             <Reveal>
               <span className="text-sm font-semibold uppercase tracking-[0.2em] text-azure">
@@ -72,7 +70,7 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="mt-4 font-display font-bold tracking-tight text-ink text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08]">
+              <h2 className="mt-4 font-display font-bold tracking-tight text-ink text-3xl sm:text-4xl xl:text-[2.75rem] xl:leading-[1.14]">
                 {t.contact.heading}
               </h2>
             </Reveal>
@@ -82,60 +80,61 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
               </p>
             </Reveal>
 
-            <div className="mt-7 space-y-4">
-              <a
-                href={`tel:${PHONE_TEL}`}
-                data-testid="contact-phone-block"
-                className="group flex items-center gap-4 rounded-2xl bg-navy p-5 text-white shadow-[0_20px_45px_-25px_rgba(1,13,31,0.7)] hover:-translate-y-0.5 transition-transform duration-300"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
-                  <Phone className="h-5 w-5" strokeWidth={2.2} />
-                </div>
-                <div className="flex-1">
-                  <div className="text-xs text-blue-200">{t.contact.callDirect}</div>
-                  <div dir="ltr" className="font-display text-lg font-bold">{PHONE_DISPLAY}</div>
-                </div>
-                <ArrowRight className="h-5 w-5 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all rtl:rotate-180" />
-              </a>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 max-w-md">{t.contact.audience}</p>
+          </div>
+          <div className="space-y-3 lg:col-start-1 lg:row-start-2">
+            <a
+              href={`tel:${PHONE_TEL}`}
+              data-testid="contact-phone-block"
+              className="group flex items-center gap-3 sm:gap-4 rounded-2xl bg-navy p-4 sm:p-5 text-white shadow-[0_20px_45px_-25px_rgba(1,13,31,0.7)] hover:-translate-y-0.5 transition-transform duration-300"
+            >
+              <div className="shrink-0 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white/10">
+                <Phone className="h-5 w-5" strokeWidth={2.2} />
+              </div>
+              <div className="flex-1">
+                <div className="text-xs text-blue-200">{t.contact.callDirect}</div>
+                <div dir="ltr" className="font-display text-base sm:text-lg font-bold">{PHONE_DISPLAY}</div>
+              </div>
+              <ArrowRight className="h-5 w-5 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all rtl:rotate-180" />
+            </a>
 
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="contact-whatsapp-block"
-                className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5 hover:border-azure/40 transition-colors duration-300"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure/10">
-                  <MessageCircle className="h-5 w-5 text-azure" strokeWidth={2.2} />
-                </div>
-                <div>
-                  <div className="text-xs text-slate-400">{t.contact.whatsappSub}</div>
-                  <div className="font-semibold text-navy" dir="ltr">{PHONE_DISPLAY}</div>
-                </div>
-              </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="contact-whatsapp-block"
+              className="flex items-center gap-3 sm:gap-4 rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-azure/40 transition-colors duration-300"
+            >
+              <div className="shrink-0 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-azure/10">
+                <MessageCircle className="h-5 w-5 text-azure" strokeWidth={2.2} />
+              </div>
+              <div>
+                <div className="text-xs text-slate-400">{t.contact.whatsappSub}</div>
+                <div className="font-semibold text-navy" dir="ltr">{PHONE_DISPLAY}</div>
+              </div>
+            </a>
 
-              <a
-                href={`mailto:${EMAIL_DISPLAY}`}
-                data-testid="contact-email-block"
-                className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5 hover:border-azure/40 transition-colors duration-300"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure/10">
-                  <Mail className="h-5 w-5 text-azure" strokeWidth={2.2} />
-                </div>
-                <div>
-                  <div className="text-xs text-slate-400">{t.contact.writeUs}</div>
-                  <div className="break-all font-semibold text-navy" dir="ltr">{EMAIL_DISPLAY}</div>
-                </div>
-              </a>
+            <a
+              href={`mailto:${EMAIL_DISPLAY}`}
+              data-testid="contact-email-block"
+              className="flex items-center gap-3 sm:gap-4 rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-azure/40 transition-colors duration-300"
+            >
+              <div className="shrink-0 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-azure/10">
+                <Mail className="h-5 w-5 text-azure" strokeWidth={2.2} />
+              </div>
+              <div>
+                <div className="text-xs text-slate-400">{t.contact.writeUs}</div>
+                <div className="break-all font-semibold text-navy" dir="ltr">{EMAIL_DISPLAY}</div>
+              </div>
+            </a>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure/10">
-                  <MapPin className="h-5 w-5 text-azure" strokeWidth={2.2} />
-                </div>
-                <div>
-                  <div className="text-xs text-slate-400">{t.contact.zoneLabel}</div>
-                  <div className="font-semibold text-navy">{t.common.zone}</div>
-                </div>
+            <div className="flex items-center gap-3 sm:gap-4 rounded-2xl border border-slate-200 p-4 sm:p-5">
+              <div className="shrink-0 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-azure/10">
+                <MapPin className="h-5 w-5 text-azure" strokeWidth={2.2} />
+              </div>
+              <div>
+                <div className="text-xs text-slate-400">{t.contact.zoneLabel}</div>
+                <div className="font-semibold text-navy">{t.common.zone}</div>
               </div>
             </div>
           </div>
@@ -145,17 +144,13 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-3xl bg-white border border-slate-200 p-5 sm:p-9 shadow-[0_40px_80px_-45px_rgba(1,13,31,0.35)]"
+            className="row-start-2 lg:row-start-1 lg:row-span-2 lg:col-start-2 rounded-3xl bg-white border border-slate-200 p-5 sm:p-9 shadow-[0_40px_80px_-45px_rgba(1,13,31,0.35)]"
           >
-            {selectedPackName && (
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-azure/10 px-4 py-1.5 text-sm font-medium text-navy" data-testid="selected-pack-badge">
-                {t.contact.interest} · {selectedPackName}
-                <button type="button" disabled={loading} onClick={onClearPack} aria-label={t.contact.remove} className="p-1 rounded-full hover:bg-white">
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            )}
+            <h3 className="text-xl text-navy font-bold mb-3">{t.contact.request}</h3>
             <form onSubmit={submit} className="space-y-5" data-testid="contact-form" aria-busy={loading}>
+              {offlinePreview && (
+                <p className="rounded-lg px-3 py-2.5 bg-blue-50 text-blue-900 text-sm" role="note">{t.contact.preview}</p>
+              )}
               <input aria-hidden="true" className="hidden" tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={update("website")} />
               <p id="contact-privacy" className="text-sm leading-relaxed text-slate-600">{t.contact.privacy}</p>
               <div className="grid sm:grid-cols-2 gap-5">
@@ -204,7 +199,7 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
                   value={form.message}
                   onChange={update("message")}
                   placeholder={t.contact.placeholders.message}
-                  className="min-h-[130px] rounded-xl border-slate-200 bg-slate-50/50 focus-visible:ring-azure focus-visible:border-azure resize-none"
+                  className="min-h-[102px] rounded-xl border-slate-200 bg-slate-50/50 focus-visible:ring-azure focus-visible:border-azure resize-none"
                 />
               </div>
 
@@ -212,7 +207,7 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
                 type="submit"
                 data-testid="contact-submit-button"
                 disabled={loading || offlinePreview}
-                className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-azure px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(15,129,253,0.6)] hover:bg-navy disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color] duration-300 hover:-translate-y-0.5"
+                className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-azure px-4 py-4 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(15,129,253,0.6)] hover:bg-navy disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color] duration-300 hover:-translate-y-0.5"
               >
                 {loading ? (
                   <>
@@ -225,9 +220,11 @@ export default function Contact({ selectedPackIndex, onClearPack }) {
                   </>
                 )}
               </button>
-              <p role="status" aria-live="polite" className={`text-sm leading-relaxed text-center ${feedback === "error" || feedback === "validationError" ? "text-red-700" : "text-navy"}`}>
-                {offlinePreview ? t.contact.preview : feedback && t.contact[feedback]}
-              </p>
+              {!offlinePreview && (
+                <p role="status" aria-live="polite" className={`text-sm leading-relaxed text-center ${feedback === "error" || feedback === "validationError" ? "text-red-700" : "text-navy"}`}>
+                  {feedback && t.contact[feedback]}
+                </p>
+              )}
             </form>
           </motion.div>
         </div>

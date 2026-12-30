@@ -105,13 +105,11 @@ html[lang="ar"] :is(h1, h2, h3, h4, .font-display) {
 }
 html[lang="ar"] .uppercase { letter-spacing: 0; }
 html[lang="ar"] h1 > span { padding-block: 0.1em; }
-.hero-texture { mask-image: radial-gradient(ellipse at top, black 5%, transparent 72%); }
 @layer utilities {
     .text-azure { color: #096acb; }
     .bg-azure { background-color: #096acb; }
 }
 h1 .text-azure { color: #0c79e7; }
-#process .text-azure, #process .uppercase { color: #75baff; }
 #contact .text-slate-400 { color: #52647b; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

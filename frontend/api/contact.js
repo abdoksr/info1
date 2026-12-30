@@ -2,7 +2,7 @@
 const nodemailer = require("nodemailer");
 
 const MAX_BYTES = 24 * 1024;
-const LIMITS = { nom: 120, telephone: 40, etablissement: 160, message: 3000, pack: 120, website: 0 };
+const LIMITS = { nom: 120, telephone: 40, etablissement: 160, message: 3000, website: 0 };
 
 function validate(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
@@ -34,7 +34,6 @@ function emailContent(form) {
     ["Nom", form.nom],
     ["Établissement", form.etablissement],
     ["Téléphone", form.telephone],
-    ["Module", form.pack],
     ["Message", form.message],
   ].filter(([, value]) => value);
 
@@ -44,12 +43,14 @@ function emailContent(form) {
     return `<tr><th align="left" valign="top" style="padding:10px;color:#475569">${label}</th>
       <td dir="auto" style="padding:10px;overflow-wrap:anywhere">${content}</td></tr>`;
   }).join("");
+  const subject = "INFONEXUS MEDICAL — Demande de présentation de l’application";
+  const intro = "Un cabinet de gynécologie et d’obstétrique souhaite découvrir INFONEXUS MEDICAL, actuellement en développement.";
   return {
-    subject: "INFONEXUS MEDICAL — Demande de démonstration professionnelle",
-    text: "Demande de démonstration pour un cabinet de gynécologie. INFONEXUS MEDICAL est en développement.\n\n" + fields.map(([label, value]) => `${label} — ${value}`).join("\n\n"),
+    subject,
+    text: [subject, intro, ...fields.map(([label, value]) => `${label} — ${value}`)].join("\n\n"),
     html: `<table style="font:15px Arial,sans-serif;color:#0f172a;max-width:600px">
-      <caption style="background:#010D1F;color:white;padding:20px">INFONEXUS MEDICAL · Demande de démonstration professionnelle</caption>
-      <tbody><tr><td colspan="2" style="padding:10px">Demande pour un cabinet de gynécologie. INFONEXUS MEDICAL est en développement.</td></tr>${rows}</tbody></table>`,
+      <caption style="background:#010D1F;color:white;padding:20px">${subject}</caption>
+      <tbody><tr><td colspan="2" style="padding:10px">${intro}</td></tr>${rows}</tbody></table>`,
   };
 }
 

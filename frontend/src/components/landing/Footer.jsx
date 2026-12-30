@@ -82,7 +82,7 @@ export default function Footer() {
               onClick={() => scrollToId("#contact")}
               className="mt-6 inline-flex items-center rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy transition-colors duration-300"
             >
-              {t.common.appointment}
+              {t.common.presentation}
             </button>
           </div>
         </div>

@@ -15,9 +15,12 @@ export function initLenis() {
 export function scrollToId(id) {
   const el = document.querySelector(id);
   if (!el) return;
+  // Une visite dépliée ou un déplacement au clavier peut modifier le défilement natif.
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 76);
   if (lenis) {
-    lenis.scrollTo(el, { offset: -76, duration: 0.85 });
+    lenis.resize();
+    lenis.scrollTo(top, { duration: 0.65 });
   } else {
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: "instant" });
+    window.scrollTo({ top, behavior: "instant" });
   }
 }

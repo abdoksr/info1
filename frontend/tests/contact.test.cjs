@@ -43,7 +43,7 @@ async function request(body, { method = "POST", headers, env, send } = {}) {
 test("Envoi accepté en TLS avec adresse de destination fixe et contenu échappé", async () => {
   const form = {
     ...valid, nom: " Camille & Léa ", etablissement: "Centre <A>",
-    message: "Bonjour\n<image>", pack: "Agenda", website: "",
+    message: "Bonjour\n<image>", website: "",
   };
   const { response, options, mails } = await request(JSON.stringify(form));
   assert.equal(response.code, 200);
@@ -61,9 +61,11 @@ test("Envoi accepté en TLS avec adresse de destination fixe et contenu échapp�
   assert.match(mail.html, /Centre &lt;A&gt;/);
   assert.match(mail.html, /Bonjour<br>&lt;image&gt;/);
   assert.match(mail.html, /tel:\+212600000000/);
-  assert.match(mail.text, /Module — Agenda/);
+  assert.match(mail.text, /Demande de présentation de l’application/);
+  assert.match(mail.text, /Message — Bonjour\n<image>/);
   assert.equal(mail.from.name, "INFONEXUS MEDICAL");
-  assert.match(mail.subject, /Demande de démonstration professionnelle/);
+  assert.match(mail.subject, /Demande de présentation de l’application/);
+  assert.match(mail.html, /Demande de présentation de l’application/);
   assert.match(mail.html, /gynécologie.*en développement/);
   assert.doesNotMatch(mail.html, /Consulting|Diagnostic|Pack/i);
   assert.doesNotMatch(mail.subject, /Camille/);
@@ -107,8 +109,17 @@ test("Corps absent ou malformé, traitements de champs et piège antispam", asyn
   }
 });
 
+test("Le champ retiré pack est refusé avant tout envoi", async () => {
+  for (const pack of ["Agenda", ""]) {
+    const { response, options, mails } = await request({ ...valid, pack });
+    assert.equal(response.code, 400);
+    assert.equal(options, undefined);
+    assert.equal(mails.length, 0);
+  }
+});
+
 test("Les limites sont inclusives et les valeurs trop longues ne sont pas tronquées", async () => {
-  const lengths = { nom: 120, etablissement: 160, telephone: 40, message: 3000, pack: 120 };
+  const lengths = { nom: 120, etablissement: 160, telephone: 40, message: 3000 };
   for (const [key, max] of Object.entries(lengths)) {
     const value = key === "telephone" ? valid.telephone.padEnd(max) : "a".repeat(max);
     assert.equal((await request({ ...valid, [key]: value })).response.code, 200);
