@@ -27,7 +27,7 @@ export default function Solutions({ onSelectPack }) {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid md:grid-cols-3 gap-6">
+        <div className="mt-14 grid lg:grid-cols-3 gap-6">
           {t.solutions.packs.map((pack, i) => (
             <motion.div
               key={pack.name}
@@ -43,7 +43,7 @@ export default function Solutions({ onSelectPack }) {
               }`}
             >
               {pack.highlighted && (
-                <div className="absolute -top-3 left-8 rtl:left-auto rtl:right-8 inline-flex items-center rounded-full bg-azure px-3 py-1 text-xs font-semibold text-white shadow-lg">
+                <div className="absolute -top-3 start-5 sm:start-8 inline-flex items-center rounded-full bg-azure px-3 py-1 text-xs font-semibold text-white shadow-lg">
                   {t.solutions.duration}
                 </div>
               )}

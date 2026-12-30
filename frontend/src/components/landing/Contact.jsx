@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
 import { toast } from "sonner";
-import { Phone, Mail, MapPin, ArrowRight, Loader2, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Loader2, MessageCircle, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -10,41 +9,60 @@ import { PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/sit
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const emptyForm = { nom: "", etablissement: "", telephone: "", message: "", website: "" };
+const offlinePreview = window.location.protocol === "file:" ||
+  document.querySelector('meta[name="offline-preview"]') !== null;
 
-export default function Contact({ selectedPackIndex }) {
+export default function Contact({ selectedPackIndex, onClearPack }) {
   const { t } = useI18n();
-  const [form, setForm] = useState({ nom: "", etablissement: "", telephone: "", message: "" });
+  const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
-  const selectedPackName =
-    selectedPackIndex === "diagnostic"
-      ? t.audit.interest
-      : typeof selectedPackIndex === "number"
-      ? t.solutions.packs[selectedPackIndex]?.name || ""
-      : "";
+  const [feedback, setFeedback] = useState("");
+  const selectedPackName = t.solutions.packs[selectedPackIndex]?.name || "";
 
-  const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const update = (k) => (e) => {
+    const value = e.target.value;
+    setFeedback("");
+    setForm((previous) => ({ ...previous, [k]: value }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.nom.trim() || !form.telephone.trim()) {
-      toast.error(t.contact.validationError);
+    if (loading || offlinePreview) return;
+    const phone = form.telephone.replace(/[\s().-]/gu, "");
+    if (!form.nom.trim() || !/^\+?[0-9٠-٩۰-۹]{7,15}$/.test(phone)) {
+      setFeedback("validationError");
       return;
     }
+    setFeedback("");
     setLoading(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25000);
     try {
-      await axios.post(`${API}/contact`, { ...form, pack: selectedPackName });
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, pack: selectedPackName }),
+        signal: controller.signal,
+        redirect: "error",
+      });
+      if (!response.ok || (await response.json()).status !== "success") {
+        throw new Error("Contact request was not confirmed");
+      }
+      setFeedback("success");
       toast.success(t.contact.success);
-      setForm({ nom: "", etablissement: "", telephone: "", message: "" });
-    } catch (err) {
-      toast.error(t.contact.error);
+      setForm(emptyForm);
+      onClearPack();
+    } catch {
+      setFeedback("error");
     } finally {
+      window.clearTimeout(timeout);
       setLoading(false);
     }
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-32">
+    <section id="contact" className="relative py-16 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16">
           <div>
@@ -64,7 +82,7 @@ export default function Contact({ selectedPackIndex }) {
               </p>
             </Reveal>
 
-            <div className="mt-10 space-y-4">
+            <div className="mt-7 space-y-4">
               <a
                 href={`tel:${PHONE_TEL}`}
                 data-testid="contact-phone-block"
@@ -106,7 +124,7 @@ export default function Contact({ selectedPackIndex }) {
                 </div>
                 <div>
                   <div className="text-xs text-slate-400">{t.contact.writeUs}</div>
-                  <div className="font-semibold text-navy">{EMAIL_DISPLAY}</div>
+                  <div className="break-all font-semibold text-navy" dir="ltr">{EMAIL_DISPLAY}</div>
                 </div>
               </a>
 
@@ -127,19 +145,24 @@ export default function Contact({ selectedPackIndex }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-3xl bg-white border border-slate-200 p-7 sm:p-9 shadow-[0_40px_80px_-45px_rgba(1,13,31,0.35)]"
+            className="rounded-3xl bg-white border border-slate-200 p-5 sm:p-9 shadow-[0_40px_80px_-45px_rgba(1,13,31,0.35)]"
           >
             {selectedPackName && (
               <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-azure/10 px-4 py-1.5 text-sm font-medium text-navy" data-testid="selected-pack-badge">
-                {t.contact.interest} {selectedPackName}
+                {t.contact.interest} · {selectedPackName}
+                <button type="button" disabled={loading} onClick={onClearPack} aria-label={t.contact.remove} className="p-1 rounded-full hover:bg-white">
+                  <X className="h-4 w-4" />
+                </button>
               </div>
             )}
-            <form onSubmit={submit} className="space-y-5" data-testid="contact-form">
+            <form onSubmit={submit} className="space-y-5" data-testid="contact-form" aria-busy={loading}>
+              <input aria-hidden="true" className="hidden" tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={update("website")} />
+              <p id="contact-privacy" className="text-sm leading-relaxed text-slate-600">{t.contact.privacy}</p>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <Label htmlFor="nom" className="text-sm font-medium text-slate-700">{t.contact.fields.nom} *</Label>
                   <Input
-                    id="nom"
+                    id="nom" name="nom" disabled={loading} autoComplete="name" required maxLength={120}
                     data-testid="contact-input-nom"
                     value={form.nom}
                     onChange={update("nom")}
@@ -150,7 +173,7 @@ export default function Contact({ selectedPackIndex }) {
                 <div className="space-y-2">
                   <Label htmlFor="etablissement" className="text-sm font-medium text-slate-700">{t.contact.fields.etablissement}</Label>
                   <Input
-                    id="etablissement"
+                    id="etablissement" name="etablissement" disabled={loading} autoComplete="organization" maxLength={160}
                     data-testid="contact-input-etablissement"
                     value={form.etablissement}
                     onChange={update("etablissement")}
@@ -163,7 +186,7 @@ export default function Contact({ selectedPackIndex }) {
               <div className="space-y-2">
                 <Label htmlFor="telephone" className="text-sm font-medium text-slate-700">{t.contact.fields.telephone} *</Label>
                 <Input
-                  id="telephone"
+                  id="telephone" name="telephone" disabled={loading} type="tel" autoComplete="tel" required maxLength={40}
                   data-testid="contact-input-telephone"
                   value={form.telephone}
                   onChange={update("telephone")}
@@ -176,7 +199,7 @@ export default function Contact({ selectedPackIndex }) {
               <div className="space-y-2">
                 <Label htmlFor="message" className="text-sm font-medium text-slate-700">{t.contact.fields.message}</Label>
                 <Textarea
-                  id="message"
+                  id="message" name="message" disabled={loading} maxLength={3000} aria-describedby="contact-privacy"
                   data-testid="contact-input-message"
                   value={form.message}
                   onChange={update("message")}
@@ -188,7 +211,7 @@ export default function Contact({ selectedPackIndex }) {
               <button
                 type="submit"
                 data-testid="contact-submit-button"
-                disabled={loading}
+                disabled={loading || offlinePreview}
                 className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-azure px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(15,129,253,0.6)] hover:bg-navy disabled:opacity-60 disabled:cursor-not-allowed transition-[transform,background-color] duration-300 hover:-translate-y-0.5"
               >
                 {loading ? (
@@ -202,8 +225,8 @@ export default function Contact({ selectedPackIndex }) {
                   </>
                 )}
               </button>
-              <p className="text-xs text-slate-500 text-center">
-                {t.contact.privacy}
+              <p role="status" aria-live="polite" className={`text-sm leading-relaxed text-center ${feedback === "error" || feedback === "validationError" ? "text-red-700" : "text-navy"}`}>
+                {offlinePreview ? t.contact.preview : feedback && t.contact[feedback]}
               </p>
             </form>
           </motion.div>

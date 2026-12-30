@@ -2,234 +2,167 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 export const translations = {
   fr: {
-    dir: "ltr",
-    nav: {
-      accueil: "Accueil",
-      solutions: "Nos solutions",
-      pourquoi: "Pourquoi Infonexus",
-      sante: "Secteur santé",
-      contact: "Contact",
-    },
-    common: {
-      appointment: "Demander mon diagnostic IT gratuit",
-      zone: "Marrakech et environs",
-    },
+    title: "INFONEXUS MEDICAL | Logiciel de gynécologie et d’obstétrique au Maroc",
+    nav: { accueil: "Accueil", solutions: "Fonctionnalités", pourquoi: "Le cabinet", sante: "Suivi de grossesse", contact: "Contact" },
+    common: { appointment: "Demander une démo", zone: "Marrakech, Maroc", menu: "Menu", close: "Fermer le menu" },
     hero: {
-      badge: "MSSP local · Marrakech",
+      badge: "INFONEXUS MEDICAL · En développement",
       lines: [
-        [{ t: "Vous vous concentrez" }],
-        [{ t: "sur vos patients." }],
-        [{ t: "On s'occupe de la " }, { t: "sécurité.", accent: true }],
+        [{ t: "Un logiciel pour " }],
+        [{ t: "votre cabinet de " }],
+        [{ t: "gynécologie.", accent: true }],
       ],
-      subtitle:
-        "Une informatique fiable pour les cliniques, cabinets médicaux, laboratoires, centres médicaux et PME à Marrakech : une infrastructure solide, la continuité de votre activité et la protection de vos données — sans jargon, sans stress.",
-      ctaPrimary: "Demander mon diagnostic IT gratuit",
-      ctaSecondary: "Découvrir nos solutions",
-      chipMonitoring: "Surveillance continue",
-      cardLabel: "dédié à votre sérénité",
+      subtitle: "Du premier rendez-vous au suivi de grossesse, retrouvez les consultations, les ordonnances et les prochains contrôles dans le dossier de chaque patiente.",
+      ctaPrimary: "Demander une démo", ctaSecondary: "Voir les fonctionnalités",
+      chipMonitoring: "Pour les gynécologues", cardTitle: "Suivi obstétrical", cardLabel: "Les visites par date",
+      imageAlt: "Intérieur d’un établissement de santé",
     },
     why: {
-      label: "Pourquoi Infonexus",
-      heading: "La confiance se construit sur des gestes simples.",
-      paragraph:
-        "Nous ne vendons pas de la peur. Nous offrons un partenaire fiable qui prend en charge la sécurité de vos systèmes pour que vous puissiez vous consacrer à l'essentiel : votre métier et vos patients.",
+      label: "Au cabinet",
+      heading: "Où en étiez-vous à la dernière visite ?",
+      paragraph: "Une patiente revient pour un contrôle. Avant de commencer, vous voulez relire vos notes, vérifier la dernière ordonnance et retrouver les examens prévus.",
       items: [
-        { num: "01", title: "Une expertise réseau & cybersécurité au service de la santé", body: "Nous connaissons le quotidien des cliniques et cabinets médicaux. Vos contraintes deviennent notre point de départ, pas une découverte." },
-        { num: "02", title: "La tranquillité d'esprit, avant tout", body: "Notre travail est de rendre la sécurité invisible pour vous. Vous continuez votre activité pendant que nous veillons, en arrière-plan." },
-        { num: "03", title: "Un accompagnement de proximité", body: "Basés à Marrakech, nous sommes présents et réactifs. Un interlocuteur qui vous connaît, joignable quand vous en avez besoin." },
-        { num: "04", title: "Une méthode claire, sans jargon", body: "Nous expliquons chaque décision avec des mots simples. Vous comprenez toujours ce qui est fait, et pourquoi." },
+        { num: "01", title: "Commencer par l’agenda", body: "Depuis la liste du jour, repérez la prochaine consultation et ouvrez le dossier de la patiente." },
+        { num: "02", title: "Relire la visite précédente", body: "Retrouvez le motif de consultation, vos observations et les prescriptions dans leur ordre chronologique." },
+        { num: "03", title: "Documenter la consultation", body: "Consignez les éléments de la visite et préparez l’ordonnance dans le même dossier." },
+        { num: "04", title: "Prévoir la suite", body: "Notez les points à revoir et convenez du prochain rendez-vous avant le départ de la patiente." },
       ],
     },
-    audit: {
-      label: "Diagnostic IT",
-      title: "Diagnostic IT initial — Gratuit",
-      desc:
-        "Un premier échange pour comprendre votre situation et identifier ce qui compte vraiment pour votre établissement. Selon vos besoins, on peut ensuite vous accompagner en mise à niveau (SETUP), en suivi (CARE), en sécurisation (SECURE) — ou une combinaison des trois.",
-      cta: "Demander mon diagnostic IT gratuit",
-      chips: ["Spécialisation santé", "Méthode structurée", "Confidentialité", "Accompagnement local"],
+    demo: {
+      label: "Démonstration",
+      title: "Explorez un dossier fictif, visite après visite.",
+      desc: "INFONEXUS MEDICAL est en développement pour les gynécologues-obstétriciens au Maroc. Lors de la démonstration, choisissez le parcours qui correspond à votre pratique et partagez vos besoins.",
+      cta: "Demander une démo",
+      chips: ["Agenda", "Dossier de la patiente", "Suivi obstétrical", "Ordonnances"],
     },
     solutions: {
-      label: "Nos services",
-      heading: "Nos solutions informatiques.",
-      paragraph:
-        "Du diagnostic à la sécurisation, on adapte l'accompagnement à votre situation réelle.",
-      duration: "Suivi dans la durée",
-      cta: "Demander un devis",
+      label: "Fonctionnalités",
+      heading: "De l’agenda à l’ordonnance",
+      paragraph: "Sélectionnez le module que vous souhaitez découvrir en priorité lors de la démonstration.",
+      duration: "Gynécologie et obstétrique", cta: "Découvrir ce module",
       packs: [
-        { name: "SETUP — Mise à niveau informatique", tagline: "Corriger, installer ou moderniser les éléments nécessaires pour obtenir une base informatique fiable.", note: "Mission ponctuelle, définie sur devis selon le besoin réel.", highlighted: false, benefits: ["On corrige et fiabilise les postes, le réseau et les sauvegardes.", "On installe ou modernise les éléments essentiels manquants.", "Une base informatique saine, prête pour la suite.", "Un point clair de ce qui a été fait, en mots simples."] },
-        { name: "CARE — Suivi & maintenance", tagline: "Suivre, maintenir et assister l'environnement informatique dans la durée.", highlighted: true, benefits: ["Un suivi régulier de votre environnement informatique.", "Des sauvegardes vérifiées et un environnement maintenu à jour.", "Une assistance quand vous en avez besoin, sans stress.", "Un point périodique clair sur l'état de vos systèmes."] },
-        { name: "SECURE — Sécurisation", tagline: "Renforcer la protection des accès, données, réseau et équipements selon les risques.", highlighted: false, benefits: ["On renforce la protection des accès et des données patients.", "On sécurise le réseau et les équipements selon vos risques.", "Vos équipes sensibilisées aux arnaques les plus courantes.", "Une sécurité adaptée à votre établissement, sans jargon."] },
+        { name: "Agenda du cabinet", tagline: "Organisez les consultations de la journée et les visites à venir.", benefits: ["Planning des rendez-vous", "Motif de la visite", "Modification d’un créneau", "Prochain contrôle"] },
+        { name: "Dossier de la patiente", tagline: "Gardez le fil des consultations gynécologiques et du suivi de grossesse.", highlighted: true, benefits: ["Antécédents de la patiente", "Historique des consultations", "Visites prénatales", "Notes et examens de suivi"] },
+        { name: "Ordonnances", tagline: "Retrouvez les prescriptions dans le contexte de chaque consultation.", benefits: ["Préparation de l’ordonnance", "Lien avec la consultation", "Historique des prescriptions", "Impression au cabinet"] },
       ],
     },
     health: {
-      label: "Secteur santé",
-      heading: "Pensé pour le quotidien des cliniques et cabinets.",
-      paragraph:
-        "Cliniques privées, cabinets médicaux, laboratoires, centres médicaux : chaque établissement de santé a ses exigences. Nous les avons faites nôtres, avec une approche calme et attentive, adaptée à la réalité du terrain.",
+      label: "Suivi de grossesse", heading: "D’une consultation prénatale à la suivante",
+      paragraph: "À chaque visite, les informations de la grossesse en cours complètent l’historique gynécologique de la patiente.",
       points: [
-        { title: "Continuité des soins", body: "Vos outils restent disponibles, jour après jour, sans interruption qui perturbe vos consultations." },
-        { title: "Confidentialité des dossiers", body: "Les données de vos patients sont protégées avec le plus grand soin, en toute discrétion." },
-        { title: "Disponibilité permanente", body: "Une veille continue de vos systèmes pour que rien ne s'arrête au mauvais moment." },
+        { title: "Repères de la grossesse", body: "Situez la visite dans la chronologie de la grossesse et retrouvez les dates importantes." },
+        { title: "Observations et examens", body: "Relisez vos notes et les examens consignés à chaque consultation." },
+        { title: "Prochaine visite", body: "Gardez les points à revoir à portée de main lorsque vous fixez le prochain rendez-vous." },
       ],
-      commitment:
-        "Notre engagement : que vous n'ayez jamais à penser à la sécurité de vos systèmes. On veille, vous vous concentrez sur vos patients.",
-      signature: "Infonexus Consulting",
-      marquee: ["Cliniques privées", "Cabinets médicaux", "Laboratoires", "Centres médicaux", "Centres d'imagerie", "Cabinets dentaires", "Pharmacies"],
+      commitment: "Pour la démonstration, nous utilisons uniquement des dossiers fictifs. Vous n’avez aucun dossier de patiente à préparer.",
+      signature: "INFONEXUS MEDICAL", imageAlt: "Espace d’accueil d’un établissement de santé",
+      marquee: ["Agenda", "Gynécologie", "Dossier de la patiente", "Suivi de grossesse", "Consultations", "Ordonnances"],
     },
     process: {
-      label: "Comment ça se passe",
-      heading: "Un parcours simple, du premier appel au suivi.",
+      label: "Votre démonstration", heading: "Comment se déroule la présentation ?",
       steps: [
-        { num: "01", title: "Premier échange", body: "On prend le temps de vous écouter et de comprendre votre activité. Sans engagement, sans discours technique." },
-        { num: "02", title: "Diagnostic en douceur", body: "On évalue vos systèmes et vos usages pour identifier ce qui compte vraiment pour vous, en toute transparence." },
-        { num: "03", title: "Mise en place discrète", body: "On sécurise vos outils sans perturber votre quotidien. Vous continuez à travailler comme d'habitude." },
-        { num: "04", title: "Suivi continu", body: "On veille en permanence et on vous tient informé simplement. Vous respirez, on garde l'œil ouvert." },
+        { num: "01", title: "Votre demande", body: "Indiquez vos coordonnées professionnelles et le module qui vous intéresse." },
+        { num: "02", title: "Un premier échange", body: "Nous vous rappelons pour convenir d’un créneau et préciser les usages à explorer." },
+        { num: "03", title: "Un exemple concret", body: "Suivez une consultation fictive, de la prise de rendez-vous à la prescription." },
+        { num: "04", title: "Vos retours", body: "Dites-nous ce qui manque pour adapter le logiciel à l’organisation de votre cabinet." },
       ],
     },
     contact: {
-      label: "Contact",
-      heading: "Discutons de vos besoins.",
-      paragraph:
-        "Un premier échange sans engagement pour comprendre votre situation. Nous vous recontactons rapidement.",
-      callDirect: "Appelez-nous directement",
-      whatsapp: "WhatsApp",
-      whatsappSub: "Écrivez-nous sur WhatsApp",
-      writeUs: "Écrivez-nous",
-      zoneLabel: "Zone d'intervention",
-      interest: "Intérêt :",
-      fields: { nom: "Nom", etablissement: "Établissement", telephone: "Téléphone", message: "Message" },
-      placeholders: { nom: "Votre nom", etablissement: "Clinique, cabinet, laboratoire…", telephone: "+212 …", message: "Parlez-nous de votre établissement et de vos besoins…" },
-      submit: "Envoyer ma demande",
-      submitting: "Envoi en cours…",
-      privacy: "Vos informations restent confidentielles et ne servent qu'à vous recontacter.",
-      validationError: "Merci d'indiquer au moins votre nom et votre téléphone.",
-      success: "Votre demande a bien été envoyée. Nous vous recontactons rapidement.",
-      error: "Une erreur est survenue. Réessayez ou appelez-nous.",
+      label: "Contact professionnel", heading: "Demandez votre démonstration",
+      paragraph: "Cette présentation s’adresse aux gynécologues-obstétriciens. Pour un rendez-vous médical, contactez directement votre médecin.",
+      callDirect: "Appelez-nous", whatsappSub: "Écrivez-nous sur WhatsApp", writeUs: "Envoyez-nous un e-mail",
+      zoneLabel: "Localisation", interest: "Module choisi", remove: "Retirer le module",
+      fields: { nom: "Votre nom", etablissement: "Cabinet", telephone: "Téléphone professionnel", message: "Votre demande" },
+      placeholders: { nom: "Dr …", etablissement: "Nom du cabinet", telephone: "+212 …", message: "Quels aspects du logiciel souhaitez-vous découvrir ?" },
+      submit: "Envoyer ma demande", submitting: "Envoi en cours…",
+      privacy: "Utilisez uniquement vos coordonnées professionnelles. N’indiquez aucun nom de patiente ni aucune donnée médicale.",
+      validationError: "Vérifiez votre nom et votre numéro de téléphone professionnel (7 à 15 chiffres).",
+      success: "Votre demande a été envoyée. Nous vous recontacterons pour organiser la démonstration.",
+      error: "Envoi non confirmé. Votre saisie est conservée. Réessayez ou contactez-nous par téléphone.",
+      preview: "Aperçu hors ligne. L’envoi du formulaire est désactivé.",
     },
     footer: {
-      tagline:
-        "Votre partenaire cybersécurité de proximité à Marrakech, spécialisé pour les établissements de santé. Vous vous concentrez sur vos patients, on veille sur vos systèmes.",
-      navTitle: "Navigation",
-      contactTitle: "Contact",
-      social: "Suivez-nous",
-      rights: "Tous droits réservés.",
-      baseline: "INFORMATIQUE • CONTINUITÉ • SÉCURITÉ",
+      tagline: "Logiciel de gynécologie et d’obstétrique en développement au Maroc.",
+      navTitle: "Navigation", contactTitle: "Contact", social: "Suivez-nous", rights: "Tous droits réservés.",
+      baseline: "GYNÉCOLOGIE • OBSTÉTRIQUE",
     },
   },
-
   ar: {
-    dir: "rtl",
-    nav: {
-      accueil: "الرئيسية",
-      solutions: "حلولنا",
-      pourquoi: "لماذا إنفونيكسوس",
-      sante: "قطاع الصحة",
-      contact: "اتصل بنا",
-    },
-    common: {
-      appointment: "اطلب تشخيصاً معلوماتياً مجانياً",
-      zone: "مراكش والنواحي",
-    },
+    title: "إنفونكسوس ميديكال | برنامج لعيادات طب النساء والتوليد بالمغرب",
+    nav: { accueil: "الرئيسية", solutions: "الوظائف", pourquoi: "في العيادة", sante: "متابعة الحمل", contact: "تواصل معنا" },
+    common: { appointment: "طلب عرض توضيحي", zone: "مراكش، المغرب", menu: "القائمة", close: "إغلاق القائمة" },
     hero: {
-      badge: "مزوّد خدمات أمنية محلي · مراكش",
-      lines: [
-        [{ t: "أنتم تركّزون على" }],
-        [{ t: "مرضاكم." }],
-        [{ t: "ونحن نتولّى " }, { t: "الأمن.", accent: true }],
-      ],
-      subtitle:
-        "معلوماتية موثوقة للعيادات والمكاتب الطبية والمختبرات والمراكز الطبية والشركات الصغيرة والمتوسطة في مراكش: بنية تحتية متينة، واستمرارية نشاطكم، وحماية بياناتكم — دون مصطلحات تقنية ودون قلق.",
-      ctaPrimary: "اطلب تشخيصاً معلوماتياً مجانياً",
-      ctaSecondary: "اكتشف حلولنا",
-      chipMonitoring: "مراقبة مستمرة",
-      cardLabel: "مكرّسون لراحة بالكم",
+      badge: "INFONEXUS MEDICAL · قيد التطوير",
+      lines: [[{ t: "برنامج لعيادات " }], [{ t: "طبّ النساء " }], [{ t: "والتوليد.", accent: true }]],
+      subtitle: "من الموعد الأول إلى متابعة الحمل، تجدون تفاصيل الاستشارات والوصفات الطبية والمواعيد المقبلة في ملف كل مريضة.",
+      ctaPrimary: "طلب عرض توضيحي", ctaSecondary: "اكتشاف وظائف البرنامج",
+      chipMonitoring: "لأطباء وطبيبات النساء والتوليد", cardTitle: "متابعة الحمل", cardLabel: "كل الزيارات في سجل واحد",
+      imageAlt: "فضاء داخلي بمؤسسة صحية",
     },
     why: {
-      label: "لماذا إنفونيكسوس",
-      heading: "الثقة تُبنى على أفعال بسيطة يومية.",
-      paragraph:
-        "نحن لا نبيع الخوف. نقدّم لكم شريكاً موثوقاً يتولّى أمن أنظمتكم كي تتفرّغوا لما يهمّ حقاً: عملكم ومرضاكم.",
+      label: "في العيادة", heading: "ماذا سجّلتم في الزيارة السابقة؟",
+      paragraph: "عندما تعود المريضة للمتابعة، تحتاجون إلى مراجعة ملاحظاتكم وآخر وصفة طبية والفحوصات المقررة قبل بدء الاستشارة.",
       items: [
-        { num: "01", title: "خبرة في الشبكات والأمن السيبراني في خدمة الصحة", body: "نعرف يوميّات العيادات والمكاتب الطبية. قيودكم هي نقطة انطلاقنا، لا مفاجأة نكتشفها." },
-        { num: "02", title: "راحة البال قبل كل شيء", body: "مهمّتنا أن نجعل الأمن غير مرئي بالنسبة لكم. تواصلون عملكم بينما نسهر نحن في الخلفية." },
-        { num: "03", title: "مرافقة قريبة منكم", body: "مقرّنا في مراكش، فنحن حاضرون وسريعو الاستجابة. جهة اتصال واحدة تعرفكم، متاحة عند الحاجة." },
-        { num: "04", title: "منهجية واضحة دون مصطلحات معقّدة", body: "نشرح كلّ قرار بكلمات بسيطة. تفهمون دائماً ما يُنجَز، ولماذا." },
+        { num: "01", title: "البدء بجدول المواعيد", body: "اطّلعوا على استشارات اليوم وافتحوا ملف المريضة انطلاقاً من موعدها." },
+        { num: "02", title: "مراجعة الزيارة السابقة", body: "راجعوا سبب الاستشارة والملاحظات والوصفات حسب تسلسلها الزمني." },
+        { num: "03", title: "توثيق الاستشارة", body: "سجّلوا تفاصيل الزيارة وأعدّوا الوصفة الطبية في الملف نفسه." },
+        { num: "04", title: "الاستعداد للزيارة المقبلة", body: "دوّنوا ما يحتاج إلى متابعة وحدّدوا مع المريضة موعدها المقبل قبل مغادرتها." },
       ],
     },
-    audit: {
-      label: "تشخيص معلوماتي",
-      title: "تشخيص معلوماتي أوّلي — مجاني",
-      desc:
-        "تواصلٌ أوّل لفهم وضعكم وتحديد ما يهمّ فعلاً مؤسستكم. وحسب احتياجاتكم، يمكننا بعد ذلك مرافقتكم في التحديث (SETUP)، والمتابعة (CARE)، والتأمين (SECURE) — أو الثلاثة معاً.",
-      cta: "اطلب تشخيصاً معلوماتياً مجانياً",
-      chips: ["تخصّص في قطاع الصحة", "منهجية منظّمة", "سرّية تامة", "مرافقة محلية"],
+    demo: {
+      label: "عرض توضيحي", title: "اكتشفوا ملفاً افتراضياً، زيارة بعد أخرى.",
+      desc: "إنفونكسوس ميديكال برنامج قيد التطوير، مخصّص لأطباء وطبيبات النساء والتوليد في المغرب. اختاروا خلال العرض ما يهمّكم في عملكم اليومي وشاركونا احتياجاتكم.",
+      cta: "طلب عرض توضيحي", chips: ["المواعيد", "ملف المريضة", "متابعة الحمل", "الوصفات الطبية"],
     },
     solutions: {
-      label: "خدماتنا",
-      heading: "حلولنا المعلوماتية.",
-      paragraph:
-        "من التشخيص إلى التأمين، نكيّف المرافقة حسب وضعكم الحقيقي.",
-      duration: "متابعة على المدى الطويل",
-      cta: "اطلب عرض سعر",
+      label: "وظائف البرنامج", heading: "من الموعد إلى الوصفة الطبية",
+      paragraph: "اختاروا القسم الذي تودّون استكشافه أولاً أثناء العرض.",
+      duration: "طب النساء والتوليد", cta: "استكشاف هذا القسم",
       packs: [
-        { name: "SETUP — تحديث المعدات المعلوماتية", tagline: "إصلاح أو تركيب أو تحديث ما يلزم للحصول على أساس معلوماتي موثوق.", note: "مهمة ظرفية، تُحدَّد بعرض سعر حسب الحاجة الفعلية.", highlighted: false, benefits: ["نصلح ونعزّز موثوقية الأجهزة والشبكة والنسخ الاحتياطية.", "نركّب أو نحدّث العناصر الأساسية الناقصة.", "أساس معلوماتي سليم وجاهز لما بعده.", "بيان واضح لما تمّ إنجازه، بكلمات بسيطة."] },
-        { name: "CARE — المتابعة والصيانة", tagline: "متابعة وصيانة ومساندة البيئة المعلوماتية على المدى الطويل.", highlighted: true, benefits: ["متابعة منتظمة لبيئتكم المعلوماتية.", "نسخ احتياطية مُتحقَّق منها وبيئة محدّثة باستمرار.", "مساندة عند الحاجة، دون قلق.", "تقرير دوري واضح عن حالة أنظمتكم."] },
-        { name: "SECURE — التأمين", tagline: "تعزيز حماية الولوج والبيانات والشبكة والمعدات وفق المخاطر.", highlighted: false, benefits: ["نعزّز حماية الولوج وبيانات المرضى.", "نؤمّن الشبكة والمعدات حسب مخاطركم.", "توعية فرقكم بأكثر عمليات الاحتيال شيوعاً.", "أمن ملائم لمؤسستكم، دون مصطلحات معقّدة."] },
+        { name: "مواعيد العيادة", tagline: "نظّموا استشارات اليوم والزيارات المقبلة.", benefits: ["جدول المواعيد", "سبب الزيارة", "تعديل الموعد", "تحديد موعد المتابعة"] },
+        { name: "ملف المريضة", tagline: "تابعوا الاستشارات النسائية وزيارات الحمل في ملف واحد.", highlighted: true, benefits: ["السوابق الطبية", "سجل الاستشارات", "زيارات متابعة الحمل", "الملاحظات والفحوصات"] },
+        { name: "الوصفات الطبية", tagline: "ارجعوا إلى كل وصفة في سياق الاستشارة الخاصة بها.", benefits: ["إعداد الوصفة الطبية", "ربط الوصفة بالاستشارة", "سجل الوصفات السابقة", "الطباعة في العيادة"] },
       ],
     },
     health: {
-      label: "قطاع الصحة",
-      heading: "مصمَّم ليواكب يوميّات العيادات والمكاتب الطبية.",
-      paragraph:
-        "العيادات الخاصة، المكاتب الطبية، المختبرات، المراكز الطبية: لكلّ منشأة صحية متطلّباتها. جعلناها متطلّباتنا، بنهجٍ هادئ ومتنبّه يلائم واقع الميدان.",
+      label: "متابعة الحمل", heading: "من زيارة إلى أخرى خلال الحمل",
+      paragraph: "تُستكمل المعلومات الخاصة بالحمل الحالي مع كل زيارة، إلى جانب السجل الطبي النسائي للمريضة.",
       points: [
-        { title: "استمرارية الرعاية", body: "تبقى أدواتكم متاحة يوماً بعد يوم، دون انقطاع يعكّر استشاراتكم." },
-        { title: "سرّية الملفّات", body: "تُحمى بيانات مرضاكم بأقصى عناية وبكلّ تكتّم." },
-        { title: "توفّر دائم", body: "مراقبة مستمرة لأنظمتكم كي لا يتوقّف شيء في اللحظة الخطأ." },
+        { title: "محطّات الحمل", body: "حدّدوا موقع الزيارة ضمن مراحل الحمل وراجعوا التواريخ المهمة." },
+        { title: "الملاحظات والفحوصات", body: "ارجعوا إلى ملاحظاتكم والفحوصات المسجّلة خلال كل استشارة." },
+        { title: "الزيارة المقبلة", body: "راجعوا النقاط التي تستدعي المتابعة عند تحديد الموعد المقبل." },
       ],
-      commitment:
-        "التزامنا: ألّا تضطرّوا يوماً للتفكير في أمن أنظمتكم. نحن نسهر، وأنتم تتفرّغون لمرضاكم.",
-      signature: "إنفونيكسوس كونسلتينغ",
-      marquee: ["العيادات الخاصة", "المكاتب الطبية", "المختبرات", "المراكز الطبية", "مراكز التصوير", "عيادات الأسنان", "الصيدليات"],
+      commitment: "نستخدم في العرض ملفات افتراضية فقط. لا حاجة إلى تحضير أي ملف حقيقي لمريضة.",
+      signature: "INFONEXUS MEDICAL", imageAlt: "قاعة استقبال بمؤسسة صحية",
+      marquee: ["المواعيد", "طب النساء", "ملف المريضة", "متابعة الحمل", "الاستشارات", "الوصفات الطبية"],
     },
     process: {
-      label: "كيف تسير الأمور",
-      heading: "مسار بسيط، من أول اتصال إلى المتابعة.",
+      label: "العرض التوضيحي", heading: "كيف يتمّ عرض البرنامج؟",
       steps: [
-        { num: "01", title: "أول تواصل", body: "نأخذ وقتنا للاستماع إليكم وفهم نشاطكم. دون التزام ودون خطاب تقني." },
-        { num: "02", title: "تشخيص هادئ", body: "نقيّم أنظمتكم واستخداماتكم لتحديد ما يهمّكم فعلاً، بكل شفافية." },
-        { num: "03", title: "تفعيل غير ملحوظ", body: "نؤمّن أدواتكم دون إزعاج يوميّاتكم. تواصلون العمل كالمعتاد." },
-        { num: "04", title: "متابعة مستمرة", body: "نسهر باستمرار ونُطلعكم بكلّ بساطة. أنتم ترتاحون، ونحن نبقى يقظين." },
+        { num: "01", title: "طلب العرض", body: "أدخلوا بيانات التواصل المهنية وحدّدوا القسم الذي يهمّكم." },
+        { num: "02", title: "مكالمة أولى", body: "نتصل بكم للاتفاق على موعد وتحديد ما تودّون تجربته." },
+        { num: "03", title: "مثال عملي", body: "تابعوا استشارة افتراضية من حجز الموعد إلى إعداد الوصفة الطبية." },
+        { num: "04", title: "ملاحظاتكم", body: "شاركونا ما تحتاجونه لكي يتلاءم البرنامج مع طريقة العمل في عيادتكم." },
       ],
     },
     contact: {
-      label: "اتصل بنا",
-      heading: "لنتحدّث عن احتياجاتكم.",
-      paragraph:
-        "تواصلٌ أوّل دون التزام لفهم وضعكم. سنعاود الاتصال بكم بسرعة.",
-      callDirect: "اتصلوا بنا مباشرة",
-      whatsapp: "واتساب",
-      whatsappSub: "راسلونا عبر واتساب",
-      writeUs: "راسلونا",
-      zoneLabel: "منطقة التدخّل",
-      interest: "مهتمّ بـ:",
-      fields: { nom: "الاسم", etablissement: "المؤسسة", telephone: "الهاتف", message: "الرسالة" },
-      placeholders: { nom: "اسمكم", etablissement: "عيادة، مكتب، مختبر…", telephone: "+212 …", message: "حدّثونا عن مؤسستكم واحتياجاتكم…" },
-      submit: "أرسل طلبي",
-      submitting: "جارٍ الإرسال…",
-      privacy: "تبقى معلوماتكم سرّية ولا تُستخدم إلا لمعاودة الاتصال بكم.",
-      validationError: "يرجى إدخال اسمكم ورقم هاتفكم على الأقل.",
-      success: "تمّ إرسال طلبكم بنجاح. سنعاود الاتصال بكم قريباً.",
-      error: "حدث خطأ. حاولوا مجدّداً أو اتصلوا بنا.",
+      label: "التواصل المهني", heading: "اطلبوا عرضاً توضيحياً",
+      paragraph: "هذا العرض مخصّص لأطباء وطبيبات النساء والتوليد. لحجز موعد طبي، يُرجى التواصل مباشرة مع الطبيب المعالج.",
+      callDirect: "اتصلوا بنا", whatsappSub: "راسلونا عبر واتساب", writeUs: "راسلونا عبر البريد الإلكتروني",
+      zoneLabel: "الموقع", interest: "القسم المختار", remove: "إلغاء الاختيار",
+      fields: { nom: "الاسم", etablissement: "العيادة", telephone: "هاتف العمل", message: "طلبكم" },
+      placeholders: { nom: "د. …", etablissement: "اسم العيادة", telephone: "+212 …", message: "ما الذي تودّون اكتشافه في البرنامج؟" },
+      submit: "إرسال الطلب", submitting: "جارٍ الإرسال…",
+      privacy: "استخدموا بيانات التواصل المهنية فقط. يُرجى عدم ذكر أسماء المريضات أو أي معلومات طبية.",
+      validationError: "تحقّقوا من الاسم ورقم هاتف العمل (من 7 إلى 15 رقماً).",
+      success: "تم إرسال طلبكم. سنتواصل معكم لتحديد موعد العرض.",
+      error: "تعذّر تأكيد الإرسال. ما أدخلتموه لا يزال ظاهراً. حاولوا مجدداً أو اتصلوا بنا هاتفياً.",
+      preview: "هذه معاينة دون اتصال بالإنترنت. إرسال الطلبات معطّل.",
     },
     footer: {
-      tagline:
-        "شريككم القريب في الأمن السيبراني بمراكش، المتخصّص في منشآت الصحة. أنتم تركّزون على مرضاكم، ونحن نسهر على أنظمتكم.",
-      navTitle: "التنقّل",
-      contactTitle: "اتصل بنا",
-      social: "تابعونا",
-      rights: "جميع الحقوق محفوظة.",
-      baseline: "معلوماتية • استمرارية • أمن",
+      tagline: "برنامج قيد التطوير لعيادات طب النساء والتوليد في المغرب.",
+      navTitle: "تصفّح الموقع", contactTitle: "التواصل", social: "تابعونا", rights: "جميع الحقوق محفوظة.",
+      baseline: "طب النساء • التوليد",
     },
   },
 };
@@ -238,14 +171,22 @@ const I18nContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
-    if (typeof window !== "undefined") return localStorage.getItem("infonexus_lang") || "fr";
-    return "fr";
+    try {
+      return localStorage.getItem("infonexus_lang") === "ar" ? "ar" : "fr";
+    } catch {
+      return "fr";
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem("infonexus_lang", lang);
+    try {
+      localStorage.setItem("infonexus_lang", lang);
+    } catch {
+      // La navigation privée peut désactiver le stockage local.
+    }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = translations[lang].title;
   }, [lang]);
 
   return (

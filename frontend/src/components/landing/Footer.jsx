@@ -1,20 +1,20 @@
-import { Phone, MapPin, Mail, Linkedin, MessageCircle } from "lucide-react";
-import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL, LOGO_URL } from "@/lib/siteData";
+import { Phone, MapPin, Mail, Instagram, MessageCircle } from "lucide-react";
+import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/siteData";
+import Brand from "./Brand";
 import { useI18n } from "@/lib/i18n";
-import { calAttrs } from "@/lib/calBooking";
 import { scrollToId } from "@/lib/lenis";
 
-const LINKEDIN_URL = "https://www.linkedin.com/company/infonexusconsulting";
+const INSTAGRAM_URL = "https://www.instagram.com/infonexus.ma/";
 
 export default function Footer() {
   const { t } = useI18n();
   return (
     <footer className="relative bg-navy text-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="inline-flex items-center rounded-xl bg-white px-5 py-3">
-              <img src={LOGO_URL} alt="Infonexus Consulting" className="h-14 w-auto object-contain" />
+              <Brand />
             </div>
             <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-blue-100/70">
               {t.footer.tagline}
@@ -22,14 +22,14 @@ export default function Footer() {
             <div className="mt-6 flex items-center gap-3">
               <span className="text-sm font-semibold text-blue-100/80">{t.footer.social}</span>
               <a
-                href={LINKEDIN_URL}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-testid="footer-linkedin"
-                aria-label="LinkedIn Infonexus Consulting"
+                data-testid="footer-instagram"
+                aria-label="Instagram INFONEXUS MEDICAL"
                 className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-azure transition-colors duration-300"
               >
-                <Linkedin className="h-4 w-4 text-azure group-hover:text-white transition-colors duration-300" strokeWidth={2.2} />
+                <Instagram className="h-4 w-4 text-azure group-hover:text-white transition-colors duration-300" strokeWidth={2.2} />
               </a>
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function Footer() {
             </ul>
             <button
               data-testid="footer-cta-button"
-              {...calAttrs}
+              onClick={() => scrollToId("#contact")}
               className="mt-6 inline-flex items-center rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy transition-colors duration-300"
             >
               {t.common.appointment}
@@ -88,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-blue-100/80">
-          <p>© {new Date().getFullYear()} INFONEXUS Consulting. {t.footer.rights}</p>
+          <p>© {new Date().getFullYear()} INFONEXUS MEDICAL. {t.footer.rights}</p>
           <p>{t.footer.baseline}</p>
         </div>
       </div>

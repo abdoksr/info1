@@ -1,16 +1,17 @@
 import Marquee from "react-fast-marquee";
-import { motion } from "framer-motion";
-import { ShieldCheck, Heart, Clock, Lock } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ClipboardCheck, CalendarDays, Clock, NotebookPen } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 const SECTOR_IMAGE =
-  "https://images.unsplash.com/photo-1715313912893-6120d453fab2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtZWRpY2FsJTIwY2xpbmljJTIwaW50ZXJpb3IlMjBjYWxtJTIwZW1wdHl8ZW58MHx8fHwxNzg1ODQ4Nzg3fDA&ixlib=rb-4.1.0&q=85";
+  "https://images.unsplash.com/photo-1715313912893-6120d453fab2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtZWRpY2FsJTIwY2xpbmljJTIwaW50ZXJpb3IlMjBjYWxtJTIwZW1wdHl8ZW58MHx8fHwxNzg1ODQ4Nzg3fDA&ixlib=rb-4.1.0&q=85&w=1400";
 
-const ICONS = [Heart, Lock, Clock];
+const ICONS = [CalendarDays, NotebookPen, Clock];
 
 export default function HealthSector() {
   const { t } = useI18n();
+  const reduceMotion = useReducedMotion();
   return (
     <section id="sante" className="relative py-24 md:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -25,15 +26,16 @@ export default function HealthSector() {
             <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_40px_80px_-35px_rgba(1,13,31,0.5)]">
               <img
                 src={SECTOR_IMAGE}
-                alt="Intérieur calme et lumineux d'un établissement de santé moderne"
+                alt={t.health.imageAlt}
+                loading="lazy" decoding="async"
                 className="h-[420px] sm:h-[520px] w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-navy/30 via-transparent to-transparent" />
             </div>
 
-            <div className="absolute -bottom-6 -right-2 sm:right-6 max-w-[320px] rounded-2xl bg-white p-6 shadow-[0_25px_50px_-20px_rgba(1,13,31,0.4)] border border-slate-100" data-testid="health-commitment">
+            <div className="absolute -bottom-6 -end-2 sm:end-6 max-w-[320px] rounded-2xl bg-white p-6 shadow-[0_25px_50px_-20px_rgba(1,13,31,0.4)] border border-slate-100" data-testid="health-commitment">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure/10">
-                <ShieldCheck className="h-6 w-6 text-azure" strokeWidth={2} />
+                <ClipboardCheck className="h-6 w-6 text-azure" strokeWidth={2} />
               </div>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-slate-700">
                 {t.health.commitment}
@@ -89,10 +91,10 @@ export default function HealthSector() {
       </div>
 
       <div className="mt-20 md:mt-28 border-y border-slate-200 py-6">
-        <Marquee gradient={false} speed={28} autoFill>
+        <Marquee gradient={false} speed={28} autoFill pauseOnHover play={!reduceMotion}>
           {t.health.marquee.map((item) => (
             <div key={item} className="flex items-center" data-testid="marquee-item">
-              <span className="mx-8 font-display text-2xl sm:text-3xl font-semibold text-slate-300">
+              <span className="mx-8 font-display text-2xl sm:text-3xl font-semibold text-slate-500">
                 {item}
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-azure/50" />

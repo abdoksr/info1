@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
-import { Stethoscope, ArrowRight, ShieldCheck, ClipboardList, Lock, MapPin } from "lucide-react";
+import { Stethoscope, ArrowRight, CalendarDays, ClipboardList, HeartPulse, FileText } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { calAttrs } from "@/lib/calBooking";
+import { scrollToId } from "@/lib/lenis";
 
-const CHIP_ICONS = [ShieldCheck, ClipboardList, Lock, MapPin];
+const CHIP_ICONS = [CalendarDays, ClipboardList, HeartPulse, FileText];
 
-export default function AuditFlash() {
+export default function Demo() {
   const { t } = useI18n();
   return (
-    <section id="diagnostic" className="relative py-16 md:py-20">
+    <section id="demo" className="relative py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -23,23 +23,23 @@ export default function AuditFlash() {
           />
           <div className="relative grid lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-azure/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-azure" data-testid="audit-label">
-                <Stethoscope className="h-4 w-4" strokeWidth={2.2} /> {t.audit.label}
+              <div className="inline-flex items-center gap-2 rounded-full bg-azure/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-azure" data-testid="demo-label">
+                <Stethoscope className="h-4 w-4" strokeWidth={2.2} /> {t.demo.label}
               </div>
               <h2 className="mt-5 font-display font-bold tracking-tight text-ink text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.12]">
-                {t.audit.title}
+                {t.demo.title}
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-                {t.audit.desc}
+                {t.demo.desc}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-2.5">
-                {t.audit.chips.map((chip, i) => {
+                {t.demo.chips.map((chip, i) => {
                   const Icon = CHIP_ICONS[i];
                   return (
                     <span
                       key={chip}
-                      data-testid={`audit-chip-${i}`}
+                      data-testid={`demo-chip-${i}`}
                       className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium text-slate-700"
                     >
                       <Icon className="h-4 w-4 text-azure" strokeWidth={2.2} /> {chip}
@@ -51,11 +51,11 @@ export default function AuditFlash() {
 
             <div className="lg:justify-self-end">
               <button
-                data-testid="audit-cta-diagnostic"
-                {...calAttrs}
+                data-testid="demo-cta"
+                onClick={() => scrollToId("#contact")}
                 className="group inline-flex w-full lg:w-auto items-center justify-center gap-2 rounded-full border-2 border-navy bg-transparent px-8 py-4 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5"
               >
-                {t.audit.cta}
+                {t.demo.cta}
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300 rtl:rotate-180" />
               </button>
             </div>

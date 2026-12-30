@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# INFONEXUS MEDICAL
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+La vitrine bilingue s’adresse aux gynécologues-obstétriciens. Les textes et les liens se trouvent dans `src/lib/i18n.jsx` et `src/lib/siteData.js`. Le formulaire passe par `api/contact.js`. Le site et l’application métier sont indépendants.
 
-## Available Scripts
+## Tester la vitrine
 
-In the project directory, you can run:
+Depuis ce dossier, avec Node.js 24 et npm, exécutez les commandes suivantes.
 
-### `npm start`
+```sh
+npm ci
+npm run check
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+La commande `check` teste le traitement du formulaire avec un serveur de messagerie simulé, puis compile le site dans `build/`. Le serveur React local sert uniquement l’interface. Pour exécuter la fonction de contact en développement, utilisez un environnement Vercel de test avec une boîte dédiée.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Pour les tests de navigation, utilisez Python avec Playwright et Chromium. Après la compilation, lancez les commandes suivantes dans un environnement Python isolé.
 
-### `npm test`
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/smoke.py
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+La variable facultative `CHROMIUM_PATH` permet de sélectionner un navigateur Chromium déjà installé. Le test bloque les requêtes externes, simule un échec puis un succès et vérifie la navigation française et arabe.
 
-### `npm run build`
+## Configurer le formulaire
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+La fonction accepte une requête JSON sur `POST /api/contact`. Le nom et le téléphone professionnels sont obligatoires. Le formulaire ne doit recevoir aucune information sur les patientes.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Dans l’environnement de test Vercel, configurez côté serveur les variables ci-dessous. Gardez les identifiants hors de Git et du navigateur.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Variable | Rôle |
+| --- | --- |
+| `SMTP_HOST` | Serveur de messagerie |
+| `SMTP_PORT` | 465 pour TLS direct ou 587 pour STARTTLS |
+| `SMTP_USER` | Adresse autorisée à envoyer les demandes |
+| `SMTP_PASS` | Secret du compte SMTP |
+| `EMAIL_TO` | Boîte professionnelle destinataire |
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Vérifiez que le fournisseur autorise le mode d’authentification SMTP retenu. Le formulaire signale une indisponibilité si la configuration manque. L’acceptation par le serveur ne garantit pas l’arrivée en boîte de réception. Aucune copie des demandes n’est conservée en base par cette fonction.
