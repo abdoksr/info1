@@ -1,6 +1,6 @@
-# INFONEXUS MEDICAL
+# INFONEXUS
 
-La vitrine bilingue s’adresse aux gynécologues-obstétriciens. Les textes et les liens se trouvent dans `src/lib/i18n.jsx` et `src/lib/siteData.js`. Le formulaire passe par `api/contact.js`. Le site et l’application métier sont indépendants.
+La vitrine bilingue s’adresse aux cabinets dentaires, aux cabinets de gynécologie et aux autres professionnels de santé au Maroc. Les textes et les liens se trouvent dans `src/lib/i18n.jsx` et `src/lib/siteData.js`. Le formulaire passe par `api/contact.js`. Le site et l’application métier sont indépendants.
 
 ## Tester la vitrine
 
@@ -26,7 +26,7 @@ La variable facultative `CHROMIUM_PATH` permet de sélectionner un navigateur Ch
 
 ## Configurer le formulaire
 
-La fonction accepte une requête JSON sur `POST /api/contact`. Le nom et le téléphone professionnels sont obligatoires. Le formulaire ne doit recevoir aucune information sur les patientes.
+La fonction accepte une requête JSON sur `POST /api/contact`. Le nom et le téléphone professionnels sont obligatoires. Les champs facultatifs `specialite` et `sujet` utilisent les valeurs définies dans `src/lib/i18n.jsx` et contrôlées par `api/contact.js`. Le formulaire ne doit recevoir aucune information sur les patientes.
 
 Dans l’environnement de test Vercel, configurez côté serveur les variables ci-dessous. Gardez les identifiants hors de Git et du navigateur.
 

@@ -1,12 +1,13 @@
-# INFONEXUS MEDICAL
+# INFONEXUS
 
-Cette branche prépare la vitrine en français et en arabe pour les cabinets de gynécologie et d’obstétrique au Maroc. Le produit est en développement. Les demandes de présentation portent uniquement sur l’activité professionnelle du cabinet.
+La vitrine présente l’entreprise et ses activités auprès des professionnels de santé au Maroc. Le conseil, les besoins documentaires et les logiciels métier sont présentés séparément. Le cloud personnalisé est à l’étude. INFONEXUS MEDICAL est une application en développement.
 
 ## Version de travail
 
-- Le site se trouve dans [frontend](frontend/README.md). Ce dossier contient l’interface React et la fonction de contact pour Vercel.
-- Les polices et l’illustration de consultation générée par IA sont intégrées au site. Le suivi de grossesse est une maquette interactive avec trois visites fictives.
-- Le bouton « Découvrir l’application » ouvre la section de présentation. Le bouton « Demander une présentation » mène au formulaire de rappel pour une présentation guidée. Le site ne dépend plus de l’ancien calendrier, des scripts de suivi ou du service de messagerie Emergent.
+- Le dossier [frontend](frontend/README.md) contient le site React bilingue et sa fonction de contact pour Vercel.
+- Les trois scènes sont des illustrations générées par IA. Les polices et les visuels sont intégrés au site.
+- Le parcours dentaire propose un échange sur les besoins de stockage. Le parcours gynécologique ouvre une maquette de suivi sur un dossier fictif, puis une demande de présentation guidée. Les autres professionnels peuvent décrire leurs besoins.
+- Le formulaire permet de modifier les choix proposés ou de laisser la spécialité et le sujet vides. Les messages ne doivent contenir aucune donnée de patient.
 - Les dossiers historiques `backend/`, `memory/` et `test_reports/` documentent la version antérieure. Le déploiement de cette branche utilise uniquement `frontend/`. Aucune migration des anciennes demandes de contact n’est réalisée.
 
 ## Vérifications avant diffusion

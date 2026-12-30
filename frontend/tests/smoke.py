@@ -1,7 +1,8 @@
 """Après npm run build, lancer python3 tests/smoke.py avec Playwright et Chromium."""
 
-import re
 import os
+import re
+import unicodedata
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,6 +16,11 @@ BUILD = Path(__file__).resolve().parents[1] / "build"
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+def normalized(text):
+    # Accepter la vocalisation arabe et les espaces insécables dans les intitulés.
+    return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
 
 
 def scenario(browser, origin, width, language):
@@ -45,9 +51,15 @@ def scenario(browser, origin, width, language):
         page.locator(f'[data-testid="lang-toggle-{lang}"]:visible').click()
         expect(page.locator("html")).to_have_attribute("lang", lang)
         expect(page.locator("html")).to_have_attribute("dir", "rtl" if lang == "ar" else "ltr")
-        body = page.locator("body").inner_text()
-        assert re.search(r"gynécolog" if lang == "fr" else r"نساء|نسائ", body, re.I)
-        assert not re.search(r"MSSP|cybersécurité|diagnostic IT|الأمن السيبراني|تشخيصاً معلوماتياً", body, re.I)
+        intro = normalized(page.title() + " " + page.locator("#accueil").inner_text())
+        assert re.search(r"INFONEXUS|[إا]نفون?ي?كس", intro, re.I), intro
+        assert not re.search(r"gynécolog|obstétrique|النساء|نسائ|التوليد", intro, re.I), intro
+        specialties = normalized(page.locator("#specialites").inner_text())
+        patterns = (r"dentair|dentist", r"gynécolog", r"autres? spécialité") if lang == "fr" else (
+            r"طب الأسنان|طبيب الأسنان|عياد[ةا]ت? الأسنان", r"النساء|نسائ", r"أخرى|آخر"
+        )
+        for pattern in patterns:
+            assert re.search(pattern, specialties, re.I), (lang, pattern, specialties)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, lang)
 
     if width < 1024:
@@ -57,23 +69,44 @@ def scenario(browser, origin, width, language):
         expect(item("mobile-menu")).to_be_hidden()
 
     assert page.locator("main > section").evaluate_all("(els) => els.map(e => e.id)") == [
-        "accueil", "application", "contact"
+        "accueil", "expertises", "specialites", "contact"
     ]
     assert not re.search(r"Demander une démo|Découvrir ce module|Fonctionnalités|Module choisi|استكشاف هذا القسم",
                          page.locator("body").inner_text(), re.I)
     expect(page.locator('[data-testid^="pack-card-"]')).to_have_count(0)
     expect(page.locator('#accueil img')).to_have_count(1)
-    page.wait_for_function("Array.from(document.images).every(img => img.naturalWidth > 0)")
-    assert "consultation." in page.locator("#accueil img").get_attribute("src")
+    assert "conseil." in page.locator("#accueil img").get_attribute("src")
+    for photo in ("dentaire", "consultation"):
+        expect(page.locator(f'#specialites img[src*="{photo}."]')).to_have_count(1)
+
+    def check_selection(specialite, sujet):
+        expect(item("contact-input-specialite")).to_have_value(specialite)
+        expect(item("contact-input-sujet")).to_have_value(sujet)
 
     def navigate(button, target):
         item(button).click()
         page.wait_for_function("""(id) => {
-            const rect = document.getElementById(id).getBoundingClientRect();
-            return Math.abs(rect.top - 76) < 2;
+            const section = document.getElementById(id);
+            const header = document.querySelector("header").getBoundingClientRect();
+            return section && Math.abs(section.getBoundingClientRect().top - header.bottom) < 2
+                && !document.documentElement.classList.contains('lenis-scrolling');
         }""", arg=target, timeout=5000)
 
-    navigate("hero-cta-discover", "application")
+    navigate("hero-cta-discover", "expertises")
+    item("logo-home-button").click()
+    page.wait_for_function("window.scrollY < 1 && !document.documentElement.classList.contains('lenis-scrolling')")
+    navigate("hero-cta-contact", "contact")
+    check_selection("", "")
+    navigate("dental-cta", "contact")
+    check_selection("dentaire", "stockage")
+    navigate("other-cta", "contact")
+    check_selection("autre", "")
+    navigate("example-toggle", "application")
+    assert page.locator("#specialites + #application").count() == 1
+    showcase = normalized(page.locator("main").inner_text())
+    assert re.search(r"en développement" if language == "fr" else r"قيد التطوير|طور التطوير", showcase, re.I)
+    page.wait_for_function("Array.from(document.images).every(img => img.naturalWidth > 0)")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, language)
     expect(item("visit-1")).to_have_attribute("aria-expanded", "true")
     for index in (0, 2, 1):
         visit = item(f"visit-{index}")
@@ -86,9 +119,9 @@ def scenario(browser, origin, width, language):
     visit.press("Space")
     expect(page.locator('#details-1')).to_be_visible()
     navigate("application-cta", "contact")
-    item("logo-home-button").click()
-    page.wait_for_function("window.scrollY < 1")
-    navigate("hero-cta-presentation", "contact")
+    check_selection("gynecologie", "presentation")
+    navigate("dental-cta", "contact")
+    check_selection("dentaire", "stockage")
     expect(item("selected-pack-badge")).to_have_count(0)
 
     for key, href in {"phone": "tel:+212705034031", "email": "mailto:contact@infonexus.ma",
@@ -96,7 +129,7 @@ def scenario(browser, origin, width, language):
         expect(item(f"contact-{key}-block")).to_have_attribute("href", href)
 
     data = {"nom": "Dr Test", "telephone": "+212600000000",
-            "etablissement": "Cabinet fictif", "message": "Demande de présentation"}
+            "etablissement": "Cabinet fictif", "message": "Stockage de radiographies dentaires"}
     for field, value in data.items():
         item("contact-input-" + field).fill(value)
     submit = item("contact-submit-button")
@@ -106,12 +139,16 @@ def scenario(browser, origin, width, language):
         assert response.value.status == status
         expect(submit).to_be_enabled()
         expect(item("contact-input-nom")).to_have_value(data["nom"] if status == 502 else "")
+        if status == 502:
+            check_selection("dentaire", "stockage")
+        else:
+            check_selection("", "")
     assert len(submissions) == 2
     for submission in submissions:
-        assert submission == {**data, "website": ""}
+        assert submission == {**data, "specialite": "dentaire", "sujet": "stockage", "website": ""}
     assert not errors, errors
     context.close()
-    print(f"OK — {width}px, {language}, navigation et formulaire simulé")
+    print(f"OK — {width}px, {language}, spécialités, exemple interactif et formulaire simulé")
 
 
 if __name__ == "__main__":

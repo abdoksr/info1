@@ -26,7 +26,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-instagram"
-                aria-label="Instagram INFONEXUS MEDICAL"
+                aria-label="Instagram INFONEXUS"
                 className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-azure transition-colors duration-300"
               >
                 <Instagram className="h-4 w-4 text-azure group-hover:text-white transition-colors duration-300" strokeWidth={2.2} />
@@ -82,13 +82,13 @@ export default function Footer() {
               onClick={() => scrollToId("#contact")}
               className="mt-6 inline-flex items-center rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy transition-colors duration-300"
             >
-              {t.common.presentation}
+              {t.common.contact}
             </button>
           </div>
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-blue-100/80">
-          <p>© {new Date().getFullYear()} INFONEXUS MEDICAL. {t.footer.rights}</p>
+          <p>© {new Date().getFullYear()} INFONEXUS. {t.footer.rights}</p>
           <p>{t.footer.baseline}</p>
         </div>
       </div>

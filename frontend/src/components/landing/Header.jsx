@@ -51,18 +51,18 @@ export default function Header() {
           data-testid="logo-home-button"
           onClick={() => handleNav("#accueil")}
           className="flex items-center shrink-0"
-          aria-label={`INFONEXUS MEDICAL · ${t.nav.accueil}`}
+          aria-label={`INFONEXUS · ${t.nav.accueil}`}
         >
           <Brand />
         </button>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-3">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.href}
               data-testid={`nav-${item.href.replace("#", "")}`}
               onClick={() => handleNav(item.href)}
-              className="relative px-3 py-2 text-sm whitespace-nowrap font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
+              className="relative px-2 xl:px-3 py-2 text-sm whitespace-nowrap font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
             >
               {t.nav[item.key]}
               <span className="absolute left-4 right-4 -bottom-0.5 h-px bg-azure scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -70,7 +70,7 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-3">
           <LanguageToggle />
           <a
             data-testid="header-phone-link"
@@ -85,7 +85,7 @@ export default function Header() {
             onClick={() => handleNav("#contact")}
             className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(15,129,253,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,13,31,0.28)] transition-[transform,background-color,box-shadow] duration-300"
           >
-            {t.common.presentation}
+            {t.common.contact}
           </button>
         </div>
 
@@ -140,7 +140,7 @@ export default function Header() {
                 onClick={() => handleNav("#contact")}
                 className="rounded-full bg-azure px-5 py-3 text-base font-semibold text-white"
               >
-                {t.common.presentation}
+                {t.common.contact}
               </button>
             </div>
           </motion.div>

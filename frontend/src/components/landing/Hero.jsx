@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, Stethoscope } from "lucide-react";
-import consultation from "@/assets/consultation.webp";
+import { ArrowRight, MapPin } from "lucide-react";
+import conseil from "@/assets/conseil.webp";
 import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
 
@@ -30,7 +30,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white/70 backdrop-blur px-3 sm:px-4 py-1.5 text-[0.68rem] sm:text-xs font-semibold tracking-wide text-navy"
             data-testid="hero-badge"
           >
-            <span className="h-2 w-2 rounded-full bg-azure animate-pulse" />
+            <MapPin className="h-3.5 w-3.5 text-azure" aria-hidden="true" />
             {t.hero.badge}
           </motion.div>
 
@@ -74,34 +74,19 @@ export default function Hero() {
           >
             <button
               data-testid="hero-cta-discover"
-              onClick={() => scrollToId("#application")}
+              onClick={() => scrollToId("#expertises")}
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy px-5 xl:px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(1,13,31,0.28)] hover:bg-azure hover:-translate-y-0.5 transition-[transform,background-color] duration-300"
             >
               {t.hero.discover}
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300 rtl:rotate-180" />
             </button>
             <button
-              data-testid="hero-cta-presentation"
+              data-testid="hero-cta-contact"
               onClick={() => scrollToId("#contact")}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-navy/20 bg-white/50 px-5 xl:px-6 py-3.5 text-sm font-semibold text-navy hover:border-navy hover:bg-white transition-[border-color,background-color] duration-300"
             >
-              {t.common.presentation}
+              {t.common.contact}
             </button>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            custom={0.24}
-            initial="hidden"
-            animate="show"
-            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.825rem] text-slate-600"
-          >
-            <span className="inline-flex items-center gap-2">
-              <Stethoscope className="h-4 w-4 text-azure" strokeWidth={2.2} /> {t.hero.chipMonitoring}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-azure" strokeWidth={2.2} /> {t.common.zone}
-            </span>
           </motion.div>
         </div>
 
@@ -112,7 +97,7 @@ export default function Hero() {
           className="relative w-full max-w-xl mx-auto overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 shadow-[0_34px_72px_-34px_rgba(1,13,31,0.42)]"
         >
           <img
-            src={consultation}
+            src={conseil}
             alt={t.hero.imageAlt}
             width="1254"
             height="1254"

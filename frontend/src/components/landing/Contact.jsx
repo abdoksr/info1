@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Phone, Mail, MapPin, ArrowRight, Loader2, MessageCircle } from "lucide-react";
@@ -9,15 +9,21 @@ import { PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/sit
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
-const emptyForm = { nom: "", etablissement: "", telephone: "", message: "", website: "" };
+const emptyForm = { nom: "", etablissement: "", specialite: "", sujet: "", telephone: "", message: "", website: "" };
 const offlinePreview = window.location.protocol === "file:" ||
   document.querySelector('meta[name="offline-preview"]') !== null;
 
-export default function Contact() {
+export default function Contact({ request }) {
   const { t } = useI18n();
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
+
+  useEffect(() => {
+    if (!request) return;
+    setForm(previous => ({ ...previous, ...request }));
+    setFeedback("");
+  }, [request]);
 
   const update = (k) => (e) => {
     const value = e.target.value;
@@ -60,7 +66,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-16 md:py-28">
+    <section id="contact" className="relative py-14 md:py-20 border-t border-slate-200 bg-[#F7FAFD]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-y-7 lg:gap-x-16 items-start">
           <div>
@@ -93,7 +99,7 @@ export default function Contact() {
               </div>
               <div className="flex-1">
                 <div className="text-xs text-blue-200">{t.contact.callDirect}</div>
-                <div dir="ltr" className="font-display text-base sm:text-lg font-bold">{PHONE_DISPLAY}</div>
+                <div dir="ltr" className="font-display text-base sm:text-lg font-bold w-fit">{PHONE_DISPLAY}</div>
               </div>
               <ArrowRight className="h-5 w-5 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all rtl:rotate-180" />
             </a>
@@ -191,6 +197,21 @@ export default function Contact() {
                 />
               </div>
 
+              <div className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5">
+                {["specialite", "sujet"].map(key => (
+                  <div className="space-y-2 min-w-0" key={key}>
+                    <Label htmlFor={key} className="text-sm font-medium text-slate-700">{t.contact.fields[key]}</Label>
+                    <select id={key} name={key} value={form[key]} onChange={update(key)} disabled={loading}
+                      data-testid={`contact-input-${key}`}
+                      className="block w-full h-12 px-2 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-700">
+                      {Object.entries(t.contact.options[key]).map(([code, label]) => (
+                        <option key={code} value={code}>{label}</option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
+              </div>
+              {form.sujet === "presentation" && <p className="text-sm text-slate-600">{t.application.explanation}</p>}
               <div className="space-y-2">
                 <Label htmlFor="message" className="text-sm font-medium text-slate-700">{t.contact.fields.message}</Label>
                 <Textarea

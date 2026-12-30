@@ -1,17 +1,34 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
-import { initLenis } from "@/lib/lenis";
+import { initLenis, scrollToId } from "@/lib/lenis";
 import { LanguageProvider } from "@/lib/i18n";
 import Grain from "@/components/landing/Grain";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
+import Expertise from "@/components/landing/Expertise";
+import Specialties from "@/components/landing/Specialties";
 import Application from "@/components/landing/Application";
 import Contact from "@/components/landing/Contact";
 import Footer from "@/components/landing/Footer";
 
 function App() {
+  const [exampleOpen, setExampleOpen] = useState(false);
+  const [request, setRequest] = useState(null);
   useEffect(() => initLenis(), []);
+  useEffect(() => {
+    if (!exampleOpen) return;
+    const id = requestAnimationFrame(() => {
+      document.getElementById("application-title")?.focus({ preventScroll: true });
+      scrollToId("#application");
+    });
+    return () => cancelAnimationFrame(id);
+  }, [exampleOpen]);
+
+  function contact(specialite, sujet = "") {
+    setRequest({ specialite, sujet });
+    scrollToId("#contact");
+  }
 
   return (
     <LanguageProvider>
@@ -20,8 +37,10 @@ function App() {
         <Header />
         <main id="contenu">
           <Hero />
-          <Application />
-          <Contact />
+          <Expertise />
+          <Specialties onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
+          {exampleOpen && <Application onContact={contact} />}
+          <Contact request={request} />
         </main>
         <Footer />
         <Toaster position="top-center" richColors />

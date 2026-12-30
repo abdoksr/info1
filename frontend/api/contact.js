@@ -2,7 +2,23 @@
 const nodemailer = require("nodemailer");
 
 const MAX_BYTES = 24 * 1024;
-const LIMITS = { nom: 120, telephone: 40, etablissement: 160, message: 3000, website: 0 };
+const LIMITS = { nom: 120, telephone: 40, etablissement: 160, specialite: 32, sujet: 32, message: 3000, website: 0 };
+const OPTIONS = {
+  specialite: {
+    "": "",
+    dentaire: "Médecine dentaire",
+    gynecologie: "Gynécologie et obstétrique",
+    autre: "Autre spécialité",
+  },
+  sujet: {
+    "": "",
+    accompagnement: "Accompagnement du cabinet",
+    stockage: "Stockage des données",
+    logiciel: "Logiciel de gestion du cabinet",
+    presentation: "Présentation d’INFONEXUS MEDICAL, en développement",
+    autre: "Autre demande",
+  },
+};
 
 function validate(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
@@ -13,6 +29,7 @@ function validate(body) {
     const value = Object.hasOwn(body, key) ? body[key] : "";
     if (typeof value !== "string" || value.length > limit || value.includes("\0")) return null;
     if (key !== "message" && /[\r\n\u2028\u2029]/u.test(value)) return null;
+    if (Object.hasOwn(OPTIONS, key) && !Object.hasOwn(OPTIONS[key], value)) return null;
     form[key] = value.trim();
   }
   // Chiffres arabes et persans, puis suppression des séparateurs de présentation.
@@ -33,7 +50,9 @@ function emailContent(form) {
   const fields = [
     ["Nom", form.nom],
     ["Établissement", form.etablissement],
+    ["Spécialité", OPTIONS.specialite[form.specialite]],
     ["Téléphone", form.telephone],
+    ["Sujet", OPTIONS.sujet[form.sujet]],
     ["Message", form.message],
   ].filter(([, value]) => value);
 
@@ -43,14 +62,13 @@ function emailContent(form) {
     return `<tr><th align="left" valign="top" style="padding:10px;color:#475569">${label}</th>
       <td dir="auto" style="padding:10px;overflow-wrap:anywhere">${content}</td></tr>`;
   }).join("");
-  const subject = "INFONEXUS MEDICAL — Demande de présentation de l’application";
-  const intro = "Un cabinet de gynécologie et d’obstétrique souhaite découvrir INFONEXUS MEDICAL, actuellement en développement.";
+  const subject = "INFONEXUS — Demande de contact professionnel";
   return {
     subject,
-    text: [subject, intro, ...fields.map(([label, value]) => `${label} — ${value}`)].join("\n\n"),
+    text: [subject, ...fields.map(([label, value]) => `${label} — ${value}`)].join("\n\n"),
     html: `<table style="font:15px Arial,sans-serif;color:#0f172a;max-width:600px">
       <caption style="background:#010D1F;color:white;padding:20px">${subject}</caption>
-      <tbody><tr><td colspan="2" style="padding:10px">${intro}</td></tr>${rows}</tbody></table>`,
+      <tbody>${rows}</tbody></table>`,
   };
 }
 
@@ -103,7 +121,7 @@ module.exports = async function contact(req, res) {
       disableUrlAccess: true,
     });
     const result = await transport.sendMail({
-      from: { name: "INFONEXUS MEDICAL", address: SMTP_USER },
+      from: { name: "INFONEXUS", address: SMTP_USER },
       to: EMAIL_TO,
       ...emailContent(form),
     });

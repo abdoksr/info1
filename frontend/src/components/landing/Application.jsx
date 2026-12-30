@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, FolderHeart } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { scrollToId } from "@/lib/lenis";
 import { Reveal } from "./Reveal";
 
 function FollowUpExample({ copy }) {
@@ -63,7 +62,7 @@ function FollowUpExample({ copy }) {
   );
 }
 
-export default function Application() {
+export default function Application({ onContact }) {
   const { t } = useI18n();
   const copy = t.application;
   return (
@@ -71,18 +70,19 @@ export default function Application() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-11 md:py-20 grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-10 lg:gap-16 items-center">
         <Reveal className="max-w-xl mx-auto lg:mx-0">
           <span className="text-sm font-semibold uppercase tracking-[0.18em] text-azure">{copy.label}</span>
-          <h2 id="application-title" className="mt-4 text-balance font-bold tracking-tight text-ink text-3xl sm:text-4xl xl:text-[2.75rem] xl:leading-[1.14]">{copy.heading}</h2>
+          <h2 id="application-title" tabIndex={-1} className="focus:outline-none mt-4 text-balance font-bold tracking-tight text-ink text-3xl sm:text-4xl xl:text-[2.75rem] xl:leading-[1.14]">{copy.heading}</h2>
           <p className="mt-5 text-base leading-7 text-slate-700">{copy.before}</p>
           <p className="mt-4 text-base leading-7 text-slate-700">{copy.during}</p>
           <button
             type="button"
             data-testid="application-cta"
-            onClick={() => scrollToId("#contact")}
+            onClick={() => onContact("gynecologie", "presentation")}
             className="group mt-5 inline-flex items-center gap-2 py-2 text-start text-[0.95rem] font-bold text-azure hover:text-navy"
           >
-            {t.common.presentation}
+            {copy.presentation}
             <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
           </button>
+          <p className="text-sm text-slate-600 leading-relaxed max-w-lg">{copy.explanation}</p>
         </Reveal>
         <FollowUpExample copy={copy} />
       </div>

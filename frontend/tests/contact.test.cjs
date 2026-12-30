@@ -61,14 +61,54 @@ test("Envoi accepté en TLS avec adresse de destination fixe et contenu échapp�
   assert.match(mail.html, /Centre &lt;A&gt;/);
   assert.match(mail.html, /Bonjour<br>&lt;image&gt;/);
   assert.match(mail.html, /tel:\+212600000000/);
-  assert.match(mail.text, /Demande de présentation de l’application/);
+  assert.match(mail.text, /Demande de contact professionnel/);
   assert.match(mail.text, /Message — Bonjour\n<image>/);
-  assert.equal(mail.from.name, "INFONEXUS MEDICAL");
-  assert.match(mail.subject, /Demande de présentation de l’application/);
-  assert.match(mail.html, /Demande de présentation de l’application/);
-  assert.match(mail.html, /gynécologie.*en développement/);
+  assert.equal(mail.from.name, "INFONEXUS");
+  assert.equal(mail.subject, "INFONEXUS — Demande de contact professionnel");
+  assert.match(mail.html, /Demande de contact professionnel/);
+  assert.doesNotMatch(mail.text + mail.html, /gynécologie|INFONEXUS MEDICAL|Spécialité|Sujet/i);
   assert.doesNotMatch(mail.html, /Consulting|Diagnostic|Pack/i);
   assert.doesNotMatch(mail.subject, /Camille/);
+});
+
+test("La spécialité et le sujet sont facultatifs et traduits séparément dans les deux formats", async () => {
+  const specialites = {
+    "": "", dentaire: "Médecine dentaire", gynecologie: "Gynécologie et obstétrique", autre: "Autre spécialité",
+  };
+  const sujets = {
+    "": "", accompagnement: "Accompagnement du cabinet", stockage: "Stockage des données",
+    logiciel: "Logiciel de gestion du cabinet", presentation: "Présentation d’INFONEXUS MEDICAL, en développement",
+    autre: "Autre demande",
+  };
+  for (const [specialite, domaine] of Object.entries(specialites)) {
+    for (const [sujet, motif] of Object.entries(sujets)) {
+      const { response, mails } = await request({ ...valid, specialite, sujet });
+      assert.equal(response.code, 200);
+      const [mail] = mails;
+      assert.equal(mail.from.name, "INFONEXUS");
+      assert.equal(mail.subject, "INFONEXUS — Demande de contact professionnel");
+      for (const contenu of [mail.text, mail.html]) {
+        assert.equal(contenu.includes("Spécialité"), !!specialite);
+        assert.equal(contenu.includes("Sujet"), !!sujet);
+        assert.ok(contenu.includes(domaine) && contenu.includes(motif));
+        assert.equal(contenu.includes("INFONEXUS MEDICAL"), sujet === "presentation");
+        assert.equal(contenu.includes("en développement"), sujet === "presentation");
+        assert.equal(/gynécologie/i.test(contenu), specialite === "gynecologie");
+      }
+    }
+  }
+});
+
+test("Seuls les identifiants prévus pour chaque liste sont acceptés", async () => {
+  for (const key of ["specialite", "sujet"]) {
+    const wrongList = key === "specialite" ? "stockage" : "dentaire";
+    for (const value of [wrongList, " autre", "Autre", "__proto__", "constructor", "toString", null, [], 0]) {
+      const { response, options, mails } = await request({ ...valid, [key]: value });
+      assert.equal(response.code, 400);
+      assert.equal(options, undefined);
+      assert.equal(mails.length, 0);
+    }
+  }
 });
 
 test("Chiffres arabes et persans, STARTTLS obligatoire sur le port 587", async () => {
