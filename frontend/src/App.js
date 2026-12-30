@@ -3,7 +3,8 @@ import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import { initLenis, scrollToId } from "@/lib/lenis";
 import { LanguageProvider } from "@/lib/i18n";
-import Grain from "@/components/landing/Grain";
+import Company from "@/components/landing/Company";
+import Software from "@/components/landing/Software";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
 import Expertise from "@/components/landing/Expertise";
@@ -33,13 +34,14 @@ function App() {
   return (
     <LanguageProvider>
       <div className="App relative bg-[#FDFDFD] text-ink antialiased">
-        <Grain />
         <Header />
         <main id="contenu">
-          <Hero />
-          <Expertise />
-          <Specialties onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
+          <Hero onContact={contact} />
+          <Expertise onContact={contact} />
+          <Specialties onContact={contact} />
+          <Software onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
           {exampleOpen && <Application onContact={contact} />}
+          <Company onContact={contact} />
           <Contact request={request} />
         </main>
         <Footer />

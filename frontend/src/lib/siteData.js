@@ -7,8 +7,9 @@ export const EMAIL_DISPLAY = "contact@infonexus.ma";
 export const LOGO_URL = logoImg;
 
 export const NAV_ITEMS = [
-  { key: "accueil", href: "#accueil" },
   { key: "expertises", href: "#expertises" },
   { key: "specialites", href: "#specialites" },
+  { key: "logiciel", href: "#logiciel" },
+  { key: "entreprise", href: "#entreprise" },
   { key: "contact", href: "#contact" },
 ];

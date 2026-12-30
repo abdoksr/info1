@@ -1,95 +1,76 @@
-import { Phone, MapPin, Mail, Instagram, MessageCircle } from "lucide-react";
+import { ArrowRight, Phone, MapPin, Mail, Instagram, MessageCircle } from "lucide-react";
 import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/siteData";
 import Brand from "./Brand";
 import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
 
 const INSTAGRAM_URL = "https://www.instagram.com/infonexus.ma/";
+const linkStyle = "inline-flex min-h-10 items-center gap-3 text-sm text-blue-100 transition-colors hover:text-white hover:underline underline-offset-4";
+const iconStyle = "h-4 w-4 shrink-0 text-blue-300";
 
 export default function Footer() {
   const { t } = useI18n();
   return (
     <footer className="relative bg-navy text-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <div className="inline-flex items-center rounded-xl bg-white px-5 py-3">
+      <div className="mx-auto max-w-7xl px-5 pt-11 sm:px-8 sm:pt-14">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.85fr_1fr] lg:gap-14">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <button type="button" aria-label={`INFONEXUS · ${t.nav.accueil}`} onClick={() => scrollToId("#accueil")}
+              className="inline-flex items-center rounded-lg bg-white px-4 py-2">
               <Brand />
-            </div>
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-blue-100/70">
-              {t.footer.tagline}
-            </p>
-            <div className="mt-6 flex items-center gap-3">
-              <span className="text-sm font-semibold text-blue-100/80">{t.footer.social}</span>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="footer-instagram"
-                aria-label="Instagram INFONEXUS"
-                className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-azure transition-colors duration-300"
-              >
-                <Instagram className="h-4 w-4 text-azure group-hover:text-white transition-colors duration-300" strokeWidth={2.2} />
-              </a>
-            </div>
+            </button>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-blue-100/85">{t.footer.tagline}</p>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-instagram"
+              aria-label={`${t.footer.social} · Instagram INFONEXUS`} className={`${linkStyle} mt-2`}>
+              <Instagram className={iconStyle} aria-hidden="true" />
+              <span dir="ltr">@infonexus.ma</span>
+            </a>
           </div>
-
-          <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-blue-200">
-              {t.footer.navTitle}
-            </h4>
-            <ul className="mt-5 space-y-3">
+          <nav aria-labelledby="footer-nav">
+            <h2 id="footer-nav" className="mb-2 text-base font-bold">{t.footer.navTitle}</h2>
+            <ul>
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <button
-                    data-testid={`footer-nav-${item.href.replace("#", "")}`}
-                    onClick={() => scrollToId(item.href)}
-                    className="text-[0.95rem] text-blue-100/70 hover:text-white transition-colors"
-                  >
+                  <button type="button" data-testid={`footer-nav-${item.href.replace("#", "")}`}
+                    onClick={() => scrollToId(item.href)} className={linkStyle}>
                     {t.nav[item.key]}
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
-
+          </nav>
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-blue-200">
-              {t.footer.contactTitle}
-            </h4>
-            <ul className="mt-5 space-y-4 text-[0.95rem] text-blue-100/70">
+            <h2 className="mb-2 text-base font-bold">{t.footer.contactTitle}</h2>
+            <ul>
               <li>
-                <a href={`tel:${PHONE_TEL}`} data-testid="footer-phone-link" className="flex items-center gap-3 hover:text-white transition-colors">
-                  <Phone className="h-4 w-4 text-azure shrink-0" /> <span dir="ltr">{PHONE_DISPLAY}</span>
+                <a href={`tel:${PHONE_TEL}`} data-testid="footer-phone-link" className={linkStyle}>
+                  <Phone className={iconStyle} aria-hidden="true" />
+                  <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
                 </a>
               </li>
               <li>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-whatsapp-link" className="flex items-center gap-3 hover:text-white transition-colors">
-                  <MessageCircle className="h-4 w-4 text-azure shrink-0" /> <span dir="ltr">{PHONE_DISPLAY}</span>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-whatsapp-link" className={linkStyle}>
+                  <MessageCircle className={iconStyle} aria-hidden="true" />
+                  {t.contact.whatsappSub}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${EMAIL_DISPLAY}`} className="flex items-center gap-3 hover:text-white transition-colors">
-                  <Mail className="h-4 w-4 text-azure shrink-0" /> <span dir="ltr">{EMAIL_DISPLAY}</span>
+                <a href={`mailto:${EMAIL_DISPLAY}`} data-testid="footer-email-link" className={linkStyle}>
+                  <Mail className={iconStyle} aria-hidden="true" />
+                  <bdi dir="ltr">{EMAIL_DISPLAY}</bdi>
                 </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-azure shrink-0" /> {t.common.zone}
               </li>
             </ul>
-            <button
-              data-testid="footer-cta-button"
-              onClick={() => scrollToId("#contact")}
-              className="mt-6 inline-flex items-center rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy transition-colors duration-300"
-            >
+            <button type="button" data-testid="footer-cta-button" onClick={() => scrollToId("#contact")}
+              className="mt-3 inline-flex min-h-11 items-center gap-3 rounded-lg border border-blue-200/35 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-navy">
               {t.common.contact}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </button>
           </div>
         </div>
-
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-blue-100/80">
+        <div className="mt-9 flex flex-col justify-between gap-3 border-t border-white/15 py-6 text-[0.8125rem] text-blue-100/80 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} INFONEXUS. {t.footer.rights}</p>
-          <p>{t.footer.baseline}</p>
+          <p className="inline-flex items-center gap-2"><MapPin className={iconStyle} aria-hidden="true" />{t.footer.baseline}</p>
         </div>
       </div>
     </footer>

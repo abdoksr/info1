@@ -43,10 +43,10 @@ export default function Header() {
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
           ? "bg-white/90 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 shadow-[0_1px_20px_rgba(1,13,31,0.05)]"
-          : "bg-transparent"
+          : "bg-white border-b border-slate-100"
       }`}
     >
-      <nav className="mx-auto max-w-7xl px-5 sm:px-8 h-[76px] flex items-center justify-between gap-4">
+      <nav className="mx-auto max-w-7xl px-5 sm:px-8 h-[76px] flex items-center justify-between gap-1 sm:gap-4">
         <button
           data-testid="logo-home-button"
           onClick={() => handleNav("#accueil")}
@@ -57,7 +57,7 @@ export default function Header() {
         </button>
 
         <div className="hidden lg:flex items-center gap-1 xl:gap-3">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter(item => item.key !== "contact").map((item) => (
             <button
               key={item.href}
               data-testid={`nav-${item.href.replace("#", "")}`}
@@ -83,13 +83,13 @@ export default function Header() {
           <button
             data-testid="header-cta-button"
             onClick={() => handleNav("#contact")}
-            className="rounded-full bg-azure px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(15,129,253,0.3)] hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,13,31,0.28)] transition-[transform,background-color,box-shadow] duration-300"
+            className="rounded-lg bg-azure px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(1,13,31,0.28)] transition-[transform,background-color,box-shadow] duration-300"
           >
             {t.common.contact}
           </button>
         </div>
 
-        <div className="lg:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-0.5 sm:gap-2">
           <LanguageToggle />
           <button
             data-testid="mobile-menu-toggle"
@@ -118,7 +118,7 @@ export default function Header() {
             className="lg:hidden overflow-y-auto max-h-[calc(100dvh-76px)] bg-white/95 backdrop-blur-xl border-b border-black/5"
           >
             <div className="px-5 py-4 flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
+              {NAV_ITEMS.filter(item => item.key !== "contact").map((item) => (
                 <button
                   key={item.href}
                   data-testid={`mobile-nav-${item.href.replace("#", "")}`}
@@ -131,14 +131,14 @@ export default function Header() {
               <a
                 data-testid="mobile-phone-link"
                 href={`tel:${PHONE_TEL}`}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-navy/15 px-5 py-3 text-base font-semibold text-navy"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-navy/15 px-5 py-3 text-base font-semibold text-navy"
               >
                 <Phone className="h-4 w-4" /> <span dir="ltr">{PHONE_DISPLAY}</span>
               </a>
               <button
-                data-testid="mobile-cta-button"
+                data-testid="mobile-nav-contact"
                 onClick={() => handleNav("#contact")}
-                className="rounded-full bg-azure px-5 py-3 text-base font-semibold text-white"
+                className="rounded-lg bg-azure px-5 py-3 text-base font-semibold text-white"
               >
                 {t.common.contact}
               </button>

@@ -6,7 +6,7 @@ La vitrine présente l’entreprise et ses activités auprès des professionnels
 
 - Le dossier [frontend](frontend/README.md) contient le site React bilingue et sa fonction de contact pour Vercel.
 - Les photographies, les pictogrammes et les polices sont intégrés au site.
-- Le parcours dentaire propose un échange sur les besoins de stockage. Le parcours gynécologique ouvre une maquette de suivi sur un dossier fictif, puis une demande de présentation guidée. Les autres professionnels peuvent décrire leurs besoins.
+- Le parcours dentaire propose un échange sur les besoins de stockage. Le parcours gynécologique mène au tableau de bord du prototype, à un exemple de suivi fictif et à la demande de présentation guidée. Les autres professionnels peuvent décrire leurs besoins.
 - Le formulaire permet de modifier les choix proposés ou de laisser la spécialité et le sujet vides. Les messages ne doivent contenir aucune donnée de patient.
 - Les dossiers historiques `backend/`, `memory/` et `test_reports/` documentent la version antérieure. Le déploiement de cette branche utilise uniquement `frontend/`. Aucune migration des anciennes demandes de contact n’est réalisée.
 
@@ -16,15 +16,11 @@ Les photos illustrent des lieux de soins et des outils de travail sans personne 
 
 | Emplacement | Photographie | Crédit | Licence |
 | --- | --- | --- | --- |
-| Accueil | [Salle de consultation](https://www.pexels.com/photo/special-medical-bed-desk-and-chairs-in-medical-cabinet-7789616/) | Ivan Babydov | [Pexels](https://www.pexels.com/license/) |
-| Accueil | [Couloir d’hôpital](https://www.pexels.com/photo/bright-hospital-corridor-with-windows-37036967/) | Renata Rafa | [Pexels](https://www.pexels.com/license/) |
-| Conseil | [Poste de travail et stéthoscope](https://www.pexels.com/photo/computer-desk-laptop-stethoscope-48604/) | Negative Space | [Pexels](https://www.pexels.com/license/) |
-| Documents | [Trieur de documents](https://www.pexels.com/photo/opened-folder-for-documents-on-table-4792288/) | Anete Lusina | [Pexels](https://www.pexels.com/license/) |
-| Logiciels | [Ordinateur portable](https://www.pexels.com/photo/close-up-shot-of-a-laptop-near-pens-in-a-glass-and-a-plant-8534092/) | Hanna Pad | [Pexels](https://www.pexels.com/license/) |
+| Accueil | [Poste informatique en cabinet dentaire](https://www.pexels.com/photo/a-dental-equipment-in-the-clinic-6812453/) | Pavel Danilyuk | [Pexels](https://www.pexels.com/license/) |
 | Médecine dentaire | [Cabinet dentaire](https://unsplash.com/photos/modern-dental-office-with-chair-and-equipment-e7MJLM5VGjY) | Benyamin Bohlouli | [Unsplash](https://unsplash.com/license) |
 | Gynécologie et obstétrique | [Échographe](https://www.pexels.com/photo/photo-of-an-ultrasound-machine-7108390/) | Pavel Danilyuk | [Pexels](https://www.pexels.com/license/) |
 
-L’agenda affiché sur l’ordinateur est une illustration bilingue en SVG avec des créneaux fictifs. Il ne s’agit pas d’une capture de données réelles.
+Les deux captures du tableau de bord proviennent du prototype local INFONEXUS MEDICAL 1.4.7 avec son jeu de démonstration fictif. La vue arabe du prototype comporte encore des libellés en français. La maquette de suivi de grossesse et les exemples de livrables sont des illustrations indépendantes du logiciel.
 
 ## Vérifications avant diffusion
 

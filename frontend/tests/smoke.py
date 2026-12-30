@@ -69,25 +69,28 @@ def scenario(browser, origin, width, language):
         expect(item("mobile-menu")).to_be_hidden()
 
     assert page.locator("main > section").evaluate_all("(els) => els.map(e => e.id)") == [
-        "accueil", "expertises", "specialites", "contact"
+        "accueil", "expertises", "specialites", "logiciel", "entreprise", "contact"
     ]
+    expect(page.locator("#application")).to_have_count(0)
+    expect(item("hero-whatsapp")).to_have_attribute("href", "https://wa.me/212705034031")
     assert not re.search(r"Demander une démo|Découvrir ce module|Fonctionnalités|Module choisi|استكشاف هذا القسم",
                          page.locator("body").inner_text(), re.I)
     expect(page.locator('[data-testid^="pack-card-"]')).to_have_count(0)
+    expect(page.locator("#expertises img")).to_have_count(0)
+    expect(page.locator('#expertises button[data-testid^="service-"]')).to_have_count(2)
     for section, assets in {
-        "accueil": ["conseil", "hopital"],
-        "expertises": ["outils", "classement", "portable"],
+        "accueil": ["cabinet"],
+        "specialites": ["dentaire", "consultation"],
+        "logiciel": ["prototype" if language == "fr" else "prototype-ar"],
     }.items():
-        expect(page.locator(f"#{section} img")).to_have_count(len(assets))
+        # Le dialogue fermé peut contenir une seconde copie du prototype.
+        images = page.locator(f"#{section} img" + (":visible" if section == "logiciel" else ""))
+        expect(images).to_have_count(len(assets))
         for asset in assets:
-            photo = page.locator(f'#{section} img[src*="{asset}."]')
+            photo = page.locator(f'#{section} img[src*="{asset}."]:visible')
             expect(photo).to_be_visible()
+            expect(photo).to_have_attribute("src", re.compile(rf"/{asset}(?:\.[\w-]+)?\.webp(?:\?.*)?$"))
             expect(photo).to_have_attribute("alt", re.compile(r"\S"))
-    schedule = page.locator("#expertises svg").filter(has_text="09:30")
-    expect(schedule).to_have_count(1)
-    expect(schedule).to_contain_text("Exemple" if language == "fr" else "مثال")
-    for photo in ("dentaire", "consultation"):
-        expect(page.locator(f'#specialites img[src*="{photo}."]')).to_have_count(1)
 
     def check_selection(specialite, sujet):
         expect(item("contact-input-specialite")).to_have_value(specialite)
@@ -111,8 +114,23 @@ def scenario(browser, origin, width, language):
     check_selection("dentaire", "stockage")
     navigate("other-cta", "contact")
     check_selection("autre", "")
+    for index, subject in enumerate(("accompagnement", "stockage")):
+        navigate(f"service-{index}", "contact")
+        check_selection("", subject)
+    navigate("specialty-software", "logiciel")
+    item("zoom-prototype").click()
+    dialog = page.locator("dialog[open]")
+    expect(dialog).to_be_visible()
+    enlarged = dialog.locator('img[src*="prototype"]')
+    expect(enlarged).to_be_visible()
+    expect(enlarged).to_have_attribute("alt", re.compile(r"\S"))
+    page.wait_for_function("document.querySelector('dialog[open] img')?.naturalWidth > 0")
+    page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    navigate("presentation-cta", "contact")
+    check_selection("gynecologie", "presentation")
     navigate("example-toggle", "application")
-    assert page.locator("#specialites + #application").count() == 1
+    expect(page.locator("#logiciel + #application")).to_have_count(1)
     showcase = normalized(page.locator("main").inner_text())
     assert re.search(r"en développement" if language == "fr" else r"قيد التطوير|طور التطوير", showcase, re.I)
     page.wait_for_function("Array.from(document.images).every(img => img.naturalWidth > 0)")
@@ -138,6 +156,20 @@ def scenario(browser, origin, width, language):
                       "whatsapp": "https://wa.me/212705034031"}.items():
         expect(item(f"contact-{key}-block")).to_have_attribute("href", href)
 
+    faq = page.locator("#contact details")
+    expect(faq).to_have_count(4)
+    expect(faq.first).to_be_visible()
+    for entry in faq.all():
+        question, answer = entry.locator("summary"), entry.locator("p")
+        expect(question).to_have_text(re.compile(r"\S"))
+        expect(answer).to_be_hidden()
+        question.click()
+        expect(answer).to_be_visible()
+        expect(answer).to_have_text(re.compile(r"\S"))
+        question.press("Enter")
+        expect(answer).to_be_hidden()
+    check_selection("dentaire", "stockage")
+
     data = {"nom": "Dr Test", "telephone": "+212600000000",
             "etablissement": "Cabinet fictif", "message": "Stockage de radiographies dentaires"}
     for field, value in data.items():
@@ -158,7 +190,7 @@ def scenario(browser, origin, width, language):
         assert submission == {**data, "specialite": "dentaire", "sujet": "stockage", "website": ""}
     assert not errors, errors
     context.close()
-    print(f"OK — {width}px, {language}, spécialités, exemple interactif et formulaire simulé")
+    print(f"OK — {width}px, {language}, services, spécialités, prototype, exemple interactif, FAQ et formulaire simulé")
 
 
 if __name__ == "__main__":
