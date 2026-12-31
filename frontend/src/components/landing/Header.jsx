@@ -46,6 +46,7 @@ export default function Header() {
           : "bg-white border-b border-slate-100"
       }`}
     >
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">{t.hero.skip}</a>
       <nav className="mx-auto max-w-7xl px-5 sm:px-8 h-[76px] flex items-center justify-between gap-1 sm:gap-4">
         <button
           data-testid="logo-home-button"

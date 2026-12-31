@@ -1,8 +1,11 @@
-import { ArrowDown, ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowRight, MessageCircle, ListChecks, Files, Monitor, BookOpen } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { WHATSAPP_URL } from "@/lib/siteData";
 import { scrollToId } from "@/lib/lenis";
 import office from "@/assets/cabinet.webp";
+
+const destinations = ["#outils", "#documents", "#logiciel", "#entreprise"];
+const symbols = [ListChecks, Files, Monitor, BookOpen];
 
 export default function Hero({ onContact }) {
   const { t } = useI18n();
@@ -37,6 +40,20 @@ export default function Hero({ onContact }) {
         <img src={office} width="1800" height="1202" alt={copy.alt} fetchPriority="high"
           className="block w-full aspect-[4/3] lg:aspect-[1.16] xl:aspect-[1.24] object-cover object-center rounded-2xl" />
       </div>
+      <nav aria-label={t.expertise.more} className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 px-5 sm:px-8 py-3 lg:py-4 gap-y-1">
+          {destinations.map((destination, i) => {
+            const Icon = symbols[i];
+            return (
+              <button type="button" key={destination} data-testid={"area-" + i} onClick={() => scrollToId(destination)}
+                className="group min-h-14 flex items-center justify-start text-start gap-2 sm:gap-3 px-1 sm:px-3 text-xs sm:text-sm font-semibold text-navy hover:text-azure lg:justify-center lg:border-s border-slate-200 first:border-0">
+                <Icon className="w-5 h-5 shrink-0 text-azure" aria-hidden="true" strokeWidth={1.7} />
+                <span>{t.expertise.areas[i]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </section>
   );
 }

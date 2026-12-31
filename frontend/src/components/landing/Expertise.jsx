@@ -35,7 +35,7 @@ export default function Expertise({ onContact }) {
           {copy.services.map((service, i) => {
             const Icon = i ? Files : ListChecks;
             return (
-              <article key={i} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:p-8">
+              <article key={i} id={i ? "documents" : "outils"} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:p-8">
                 <div className="flex items-center justify-between gap-3">
                   <Icon aria-hidden="true" strokeWidth={1.7} className="text-azure h-8 w-8" />
                   <p className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800">

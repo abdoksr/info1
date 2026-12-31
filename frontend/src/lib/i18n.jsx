@@ -21,18 +21,19 @@ export const translations = {
       "badge": "Santé numérique · Marrakech, Maroc",
       "title": "Moins de ressaisies.",
       "accent": "Des dossiers faciles à retrouver.",
-      "subtitle": "INFONEXUS accompagne les cabinets médicaux, les dentistes et les cliniques dans le choix de leurs outils, le classement de leurs documents et le développement de logiciels métier.",
+      "subtitle": "INFONEXUS aide les cabinets médicaux, les dentistes et les cliniques à choisir leurs outils numériques, à organiser leurs dossiers et à former leurs équipes.",
       "services": "Découvrir nos services",
-      "alt": "Cabinet dentaire lumineux équipé d’un ordinateur et d’un fauteuil de soins."
+      "alt": "Cabinet dentaire lumineux équipé d’un ordinateur et d’un fauteuil de soins.",
+      "skip": "Aller au contenu"
     },
     "expertise": {
-      "label": "Nos services",
-      "heading": "Comment simplifier le travail au cabinet ?",
+      "label": "Conseil et organisation",
+      "heading": "Deux façons de simplifier votre quotidien",
       "available": "Disponible",
       "services": [
         {
           "title": "Conseil et choix des outils",
-          "text": "Vous saisissez deux fois les mêmes informations ? Nous repérons les étapes qui se répètent et vous proposons un plan d’action adapté aux outils que vous utilisez déjà.",
+          "text": "Nous repérons les doubles saisies à l’accueil et en consultation. Vous repartez avec un plan d’action adapté à vos outils et à votre équipe.",
           "sample": "Exemple de plan d’action pour l’accueil",
           "rows": [
             "Repérer les champs saisis dans deux logiciels.",
@@ -42,8 +43,8 @@ export const translations = {
           "cta": "Faire le point sur mes outils"
         },
         {
-          "title": "Classement et capacité de stockage",
-          "text": "Nous définissons avec vous où ranger les comptes rendus, les radios et les devis. Vous obtenez un modèle de classement et une estimation de l’espace nécessaire.",
+          "title": "Organisation des documents",
+          "text": "Nous définissons où ranger les radios, devis et comptes rendus. Vous obtenez un modèle de classement et une estimation de l’espace à prévoir.",
           "sample": "Exemple de classement en cabinet dentaire",
           "rows": [
             "Dossier fictif 042 · Plan de traitement",
@@ -54,7 +55,14 @@ export const translations = {
         }
       ],
       "study": "Cloud personnalisé à l’étude.",
-      "cloud": "Nous pouvons estimer l’espace nécessaire dès aujourd’hui. Le service d’hébergement de fichiers n’est pas encore disponible."
+      "cloud": "Nous pouvons estimer l’espace nécessaire dès aujourd’hui. Le service d’hébergement de fichiers n’est pas encore disponible.",
+      "more": "Nos domaines d’intervention",
+      "areas": [
+        "Choix des outils",
+        "Gestion des documents",
+        "Logiciel médical",
+        "Accompagnement et formation"
+      ]
     },
     "specialties": {
       "label": "Spécialités",
@@ -228,10 +236,10 @@ export const translations = {
     },
     "company": {
       "label": "L’entreprise · Marrakech",
-      "title": "Une méthode qui part de votre cabinet",
-      "intro": "INFONEXUS est une entreprise de technologies de santé basée à Marrakech. Nous travaillons avec les professionnels de santé pour adapter leurs outils numériques aux habitudes de leurs équipes.",
-      "experience": "Notre approche s’appuie sur une expérience en ingénierie des systèmes et réseaux, en supervision informatique et en accompagnement des utilisateurs depuis 2019.",
-      "action": "Échanger sur mon organisation",
+      "title": "Qui accompagne votre cabinet ?",
+      "intro": "À Marrakech, INFONEXUS associe conseil en organisation numérique et conception de logiciels pour les professionnels de santé.",
+      "experience": "Votre interlocuteur technique est ingénieur en systèmes et réseaux. Depuis 2019, il travaille sur la supervision informatique et l’accompagnement des utilisateurs.",
+      "action": "Parler de mon organisation",
       "steps": [
         [
           "Décrire une difficulté",
@@ -242,14 +250,17 @@ export const translations = {
           "Nous identifions les outils utilisés, les personnes qui interviennent et les étapes qui se répètent."
         ],
         [
-          "Proposer un changement concret",
-          "Nous vous présentons une procédure, un modèle de classement ou une piste de logiciel, selon votre besoin."
+          "Remettre un plan de travail",
+          "Vous recevez le livrable prévu au devis, par exemple un modèle de classement ou une liste de changements classés par priorité."
         ],
         [
-          "Vérifier avec votre équipe",
-          "Vous essayez la proposition sur un cas fictif. Nous décidons ensemble des ajustements utiles."
+          "Accompagner la prise en main",
+          "Si une formation est prévue, votre équipe teste la procédure sur un cas fictif. Vous notez ensemble les ajustements à prévoir."
         ]
-      ]
+      ],
+      "role": "Votre premier échange",
+      "scope": "En français ou en arabe, nous examinons avec vous un exemple fictif. Vous identifiez la tâche à simplifier et les personnes à associer au projet.",
+      "method": "Comment se déroule une mission ?"
     }
   },
   "ar": {
@@ -272,13 +283,14 @@ export const translations = {
       "badge": "الصحة الرقمية · مراكش، المغرب",
       "title": "قلّلوا تكرار إدخال البيانات.",
       "accent": "واعثروا على الملفات بسهولة.",
-      "subtitle": "تساعد إنفونكسوس العيادات الطبية وعيادات الأسنان والمصحات على اختيار أدواتها الرقمية وتنظيم وثائقها وتصميم برامج تناسب طريقة عملها.",
+      "subtitle": "تساعد إنفونكسوس العيادات الطبية وعيادات الأسنان والمصحات على اختيار أدواتها الرقمية وتنظيم ملفاتها وتدريب فرقها.",
       "services": "اكتشفوا خدماتنا",
-      "alt": "عيادة أسنان مضاءة بنور النهار ومجهزة بحاسوب وكرسي للعلاج."
+      "alt": "عيادة أسنان مضاءة بنور النهار ومجهزة بحاسوب وكرسي للعلاج.",
+      "skip": "الانتقال إلى المحتوى"
     },
     "expertise": {
-      "label": "خدماتنا",
-      "heading": "كيف نسهّل العمل اليومي داخل العيادة؟",
+      "label": "الاستشارة والتنظيم",
+      "heading": "خدمتان لتسهيل العمل اليومي",
       "available": "متاح حالياً",
       "services": [
         {
@@ -293,7 +305,7 @@ export const translations = {
           "cta": "مراجعة الأدوات التي أستخدمها"
         },
         {
-          "title": "تنظيم الوثائق وتقدير سعة التخزين",
+          "title": "تنظيم الوثائق",
           "text": "نحدّد معكم أين تحفظون التقارير وصور الأشعة وعروض الأسعار. تحصلون على نموذج لتصنيف الملفات وتقدير لمساحة التخزين المطلوبة.",
           "sample": "مثال على ترتيب الملفات في عيادة أسنان",
           "rows": [
@@ -305,7 +317,14 @@ export const translations = {
         }
       ],
       "study": "التخزين السحابي المخصّص قيد الدراسة.",
-      "cloud": "يمكنكم الآن طلب تقدير لسعة التخزين المطلوبة. خدمة استضافة الملفات لدى إنفونكسوس غير متاحة بعد."
+      "cloud": "يمكنكم الآن طلب تقدير لسعة التخزين المطلوبة. خدمة استضافة الملفات لدى إنفونكسوس غير متاحة بعد.",
+      "more": "مجالات عملنا",
+      "areas": [
+        "اختيار الأدوات",
+        "إدارة الوثائق",
+        "البرنامج الطبي",
+        "المواكبة والتكوين"
+      ]
     },
     "specialties": {
       "label": "التخصصات",
@@ -479,10 +498,10 @@ export const translations = {
     },
     "company": {
       "label": "عن الشركة · مراكش",
-      "title": "نبدأ من طريقة عمل عيادتكم",
-      "intro": "إنفونكسوس شركة متخصصة في تقنيات الصحة مقرها مراكش. نعمل مع مهنيي الصحة على تكييف الأدوات الرقمية مع طريقة عمل فرقهم.",
-      "experience": "نستند إلى خبرة منذ عام 2019 في هندسة الأنظمة والشبكات ومراقبة الأنظمة المعلوماتية ومواكبة المستخدمين.",
-      "action": "مناقشة تنظيم العمل في عيادتي",
+      "title": "من يواكب عيادتكم؟",
+      "intro": "تجمع إنفونكسوس في مراكش بين الاستشارة في التنظيم الرقمي وتصميم برامج مخصّصة لمهنيي الصحة.",
+      "experience": "يرافقكم في الجوانب التقنية مهندس نظم وشبكات يعمل منذ عام 2019 في مراقبة الأنظمة المعلوماتية ومواكبة المستخدمين.",
+      "action": "مناقشة طريقة العمل",
       "steps": [
         [
           "وصف الصعوبة",
@@ -493,14 +512,17 @@ export const translations = {
           "نحدّد معكم الأدوات المستخدمة وأدوار الفريق والخطوات التي تتكرر."
         ],
         [
-          "اقتراح تغيير عملي",
-          "نقدّم لكم، حسب الحاجة، طريقة عمل أو نموذجاً لتصنيف الملفات أو تصوّراً لبرنامج."
+          "تسليم خطة العمل",
+          "تتسلّمون ما اتفقنا عليه في عرض السعر، مثل نموذج تصنيف أو قائمة تغييرات مرتبة حسب الأولوية."
         ],
         [
-          "تجربة المقترح مع فريقكم",
-          "تجرّبون المقترح على حالة افتراضية ثم نحدّد معاً التعديلات المناسبة."
+          "مواكبة الفريق",
+          "إذا شمل العرض تكويناً، يجرّب الفريق الطريقة على حالة افتراضية ونحدّد معاً التعديلات المطلوبة."
         ]
-      ]
+      ],
+      "role": "اللقاء الأول",
+      "scope": "ندرس معكم مثالاً افتراضياً بالعربية أو الفرنسية ونحدّد المهمة التي ترغبون في تبسيطها والأشخاص المعنيين بها.",
+      "method": "كيف تتم المواكبة؟"
     }
   }
 };
