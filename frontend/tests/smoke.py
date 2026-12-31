@@ -110,6 +110,26 @@ def scenario(browser, origin, width, language):
     page.wait_for_function("window.scrollY < 1 && !document.documentElement.classList.contains('lenis-scrolling')")
     navigate("hero-cta-contact", "contact")
     check_selection("", "")
+    item("dental-example").click()
+    results = set()
+    for i in [1, 2, 0]:
+        item(f"dental-file-{i}").click()
+        expect(item(f"dental-file-{i}")).to_have_attribute("aria-pressed", "true")
+        results.add(item("dental-result").inner_text())
+    assert len(results) == 3
+    with page.expect_download() as downloaded:
+        item("dental-download").click()
+    assert downloaded.value.suggested_filename.endswith(language + ".csv")
+    assert len(downloaded.value.path().read_text(encoding="utf-8-sig").splitlines()) == 4
+    page.keyboard.press("Escape")
+    expect(item("dental-close")).to_be_hidden()
+    steps = set()
+    for i in [0, 1, 2]:
+        item(f"clinic-step-{i}").click()
+        steps.add(item("clinic-result").inner_text())
+    assert len(steps) == 3
+    navigate("clinic-cta", "contact")
+    check_selection("clinique", "accompagnement")
     navigate("dental-cta", "contact")
     check_selection("dentaire", "stockage")
     navigate("other-cta", "contact")

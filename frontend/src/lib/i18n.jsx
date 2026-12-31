@@ -71,8 +71,8 @@ export const translations = {
       "dental": {
         "title": "Médecine dentaire",
         "status": "Étude des besoins documentaires",
-        "text": "Comment retrouver les radios, les photos et les devis liés à un plan de traitement ? Nous étudions avec vous le classement des dossiers et vos besoins de stockage.",
-        "action": "Parler du stockage de mes fichiers",
+        "text": "Où ranger une radio, une photo et un devis du même dossier ? Essayez notre modèle sur trois fichiers fictifs et téléchargez le tableau de classement.",
+        "action": "Étudier mon besoin",
         "alt": "Fauteuil de soins et écran sur bras articulé dans un cabinet dentaire."
       },
       "gyn": {
@@ -83,8 +83,6 @@ export const translations = {
         "alt": "Échographe avec son écran de contrôle et ses sondes en salle d’examen."
       },
       "other": {
-        "title": "Une autre spécialité ou plusieurs services en clinique ?",
-        "text": "Par exemple, comment transmettre un compte rendu de l’accueil au bon service ? Décrivez le parcours du document, sans joindre de données de patient.",
         "action": "Décrire mon besoin"
       }
     },
@@ -336,8 +334,8 @@ export const translations = {
       "dental": {
         "title": "طب الأسنان",
         "status": "دراسة احتياجات إدارة الوثائق",
-        "text": "كيف تجدون صور الأشعة والصور الفوتوغرافية وتقديرات التكلفة المرتبطة بكل خطة علاج؟ ندرس معكم طريقة تصنيف الملفات وسعة التخزين المطلوبة.",
-        "action": "مناقشة احتياجات التخزين",
+        "text": "كيف تجمعون صورة أشعة وصورة فوتوغرافية وعرض سعر في ملف واحد؟ جرّبوا النموذج على ثلاث وثائق افتراضية وحمّلوا جدول التصنيف.",
+        "action": "مناقشة احتياجاتي",
         "alt": "كرسي علاج وشاشة مثبّتة على ذراع متحرّكة في عيادة طب الأسنان."
       },
       "gyn": {
@@ -348,8 +346,6 @@ export const translations = {
         "alt": "جهاز تصوير بالموجات فوق الصوتية مع شاشة ومجسّات في غرفة الفحص."
       },
       "other": {
-        "title": "هل تعملون في تخصص آخر أو في مصحة متعددة الأقسام؟",
-        "text": "كيف يصل التقرير من الاستقبال إلى القسم المعني؟ صفوا لنا المسار الذي تتبعه الوثيقة دون إرسال أي بيانات تخص المرضى.",
         "action": "شرح احتياجات العيادة"
       }
     },

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import dental from "@/assets/dentaire.webp";
 import consultation from "@/assets/consultation.webp";
+import { ClinicExample, DentalExample } from "./PracticeExamples";
 
 export default function Specialties({ onContact }) {
   const { t } = useI18n();
@@ -16,37 +17,31 @@ export default function Specialties({ onContact }) {
           const isDental = key === "dental";
           const text = copy[key];
           return (
-            <article key={key} className="flex flex-col items-start">
+            <article key={key} className="flex min-w-0 flex-col items-start">
               <img src={isDental ? dental : consultation} alt={text.alt} width={1400}
                 height={isDental ? 936 : 2097} loading="lazy" decoding="async"
                 className={`w-full aspect-[16/9] object-cover rounded-2xl ring-1 ring-black/5 ${isDental ? "object-center" : "object-[center_78%]"}`} />
               <h3 className="mt-6 text-xl sm:text-2xl font-bold tracking-tight text-navy">{text.title}</h3>
               <p className="mt-2 text-[0.825rem] font-semibold text-azure">{text.status}</p>
               <p className="mt-3 mb-3 leading-relaxed text-slate-700">{text.text}</p>
-              <button
-                type="button"
-                data-testid={isDental ? "dental-cta" : "specialty-software"}
-                onClick={isDental ? () => onContact("dentaire", "stockage") : () => scrollToId("#logiciel")}
-                className="mt-auto py-2.5 inline-flex items-center gap-2 text-start font-bold text-[0.95rem] text-azure hover:text-navy">
-                {text.action}
-                {isDental
-                  ? <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
-                  : <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />}
-              </button>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
+                {isDental && <DentalExample />}
+                <button
+                  type="button"
+                  data-testid={isDental ? "dental-cta" : "specialty-software"}
+                  onClick={isDental ? () => onContact("dentaire", "stockage") : () => scrollToId("#logiciel")}
+                  className="min-h-11 inline-flex items-center gap-2 text-start font-bold text-sm text-azure hover:text-navy">
+                  {text.action}
+                  {isDental
+                    ? <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                    : <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                </button>
+              </div>
             </article>
           );
         })}
       </div>
-      <aside className="mt-9 md:mt-12 bg-navy text-white rounded-2xl p-6 sm:p-9 lg:px-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-        <div className="max-w-2xl">
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{copy.other.title}</h3>
-          <p className="mt-2 leading-relaxed text-blue-100">{copy.other.text}</p>
-        </div>
-        <button type="button" onClick={() => onContact("autre")} data-testid="other-cta"
-          className="rounded-lg bg-white text-navy px-5 py-3 inline-flex gap-2 items-center text-sm font-bold shrink-0 hover:bg-blue-100">
-          {copy.other.action}<ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true"/>
-        </button>
-      </aside>
+      <ClinicExample onContact={onContact} />
     </section>
   );
 }
