@@ -43,7 +43,7 @@ async function request(body, { method = "POST", headers, env, send } = {}) {
 test("Envoi accepté en TLS avec adresse de destination fixe et contenu échappé", async () => {
   const form = {
     ...valid, nom: " Camille & Léa ", etablissement: "Centre <A>",
-    message: "Bonjour\n<image>", website: "",
+    message: "matin", langue: "fr", website: "",
   };
   const { response, options, mails } = await request(JSON.stringify(form));
   assert.equal(response.code, 200);
@@ -59,14 +59,15 @@ test("Envoi accepté en TLS avec adresse de destination fixe et contenu échapp�
   assert.equal(mail.from.address, config.SMTP_USER);
   assert.match(mail.html, /Camille &amp; Léa/);
   assert.match(mail.html, /Centre &lt;A&gt;/);
-  assert.match(mail.html, /Bonjour<br>&lt;image&gt;/);
+  assert.match(mail.html, /Matin/);
   assert.match(mail.html, /tel:\+212600000000/);
   assert.match(mail.text, /Demande de contact professionnel/);
-  assert.match(mail.text, /Message — Bonjour\n<image>/);
+  assert.match(mail.text, /Moment préféré — Matin/);
+  assert.match(mail.text, /Langue du rappel — Français/);
   assert.equal(mail.from.name, "INFONEXUS");
   assert.equal(mail.subject, "INFONEXUS — Demande de contact professionnel");
   assert.match(mail.html, /Demande de contact professionnel/);
-  assert.doesNotMatch(mail.text + mail.html, /gynécologie|INFONEXUS MEDICAL|Spécialité|Sujet/i);
+  assert.doesNotMatch(mail.text + mail.html, /gynécologie|Spécialité|Sujet/i);
   assert.doesNotMatch(mail.html, /Consulting|Diagnostic|Pack/i);
   assert.doesNotMatch(mail.subject, /Camille/);
 });
@@ -76,8 +77,8 @@ test("La spécialité et le sujet sont facultatifs et traduits séparément dans
     "": "", dentaire: "Médecine dentaire", clinique: "Clinique", gynecologie: "Gynécologie et obstétrique", autre: "Autre spécialité",
   };
   const sujets = {
-    "": "", accompagnement: "Accompagnement du cabinet", stockage: "Stockage des données",
-    logiciel: "Logiciel de gestion du cabinet", presentation: "Présentation d’INFONEXUS MEDICAL, en développement",
+    "": "", accompagnement: "Organisation du cabinet", stockage: "Classement des documents",
+    formation: "Formation de l’équipe",
     autre: "Autre demande",
   };
   for (const [specialite, domaine] of Object.entries(specialites)) {
@@ -91,8 +92,6 @@ test("La spécialité et le sujet sont facultatifs et traduits séparément dans
         assert.equal(contenu.includes("Spécialité"), !!specialite);
         assert.equal(contenu.includes("Sujet"), !!sujet);
         assert.ok(contenu.includes(domaine) && contenu.includes(motif));
-        assert.equal(contenu.includes("INFONEXUS MEDICAL"), sujet === "presentation");
-        assert.equal(contenu.includes("en développement"), sujet === "presentation");
         assert.equal(/gynécologie/i.test(contenu), specialite === "gynecologie");
       }
     }
@@ -150,7 +149,7 @@ test("Corps absent ou malformé, traitements de champs et piège antispam", asyn
 });
 
 test("Le champ retiré pack est refusé avant tout envoi", async () => {
-  for (const pack of ["Agenda", ""]) {
+  for (const pack of ["inconnu", ""]) {
     const { response, options, mails } = await request({ ...valid, pack });
     assert.equal(response.code, 400);
     assert.equal(options, undefined);
@@ -159,7 +158,7 @@ test("Le champ retiré pack est refusé avant tout envoi", async () => {
 });
 
 test("Les limites sont inclusives et les valeurs trop longues ne sont pas tronquées", async () => {
-  const lengths = { nom: 120, etablissement: 160, telephone: 40, message: 3000 };
+  const lengths = { nom: 120, etablissement: 160, telephone: 40 };
   for (const [key, max] of Object.entries(lengths)) {
     const value = key === "telephone" ? valid.telephone.padEnd(max) : "a".repeat(max);
     assert.equal((await request({ ...valid, [key]: value })).response.code, 200);
@@ -188,4 +187,43 @@ test("Un rejet ou une exception SMTP ne donne ni faux succès ni information sen
     assert.equal(response.code, 502);
     assert.doesNotMatch(JSON.stringify(response.payload), /success|secret-simule|example\.test/);
   }
+});
+
+
+test("Le moment du rappel et sa langue sont facultatifs et décodés dans les deux formats", async () => {
+  for (const [message, slot] of [["", ""], ["matin", "Matin"], ["apres-midi", "Après-midi"]]) {
+    for (const [langue, preference] of [["", ""], ["fr", "Français"], ["ar", "Arabe"]]) {
+      const { response, mails } = await request({ ...valid, message, langue });
+      assert.equal(response.code, 200);
+      for (const content of [mails[0].text, mails[0].html]) {
+        assert.equal(content.includes("Moment préféré"), !!message);
+        assert.equal(content.includes("Langue du rappel"), !!langue);
+        assert.ok(content.includes(slot) && content.includes(preference));
+      }
+    }
+  }
+});
+
+test("Texte libre, pièces jointes et préférences inconnues refusés sans transfert ni reprise du contenu", async () => {
+  for (const extra of [
+    { message: "texte libre" }, { message: "بيانات شخصية" }, { message: "matin " },
+    { message: "constructor" }, { message: "matin\n" }, { message: ["matin"] },
+    { langue: "zz" }, { langue: "ar-FR" }, { langue: null }, { langue: { fr: true } },
+    { fichier: "exemple.pdf" }, { description: "autre" }, { brief: "contenu" },
+    { nom: "Nom\u202eexemple" }, { etablissement: "Cabinet\u2067exemple" },
+  ]) {
+    const { response, options, mails } = await request({ ...valid, ...extra });
+    assert.equal(response.code, 400);
+    assert.deepEqual(response.payload, { detail: "Vérifiez les champs du formulaire." });
+    assert.equal(options, undefined);
+    assert.equal(mails.length, 0);
+  }
+});
+
+test("Le formulaire refuse une requête signalée par le navigateur comme venant d’un autre site", async () => {
+  const { response, options } = await request(valid, { headers: { "sec-fetch-site": "cross-site" } });
+  assert.equal(response.code, 403);
+  assert.equal(options, undefined);
+  const local = await request(valid, { headers: { "sec-fetch-site": "same-origin" } });
+  assert.equal(local.response.code, 200);
 });

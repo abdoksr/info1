@@ -1,11 +1,10 @@
-import { ArrowRight, Phone, MapPin, Mail, Instagram, MessageCircle } from "lucide-react";
+import { ArrowRight, Phone, MapPin, Mail, MessageCircle } from "lucide-react";
 import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/siteData";
 import Brand from "./Brand";
 import Confidentiality, { PrivacyButton } from "./Confidentiality";
 import { useI18n } from "@/lib/i18n";
-import { scrollToId } from "@/lib/lenis";
+import { scrollToId } from "@/lib/scroll";
 
-const INSTAGRAM_URL = "https://www.instagram.com/infonexus.ma/";
 const linkStyle = "inline-flex min-h-10 items-center gap-3 text-sm text-blue-100 transition-colors hover:text-white hover:underline underline-offset-4";
 const iconStyle = "h-4 w-4 shrink-0 text-blue-300";
 
@@ -21,16 +20,11 @@ export default function Footer() {
               <Brand />
             </button>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-blue-100/85">{t.footer.tagline}</p>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-instagram"
-              aria-label={`@infonexus.ma · Instagram · ${t.footer.social}`} className={`${linkStyle} mt-2`}>
-              <Instagram className={iconStyle} aria-hidden="true" />
-              <span dir="ltr">@infonexus.ma</span>
-            </a>
           </div>
           <nav aria-labelledby="footer-nav">
             <h2 id="footer-nav" className="mb-2 text-base font-bold">{t.footer.navTitle}</h2>
             <ul>
-              {[...NAV_ITEMS, { key: "resultats", href: "#resultats" }].map((item) => (
+              {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} data-testid={`footer-nav-${item.href.replace("#", "")}`}
                     onClick={e => { e.preventDefault(); scrollToId(item.href); }} className={linkStyle}>

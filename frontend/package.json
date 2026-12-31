@@ -67,10 +67,10 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "GENERATE_SOURCEMAP=false craco build",
     "test": "craco test",
     "test:contact": "node --test tests/contact.test.cjs",
-    "check": "node --test tests/*.test.cjs && npm run build"
+    "check": "node --test tests/*.test.cjs && npm run build && node tests/check-surface.cjs"
   },
   "browserslist": {
     "production": [

@@ -2,7 +2,7 @@
 const nodemailer = require("nodemailer");
 
 const MAX_BYTES = 24 * 1024;
-const LIMITS = { nom: 120, telephone: 40, etablissement: 160, specialite: 32, sujet: 32, message: 3000, website: 0 };
+const LIMITS = { nom: 120, telephone: 40, etablissement: 160, specialite: 32, sujet: 32, message: 16, langue: 2, website: 0 };
 const OPTIONS = {
   specialite: {
     "": "",
@@ -13,12 +13,14 @@ const OPTIONS = {
   },
   sujet: {
     "": "",
-    accompagnement: "Accompagnement du cabinet",
-    stockage: "Stockage des données",
-    logiciel: "Logiciel de gestion du cabinet",
-    presentation: "Présentation d’INFONEXUS MEDICAL, en développement",
+    accompagnement: "Organisation du cabinet",
+    stockage: "Classement des documents",
+    formation: "Formation de l’équipe",
     autre: "Autre demande",
   },
+  // Le champ historique « message » ne peut contenir qu’un créneau prédéfini.
+  message: { "": "", matin: "Matin", "apres-midi": "Après-midi" },
+  langue: { "": "", fr: "Français", ar: "Arabe" },
 };
 
 function validate(body) {
@@ -29,7 +31,7 @@ function validate(body) {
   for (const [key, limit] of Object.entries(LIMITS)) {
     const value = Object.hasOwn(body, key) ? body[key] : "";
     if (typeof value !== "string" || value.length > limit || value.includes("\0")) return null;
-    if (key !== "message" && /[\r\n\u2028\u2029]/u.test(value)) return null;
+    if (/[\r\n\u2028-\u202e\u2066-\u2069]/u.test(value)) return null;
     if (Object.hasOwn(OPTIONS, key) && !Object.hasOwn(OPTIONS[key], value)) return null;
     form[key] = value.trim();
   }
@@ -54,11 +56,12 @@ function emailContent(form) {
     ["Spécialité", OPTIONS.specialite[form.specialite]],
     ["Téléphone", form.telephone],
     ["Sujet", OPTIONS.sujet[form.sujet]],
-    ["Message", form.message],
+    ["Moment préféré", OPTIONS.message[form.message]],
+    ["Langue du rappel", OPTIONS.langue[form.langue]],
   ].filter(([, value]) => value);
 
   const rows = fields.map(([label, value]) => {
-    const text = escapeHtml(value).replace(/\r\n?|\n/g, "<br>");
+    const text = escapeHtml(value);
     const content = label === "Téléphone" ? `<a dir="ltr" href="tel:${text}">${text}</a>` : text;
     return `<tr><th align="left" valign="top" style="padding:10px;color:#475569">${label}</th>
       <td dir="auto" style="padding:10px;overflow-wrap:anywhere">${content}</td></tr>`;
@@ -78,6 +81,9 @@ module.exports = async function contact(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ detail: "Méthode non autorisée." });
+  }
+  if (req.headers["sec-fetch-site"] === "cross-site") {
+    return res.status(403).json({ detail: "Origine non autorisée." });
   }
   const type = req.headers["content-type"] || "";
   if (type.split(";")[0].trim().toLowerCase() !== "application/json") {

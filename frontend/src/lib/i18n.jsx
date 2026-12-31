@@ -7,11 +7,9 @@ export const translations = {
       "accueil": "Accueil",
       "expertises": "Services",
       "specialites": "Spécialités",
-      "logiciel": "Logiciel",
       "entreprise": "L’entreprise",
       "contact": "Contact",
-      "devis": "Tarifs",
-      "resultats": "Test du prototype"
+      "preparer": "Guide pratique"
     },
     "common": {
       "contact": "Nous contacter",
@@ -20,136 +18,72 @@ export const translations = {
       "close": "Fermer le menu"
     },
     "hero": {
-      "badge": "Santé numérique · Marrakech, Maroc",
-      "title": "Moins de ressaisies.",
-      "accent": "Des dossiers faciles à retrouver.",
-      "subtitle": "INFONEXUS aide les cabinets médicaux, les dentistes et les cliniques à choisir leurs outils numériques, à organiser leurs dossiers et à former leurs équipes.",
-      "services": "Découvrir nos services",
+      "badge": "Conseil en santé numérique · Maroc",
+      "title": "Le numérique",
+      "accent": "au rythme de votre cabinet.",
+      "subtitle": "À Marrakech, INFONEXUS accompagne les cabinets médicaux et les cliniques dans le choix de leurs outils, le classement des dossiers et la formation des équipes.",
+      "services": "Explorer nos services",
       "alt": "Cabinet dentaire lumineux équipé d’un ordinateur et d’un fauteuil de soins.",
-      "skip": "Aller au contenu"
+      "skip": "Aller au contenu",
+      "guide": "Préparer mon échange"
     },
     "expertise": {
-      "label": "Conseil et organisation",
-      "heading": "Deux façons de simplifier votre quotidien",
-      "available": "Disponible",
+      "label": "Nos services",
+      "heading": "Que voulez-vous simplifier au cabinet ?",
+      "benefit": "Ce que vous recevez",
       "services": [
-        {
-          "title": "Conseil et choix des outils",
-          "text": "Nous repérons les doubles saisies à l’accueil et en consultation. Vous repartez avec un plan d’action adapté à vos outils et à votre équipe.",
-          "sample": "Exemple de plan d’action pour l’accueil",
-          "rows": [
-            "Repérer les champs saisis dans deux logiciels.",
-            "Choisir une fiche de référence pour le cabinet.",
-            "Tester la nouvelle procédure sur un dossier fictif."
-          ],
-          "cta": "Faire le point sur mes outils"
-        },
-        {
-          "title": "Organisation des documents",
-          "text": "Nous définissons où ranger les radios, devis et comptes rendus. Vous obtenez un modèle de classement et une estimation de l’espace à prévoir.",
-          "sample": "Exemple de classement en cabinet dentaire",
-          "rows": [
-            "Dossier fictif 042 · Plan de traitement",
-            "Imagerie · Radio panoramique du 5 mars",
-            "Devis · Version validée du 7 mars"
-          ],
-          "cta": "Évaluer mes besoins de stockage"
-        }
-      ],
-      "study": "Cloud personnalisé à l’étude.",
-      "cloud": "Nous pouvons estimer l’espace nécessaire dès aujourd’hui. Le service d’hébergement de fichiers n’est pas encore disponible.",
-      "more": "Nos domaines d’intervention",
-      "areas": [
-        "Choix des outils",
-        "Gestion des documents",
-        "Logiciel médical",
-        "Accompagnement et formation"
+        [
+          "Choisir vos outils",
+          "L’accueil et le praticien recopient les mêmes informations ? Nous repérons les étapes en double et examinons ce que vos outils actuels permettent déjà.",
+          "Un plan d’action par ordre de priorité.",
+          "Faire le point sur mes outils"
+        ],
+        [
+          "Organiser vos documents",
+          "Une radio sur un poste, un compte rendu sur un autre. Nous définissons avec vous où classer chaque pièce et comment identifier la bonne version.",
+          "Un modèle de classement commun à l’équipe.",
+          "Revoir mon classement"
+        ],
+        [
+          "Former votre équipe",
+          "Comment intégrer une nouvelle assistante sans interrompre les consultations ? Nous préparons avec vous des exercices sur des cas fictifs.",
+          "Un guide de prise en main à garder au cabinet.",
+          "Préparer une formation"
+        ]
       ]
     },
     "specialties": {
-      "label": "Spécialités",
+      "label": "Vos métiers",
       "heading": "À chaque cabinet ses priorités",
       "dental": {
         "title": "Médecine dentaire",
-        "status": "Étude des besoins documentaires",
-        "text": "Où ranger une radio, une photo et un devis du même dossier ? Essayez notre modèle sur trois fichiers fictifs et téléchargez le tableau de classement.",
-        "action": "Étudier mon besoin",
+        "status": "",
+        "text": "La radio reçue ce matin est-elle la plus récente ? Nous aidons l’équipe à distinguer les examens et à les retrouver au fauteuil.",
+        "action": "Préparer mon échange",
         "alt": "Fauteuil de soins et écran sur bras articulé dans un cabinet dentaire."
       },
       "gyn": {
         "title": "Gynécologie et obstétrique",
-        "status": "Application en développement",
-        "text": "Comment suivre une grossesse d’une consultation à l’autre ? Découvrez le prototype d’INFONEXUS MEDICAL et un exemple interactif sur un dossier fictif.",
-        "action": "Voir le logiciel en développement",
+        "status": "",
+        "text": "Un compte rendu arrive entre deux consultations. Nous clarifions avec votre secrétariat qui le reçoit, où le classer et comment signaler sa réception.",
+        "action": "Préparer mon échange",
         "alt": "Échographe avec son écran de contrôle et ses sondes en salle d’examen."
       },
-      "other": {
-        "action": "Décrire mon besoin"
-      }
-    },
-    "application": {
-      "label": "INFONEXUS MEDICAL · En développement",
-      "heading": "Du rendez-vous à l’ordonnance",
-      "before": "Depuis l’agenda du cabinet, ouvrez le dossier de la patiente. Avant la consultation, vous pouvez relire vos notes et consulter les résultats des examens précédents.",
-      "during": "Consignez vos observations, préparez l’ordonnance et fixez le prochain contrôle. L’ordonnance reste associée à la visite.",
-      "presentation": "Demander une présentation guidée",
-      "explanation": "Nous vous rappelons pour convenir d’une présentation d’INFONEXUS MEDICAL sur un dossier fictif.",
-      "example": "Suivi de grossesse",
-      "fiction": "Dossier fictif",
-      "hint": "Sélectionnez une visite pour en voir le détail.",
-      "caption": "Maquette interactive avec des données fictives",
-      "visits": [
-        {
-          "date": "5 mars",
-          "title": "Première visite prénatale",
-          "time": "09 h 30",
-          "rows": [
-            [
-              "Dossier",
-              "Antécédents et observations consignés."
-            ],
-            [
-              "Suivi",
-              "Prochaine visite fixée au 2 avril."
-            ]
-          ]
-        },
-        {
-          "date": "2 avril",
-          "title": "Consultation de suivi",
-          "time": "11 h 00",
-          "rows": [
-            [
-              "Examen",
-              "Compte rendu d’échographie ajouté au dossier."
-            ],
-            [
-              "Ordonnance",
-              "Ordonnance du jour prête à imprimer."
-            ]
-          ]
-        },
-        {
-          "date": "30 avril",
-          "title": "Prochain rendez-vous",
-          "time": "10 h 00",
-          "rows": [
-            [
-              "Agenda",
-              "Créneau réservé pour la visite prénatale."
-            ],
-            [
-              "À revoir",
-              "Questions de la patiente sur le dernier examen."
-            ]
-          ]
-        }
+      "other": [
+        "Autres spécialités",
+        "Vous ouvrez un cabinet ou vous accueillez un nouveau collègue ? Partons de vos habitudes de travail.",
+        "Préparer mon projet"
+      ],
+      "clinic": [
+        "Cliniques et centres médicaux",
+        "Quand plusieurs services partagent un document, comment savoir qui prend le relais ?",
+        "Préparer la coordination"
       ]
     },
     "contact": {
       "label": "Contact professionnel",
       "heading": "Parlons de votre projet",
-      "paragraph": "Indiquez ce que vous aimeriez simplifier au cabinet. Lors du premier échange, nous faisons le point sur vos outils et déterminons avec vous la prochaine étape.",
+      "paragraph": "Appelez-nous ou demandez un rappel. Ensemble, nous identifierons la première tâche à simplifier et les personnes à associer à la discussion.",
       "callDirect": "Appelez-nous",
       "whatsappSub": "Écrivez-nous sur WhatsApp",
       "writeUs": "Envoyez-nous un e-mail",
@@ -162,7 +96,8 @@ export const translations = {
         "telephone": "Téléphone professionnel",
         "specialite": "Votre activité",
         "sujet": "Objet de la demande",
-        "message": "Message (facultatif)"
+        "message": "Moment préféré",
+        "langue": "Langue du rappel"
       },
       "options": {
         "specialite": {
@@ -174,18 +109,16 @@ export const translations = {
         },
         "sujet": {
           "": "Choisir un sujet",
-          "accompagnement": "Conseil et accompagnement",
-          "stockage": "Documents et stockage",
-          "logiciel": "Logiciel métier",
-          "presentation": "Présentation guidée",
+          "accompagnement": "Organisation du cabinet",
+          "stockage": "Classement des documents",
+          "formation": "Formation de l’équipe",
           "autre": "Autre demande"
         }
       },
       "placeholders": {
         "nom": "Nom et prénom",
         "etablissement": "Nom de la structure",
-        "telephone": "+212 …",
-        "message": "Votre besoin et vos disponibilités"
+        "telephone": "+212 …"
       },
       "submit": "Envoyer ma demande",
       "submitting": "Envoi en cours…",
@@ -198,32 +131,17 @@ export const translations = {
       "faqTitle": "Questions fréquentes"
     },
     "footer": {
-      "tagline": "Conseil, organisation documentaire et logiciels métier pour les professionnels de santé au Maroc.",
+      "tagline": "Conseil numérique, organisation des documents et formation des équipes de santé au Maroc.",
       "navTitle": "Navigation",
       "contactTitle": "Contact",
-      "social": "Suivez-nous",
       "rights": "Tous droits réservés.",
       "baseline": "Marrakech, Maroc"
-    },
-    "software": {
-      "label": "Logiciel métier · En développement",
-      "text": "La première version s’adresse aux cabinets de gynécologie-obstétrique. Elle réunit l’agenda, le dossier de la patiente et les ordonnances dans un même espace.",
-      "details": "Depuis le tableau de bord, le praticien repère les arrivées en salle d’attente et les ordonnances à finaliser.",
-      "guided": "Lors de la présentation, nous parcourons avec vous une consultation fictive, du rendez-vous à l’ordonnance.",
-      "show": "Explorer un exemple de suivi de grossesse",
-      "hide": "Masquer l’exemple de suivi",
-      "caption": "Tableau de bord du prototype · Données fictives",
-      "alt": "Tableau de bord de démonstration avec sept rendez-vous, deux patientes en salle d’attente et un brouillon d’ordonnance.",
-      "zoom": "Agrandir l’écran",
-      "close": "Fermer l’aperçu",
-      "estimate": "Estimer le budget du logiciel",
-      "proof": "Voir le parcours en deux clics"
     },
     "company": {
       "label": "L’entreprise · Marrakech",
       "title": "Qui accompagne votre cabinet ?",
-      "intro": "À Marrakech, INFONEXUS associe conseil en organisation numérique et conception de logiciels pour les professionnels de santé.",
-      "experience": "Votre interlocuteur technique est ingénieur en systèmes et réseaux. Depuis 2019, il travaille sur la supervision informatique et l’accompagnement des utilisateurs.",
+      "intro": "Implantée à Marrakech, INFONEXUS aide les professionnels de santé à organiser le travail entre l’accueil, les salles de consultation et les services administratifs.",
+      "experience": "Votre interlocuteur est ingénieur en systèmes et réseaux. Depuis 2019, il accompagne des utilisateurs et supervise des infrastructures informatiques.",
       "action": "Parler de mon organisation",
       "steps": [
         [
@@ -235,8 +153,8 @@ export const translations = {
           "Nous identifions les outils utilisés, les personnes qui interviennent et les étapes qui se répètent."
         ],
         [
-          "Remettre un plan de travail",
-          "Vous recevez le livrable prévu au devis, par exemple un modèle de classement ou une liste de changements classés par priorité."
+          "Définir les priorités",
+          "Vous recevez le document convenu, par exemple un modèle de classement ou une liste de changements classés par priorité."
         ],
         [
           "Accompagner la prise en main",
@@ -255,11 +173,9 @@ export const translations = {
       "accueil": "الرئيسية",
       "expertises": "الخدمات",
       "specialites": "التخصصات",
-      "logiciel": "البرنامج",
       "entreprise": "عن الشركة",
       "contact": "التواصل",
-      "devis": "الأسعار",
-      "resultats": "اختبار النموذج"
+      "preparer": "دليل عملي"
     },
     "common": {
       "contact": "تواصلوا معنا",
@@ -268,130 +184,66 @@ export const translations = {
       "close": "إغلاق القائمة"
     },
     "hero": {
-      "badge": "الصحة الرقمية · مراكش، المغرب",
-      "title": "قلّلوا تكرار إدخال البيانات.",
-      "accent": "واعثروا على الملفات بسهولة.",
-      "subtitle": "تساعد إنفونكسوس العيادات الطبية وعيادات الأسنان والمصحات على اختيار أدواتها الرقمية وتنظيم ملفاتها وتدريب فرقها.",
+      "badge": "استشارات في الصحة الرقمية · المغرب",
+      "title": "حلول رقمية",
+      "accent": "تناسب إيقاع عيادتكم.",
+      "subtitle": "تواكب إنفونكسوس بمراكش العيادات والمصحات في اختيار أدواتها الرقمية وتنظيم ملفاتها وتكوين فرقها.",
       "services": "اكتشفوا خدماتنا",
       "alt": "عيادة أسنان مضاءة بنور النهار ومجهزة بحاسوب وكرسي للعلاج.",
-      "skip": "الانتقال إلى المحتوى"
+      "skip": "الانتقال إلى المحتوى",
+      "guide": "التحضير للمكالمة"
     },
     "expertise": {
-      "label": "الاستشارة والتنظيم",
-      "heading": "خدمتان لتسهيل العمل اليومي",
-      "available": "متاح حالياً",
+      "label": "خدماتنا",
+      "heading": "ما الذي تودّون تبسيطه في العيادة؟",
+      "benefit": "ما تحصلون عليه",
       "services": [
-        {
-          "title": "الاستشارة واختيار الأدوات",
-          "text": "هل تُدخلون المعلومات نفسها أكثر من مرة؟ نحدّد معكم الخطوات المتكرّرة ونقترح خطة عمل تراعي البرامج التي تستخدمونها حالياً.",
-          "sample": "مثال على خطة عمل لمكتب الاستقبال",
-          "rows": [
-            "تحديد البيانات التي تُسجّل في برنامجين.",
-            "اعتماد بطاقة واحدة مرجعاً للعيادة.",
-            "تجربة الطريقة الجديدة على ملف افتراضي."
-          ],
-          "cta": "مراجعة الأدوات التي أستخدمها"
-        },
-        {
-          "title": "تنظيم الوثائق",
-          "text": "نحدّد معكم أين تحفظون التقارير وصور الأشعة وعروض الأسعار. تحصلون على نموذج لتصنيف الملفات وتقدير لمساحة التخزين المطلوبة.",
-          "sample": "مثال على ترتيب الملفات في عيادة أسنان",
-          "rows": [
-            "ملف افتراضي 042 · خطة العلاج",
-            "صور الأشعة · صورة بانورامية بتاريخ 5 مارس",
-            "عروض الأسعار · النسخة المعتمدة بتاريخ 7 مارس"
-          ],
-          "cta": "تقدير احتياجات التخزين"
-        }
-      ],
-      "study": "التخزين السحابي المخصّص قيد الدراسة.",
-      "cloud": "يمكنكم الآن طلب تقدير لسعة التخزين المطلوبة. خدمة استضافة الملفات لدى إنفونكسوس غير متاحة بعد.",
-      "more": "مجالات عملنا",
-      "areas": [
-        "اختيار الأدوات",
-        "إدارة الوثائق",
-        "البرنامج الطبي",
-        "المواكبة والتكوين"
+        [
+          "اختيار الأدوات",
+          "هل يعيد الطبيب إدخال المعلومات التي سجّلها موظف الاستقبال؟ نحدّد الخطوات المتكرّرة ونراجع ما تتيحه أدواتكم الحالية.",
+          "خطة عمل مرتّبة حسب الأولويات.",
+          "مراجعة أدواتنا"
+        ],
+        [
+          "تنظيم الوثائق",
+          "صورة أشعة على حاسوب وتقرير على آخر. نتّفق معكم على مكان حفظ كل وثيقة وكيفية التعرّف على النسخة المعتمدة.",
+          "نموذج تصنيف موحّد للفريق.",
+          "مراجعة تصنيفنا"
+        ],
+        [
+          "تكوين الفريق",
+          "كيف تواكبون مساعدة جديدة دون إيقاف الاستشارات؟ نعدّ معكم تمارين مبنية على حالات افتراضية.",
+          "دليل عملي يحتفظ به الفريق في العيادة.",
+          "التحضير للتكوين"
+        ]
       ]
     },
     "specialties": {
-      "label": "التخصصات",
+      "label": "تخصصاتكم",
       "heading": "لكل عيادة أولوياتها",
       "dental": {
         "title": "طب الأسنان",
-        "status": "دراسة احتياجات إدارة الوثائق",
-        "text": "كيف تجمعون صورة أشعة وصورة فوتوغرافية وعرض سعر في ملف واحد؟ جرّبوا النموذج على ثلاث وثائق افتراضية وحمّلوا جدول التصنيف.",
-        "action": "مناقشة احتياجاتي",
+        "status": "",
+        "text": "هل صورة الأشعة التي وصلت اليوم هي الأحدث؟ نساعد الفريق على تمييز الفحوصات والعثور عليها أثناء العلاج.",
+        "action": "التحضير للمكالمة",
         "alt": "كرسي علاج وشاشة مثبّتة على ذراع متحرّكة في عيادة طب الأسنان."
       },
       "gyn": {
         "title": "طب النساء والتوليد",
-        "status": "التطبيق قيد التطوير",
-        "text": "كيف تتابعون الحمل من زيارة إلى أخرى؟ اطّلعوا على النموذج الأولي لبرنامج إنفونكسوس ميديكال وجرّبوا مثالاً تفاعلياً بملف افتراضي.",
-        "action": "الاطّلاع على البرنامج قيد التطوير",
+        "status": "",
+        "text": "عندما يصل تقرير بين استشارتين، نحدّد مع فريق الاستقبال من يتسلّمه وأين يحفظه وكيف يُشعر الطبيب بوصوله.",
+        "action": "التحضير للمكالمة",
         "alt": "جهاز تصوير بالموجات فوق الصوتية مع شاشة ومجسّات في غرفة الفحص."
       },
-      "other": {
-        "action": "شرح احتياجات العيادة"
-      }
-    },
-    "application": {
-      "label": "إنفونكسوس ميديكال · قيد التطوير",
-      "heading": "من حجز الموعد إلى إعداد الوصفة",
-      "before": "افتحوا ملف المريضة من جدول مواعيد العيادة. قبل استقبالها، راجعوا ملاحظات الزيارة السابقة ونتائج الفحوصات.",
-      "during": "دوّنوا ملاحظاتكم وأعدّوا الوصفة الطبية وحدّدوا الموعد المقبل. تُحفظ الوصفة ضمن سجل الزيارة.",
-      "presentation": "طلب عرض توضيحي للبرنامج",
-      "explanation": "نتّصل بكم لتحديد موعد لعرض تطبيق إنفونكسوس ميديكال باستخدام ملف افتراضي.",
-      "example": "متابعة الحمل",
-      "fiction": "ملف افتراضي",
-      "hint": "اختاروا زيارة للاطّلاع على تفاصيلها.",
-      "caption": "نموذج تفاعلي ببيانات افتراضية",
-      "visits": [
-        {
-          "date": "5 مارس",
-          "title": "أول زيارة لمتابعة الحمل",
-          "time": "09:30",
-          "rows": [
-            [
-              "الملف",
-              "تسجيل السوابق الطبية والملاحظات."
-            ],
-            [
-              "المتابعة",
-              "تحديد موعد الزيارة المقبلة في 2 أبريل."
-            ]
-          ]
-        },
-        {
-          "date": "2 أبريل",
-          "title": "زيارة متابعة",
-          "time": "11:00",
-          "rows": [
-            [
-              "الفحوصات",
-              "إضافة تقرير التصوير بالموجات فوق الصوتية إلى الملف."
-            ],
-            [
-              "الوصفة الطبية",
-              "وصفة اليوم جاهزة للطباعة."
-            ]
-          ]
-        },
-        {
-          "date": "30 أبريل",
-          "title": "الموعد المقبل",
-          "time": "10:00",
-          "rows": [
-            [
-              "المواعيد",
-              "حجز موعد لمتابعة الحمل."
-            ],
-            [
-              "للمراجعة",
-              "أسئلة المريضة حول الفحص الأخير."
-            ]
-          ]
-        }
+      "other": [
+        "تخصصات أخرى",
+        "هل تفتتحون عيادة أو تستقبلون زميلاً جديداً؟ لننطلق من طريقتكم في العمل.",
+        "التحضير لمشروعنا"
+      ],
+      "clinic": [
+        "المصحات والمراكز الطبية",
+        "عندما تتشارك عدة مصالح وثيقة، كيف نحدّد من يتولّى الخطوة التالية؟",
+        "تنسيق العمل بين المصالح"
       ]
     },
     "contact": {
@@ -410,7 +262,8 @@ export const translations = {
         "telephone": "هاتف العمل",
         "specialite": "نشاطكم",
         "sujet": "موضوع الطلب",
-        "message": "رسالة (اختيارية)"
+        "message": "وقت الاتصال المفضّل",
+        "langue": "لغة المكالمة"
       },
       "options": {
         "specialite": {
@@ -422,18 +275,16 @@ export const translations = {
         },
         "sujet": {
           "": "اختيار موضوع",
-          "accompagnement": "الاستشارة والمواكبة",
-          "stockage": "الوثائق والتخزين",
-          "logiciel": "برنامج لإدارة العيادة",
-          "presentation": "عرض إنفونكسوس ميديكال",
+          "accompagnement": "تنظيم العيادة",
+          "stockage": "تصنيف الوثائق",
+          "formation": "تكوين الفريق",
           "autre": "طلب آخر"
         }
       },
       "placeholders": {
         "nom": "الاسم العائلي والشخصي",
         "etablissement": "اسم المؤسسة",
-        "telephone": "+212 …",
-        "message": "احتياجاتكم والأوقات المناسبة للاتصال بكم"
+        "telephone": "+212 …"
       },
       "submit": "إرسال الطلب",
       "submitting": "جارٍ الإرسال…",
@@ -446,31 +297,16 @@ export const translations = {
       "faqTitle": "أسئلة شائعة"
     },
     "footer": {
-      "tagline": "استشارات وتنظيم للوثائق وبرامج متخصّصة لمهنيي الصحة في المغرب.",
+      "tagline": "استشارات رقمية وتنظيم الوثائق وتكوين فرق الرعاية الصحية بالمغرب.",
       "navTitle": "تصفّح الموقع",
       "contactTitle": "التواصل",
-      "social": "تابعونا",
       "rights": "جميع الحقوق محفوظة.",
       "baseline": "مراكش، المغرب"
-    },
-    "software": {
-      "label": "برنامج للعيادات · قيد التطوير",
-      "text": "تستهدف النسخة الأولى عيادات طب النساء والتوليد. وتجمع في مكان واحد جدول المواعيد وملف المريضة والوصفات الطبية.",
-      "details": "من لوحة القيادة، يتابع الطبيب وصول المريضات إلى قاعة الانتظار ويطّلع على الوصفات التي تنتظر إتمامها.",
-      "guided": "نستعرض معكم خلال العرض استشارة افتراضية، من حجز الموعد إلى إعداد الوصفة الطبية.",
-      "show": "استعراض مثال تفاعلي لمتابعة الحمل",
-      "hide": "إخفاء مثال المتابعة",
-      "caption": "لوحة القيادة التجريبية · بيانات افتراضية",
-      "alt": "لوحة القيادة التجريبية وتعرض سبعة مواعيد ومريضتين في قاعة الانتظار ومسودة وصفة طبية.",
-      "zoom": "تكبير الشاشة",
-      "close": "إغلاق المعاينة",
-      "estimate": "تقدير تكلفة البرنامج",
-      "proof": "عرض المسار بنقرتين"
     },
     "company": {
       "label": "عن الشركة · مراكش",
       "title": "من يواكب عيادتكم؟",
-      "intro": "تجمع إنفونكسوس في مراكش بين الاستشارة في التنظيم الرقمي وتصميم برامج مخصّصة لمهنيي الصحة.",
+      "intro": "تساعد إنفونكسوس بمراكش مهنيي الصحة على تنظيم العمل بين الاستقبال وقاعات الاستشارة والمصالح الإدارية.",
       "experience": "يرافقكم في الجوانب التقنية مهندس نظم وشبكات يعمل منذ عام 2019 في مراقبة الأنظمة المعلوماتية ومواكبة المستخدمين.",
       "action": "مناقشة طريقة العمل",
       "steps": [
@@ -483,8 +319,8 @@ export const translations = {
           "نحدّد معكم الأدوات المستخدمة وأدوار الفريق والخطوات التي تتكرر."
         ],
         [
-          "تسليم خطة العمل",
-          "تتسلّمون ما اتفقنا عليه في عرض السعر، مثل نموذج تصنيف أو قائمة تغييرات مرتبة حسب الأولوية."
+          "تحديد الأولويات",
+          "تتسلّمون الوثيقة المتّفق عليها، مثل نموذج تصنيف أو قائمة تغييرات مرتبة حسب الأولوية."
         ],
         [
           "مواكبة الفريق",
@@ -549,9 +385,21 @@ export function LanguageToggle({ className = "" }) {
         <button
           key={l}
           data-testid={`lang-toggle-${l}`}
-          onClick={() => setLang(l)}
+          lang={l}
+          aria-label={l === "ar" ? "AR · العربية" : "FR · Français"}
+          onClick={() => {
+            if (lang === l) return;
+            const section = Array.from(document.querySelectorAll("main > section, footer"))
+              .find(el => el.getBoundingClientRect().bottom > 95);
+            const top = section?.getBoundingClientRect().top;
+            setLang(l);
+            if (section) requestAnimationFrame(async () => {
+              await document.fonts.ready;
+              window.scrollBy(0, section.getBoundingClientRect().top - top);
+            });
+          }}
           aria-pressed={lang === l}
-          className={`px-2.5 py-1 rounded-full transition-colors duration-200 ${
+          className={`px-2.5 py-2 rounded-full transition-colors duration-200 ${
             lang === l ? "bg-navy text-white" : "text-slate-500 hover:text-navy"
           }`}
         >

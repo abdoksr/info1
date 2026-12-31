@@ -1,75 +1,56 @@
 import { useEffect, useState } from "react";
 import "@/App.css";
-import { Toaster } from "@/components/ui/sonner";
-import { initLenis, scrollToId } from "@/lib/lenis";
+import { scrollToId } from "@/lib/scroll";
 import { LanguageProvider } from "@/lib/i18n";
-import Quote from "@/components/landing/Quote";
-import Evidence from "@/components/landing/Evidence";
 import Company from "@/components/landing/Company";
-import Software from "@/components/landing/Software";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
 import Expertise from "@/components/landing/Expertise";
 import Specialties from "@/components/landing/Specialties";
-import Application from "@/components/landing/Application";
+import Guide from "@/components/landing/Guide";
 import Contact from "@/components/landing/Contact";
 import Footer from "@/components/landing/Footer";
 
-function App() {
-  const [exampleOpen, setExampleOpen] = useState(false);
-  const [priceRequest, setPriceRequest] = useState(0);
+export default function App() {
   const [request, setRequest] = useState(null);
+  const [plan, setPlan] = useState({ activity: "dentaire", topic: "stockage" });
+
   useEffect(() => {
-    const dispose = initLenis();
     function visitAnchor() {
       const id = window.location.hash;
-      if (/^#[a-z]+$/.test(id) && document.getElementById(id.slice(1))) scrollToId(id);
+      if (/^#[a-z]+$/.test(id)) scrollToId(id);
     }
     const timer = requestAnimationFrame(visitAnchor);
     window.addEventListener("hashchange", visitAnchor);
     return () => {
       cancelAnimationFrame(timer);
-      dispose?.();
       window.removeEventListener("hashchange", visitAnchor);
     };
   }, []);
-  useEffect(() => {
-    if (!exampleOpen) return;
-    const id = requestAnimationFrame(() => {
-      document.getElementById("application-title")?.focus({ preventScroll: true });
-      scrollToId("#application");
-    });
-    return () => cancelAnimationFrame(id);
-  }, [exampleOpen]);
 
-  function contact(specialite, sujet = "", brief = "") {
-    setRequest({ specialite, sujet, brief });
+  function contact(specialite, sujet = "") {
+    setRequest({ specialite, sujet });
     scrollToId("#contact");
+  }
+  function prepare(activity, topic) {
+    setPlan({ activity, topic });
+    requestAnimationFrame(() => scrollToId("#preparer"));
   }
 
   return (
     <LanguageProvider>
-      <div className="App relative bg-[#FDFDFD] text-ink antialiased">
+      <div className="App relative bg-white text-ink antialiased">
         <Header />
         <main id="contenu">
           <Hero onContact={contact} />
           <Expertise onContact={contact} />
-          <Quote onContact={contact} key={priceRequest} startSoftware={priceRequest > 0} />
-          <Specialties onContact={contact} />
-          <Software onEstimate={() => {
-            setPriceRequest(n => n + 1);
-            requestAnimationFrame(() => scrollToId("#devis"));
-          }} onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
-          {exampleOpen && <Application onContact={contact} />}
+          <Specialties onPrepare={prepare} />
+          <Guide plan={plan} onChange={setPlan} onContact={contact} />
           <Company onContact={contact} />
-          <Evidence onContact={contact} />
           <Contact request={request} />
         </main>
         <Footer />
-        <Toaster position="top-center" richColors />
       </div>
     </LanguageProvider>
   );
 }
-
-export default App;

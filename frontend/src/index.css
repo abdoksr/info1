@@ -68,11 +68,6 @@ code {
     }
 }
 
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #FDFDFD; }
@@ -127,16 +122,6 @@ html:has(dialog[open]) { overflow: hidden; }
     #accueil a { padding-inline: .75rem; }
 }
 
-@media print {
-    body.print-brief .App > :not(main),
-    body.print-brief main > :not(#devis),
-    body.print-brief #devis > :not(#project-print) { display:none !important; }
-    body.print-brief #project-print { display:block; padding: 2rem; }
-    #project-print p { white-space: pre-line; font-size: 13pt; margin-top: 16pt; line-height: 1.65; }
-    #project-print h2 { font-size: 20pt; font-weight: 800; color: #0964bb; }
-    #project-print h3 { font-size: 17pt; font-weight: 700; margin-top: 20pt; }
-}
-
 main :is(h1,h2,h3)[tabindex="-1"]:focus-visible {
     outline-offset: 5px;
     border-radius: 3px;
@@ -146,7 +131,38 @@ main :is(h1,h2,h3)[tabindex="-1"]:focus-visible {
 }
 html[lang=ar] main p { line-height: 1.8; }
 @media (max-width: 639px) {
-    #devis label select { font-size: 1rem; }
-    #devis .primary-action { white-space: normal; }
     #contact select { padding-inline-end: 1.75rem; }
 }
+
+html { scroll-padding-top: 76px; }
+.section-title {
+    @apply mt-3 text-balance font-bold tracking-tight text-navy text-3xl sm:text-4xl xl:text-[2.65rem] xl:leading-tight;
+}
+.office-photo {
+    border-radius: 1.25rem;
+    border-end-start-radius: clamp(3rem, 7vw, 7rem);
+}
+.room { @apply w-full aspect-[16/9] object-cover rounded-2xl ring-1 ring-black/5; }
+.service { @apply flex flex-col border-slate-300; }
+.service + .service { @apply border-t pt-7 md:border-t-0 md:pt-0 md:border-s md:ps-6 lg:ps-9; }
+.service:not(:last-child) { @apply md:pe-6 lg:pe-9; }
+.action-link { @apply inline-flex items-center gap-2 self-start text-start min-h-11 text-sm font-bold hover:text-navy; color: #075fb9; }
+.action-link svg { @apply w-4 h-4 shrink-0 rtl:rotate-180; }
+@media (max-width: 480px) {
+  #accueil .primary-action, #accueil [data-testid=hero-guide] { width:100%; }
+  #contact input {font-size: 1rem}
+}
+@media print {
+  @page { size:A4; margin:16mm; }
+  .App > :not(main), main > :not(#preparer), #preparer > div > :first-child { display:none !important; }
+  #preparer, #preparer > div, #worksheet { display:block; background:white; color:#010D1F; padding:0; }
+  #worksheet h3 { font-size: 18pt; }
+  #worksheet li { padding-top: 10pt; padding-bottom: 48pt; border-bottom: 1px solid #bdcfe1; }
+  #worksheet li p {font-size:12pt}
+}
+
+@media (max-width: 370px) {
+    html[lang=ar] #accueil .eyebrow { font-size: .79rem; }
+    #guide-contact { padding-inline: .6rem; width:100%; }
+}
+#preparer select:focus-visible {outline-color: #bedfff;}

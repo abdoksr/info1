@@ -6,11 +6,5 @@ export const WHATSAPP_URL = "https://wa.me/212705034031";
 export const EMAIL_DISPLAY = "contact@infonexus.ma";
 export const LOGO_URL = logoImg;
 
-export const NAV_ITEMS = [
-  { key: "expertises", href: "#expertises" },
-  { key: "devis", href: "#devis" },
-  { key: "specialites", href: "#specialites" },
-  { key: "logiciel", href: "#logiciel" },
-  { key: "entreprise", href: "#entreprise" },
-  { key: "contact", href: "#contact" },
-];
+export const NAV_ITEMS = ["expertises", "specialites", "preparer", "entreprise", "contact"]
+  .map(key => ({ key, href: "#" + key }));

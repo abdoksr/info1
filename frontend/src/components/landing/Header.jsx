@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL } from "@/lib/siteData";
 import Brand from "./Brand";
 import { useI18n, LanguageToggle } from "@/lib/i18n";
-import { scrollToId } from "@/lib/lenis";
+import { scrollToId } from "@/lib/scroll";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,8 +24,21 @@ export default function Header() {
         document.getElementById("menu-toggle")?.focus();
       }
     }
+    function outside(event) {
+      if (!event.target.closest("header")) setOpen(false);
+    }
+    const desktop = window.matchMedia("(min-width:1024px)");
+    const reset = () => setOpen(false);
+    desktop.addEventListener("change", reset);
     document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      desktop.removeEventListener("change", reset);
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
   }, [open]);
 
   const handleNav = (href) => {
@@ -35,18 +47,15 @@ export default function Header() {
   };
 
   return (
-    <motion.header
+    <header
       data-testid="site-header"
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
           ? "bg-white/90 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 shadow-[0_1px_20px_rgba(1,13,31,0.05)]"
           : "bg-white border-b border-slate-100"
       }`}
     >
-      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">{t.hero.skip}</a>
+      <a href="#contenu" onClick={() => setOpen(false)} className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">{t.hero.skip}</a>
       <nav className="mx-auto max-w-7xl px-5 sm:px-8 h-[76px] flex items-center justify-between gap-1 sm:gap-4">
         <button
           data-testid="logo-home-button"
@@ -63,7 +72,7 @@ export default function Header() {
               key={item.href}
               data-testid={`nav-${item.href.replace("#", "")}`}
               onClick={() => handleNav(item.href)}
-              className="relative px-2 xl:px-2.5 py-2 text-sm whitespace-nowrap font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
+              className="relative px-2 xl:px-3 py-2 text-sm whitespace-nowrap font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
             >
               {t.nav[item.key]}
               <span className="absolute left-4 right-4 -bottom-0.5 h-px bg-azure scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -106,20 +115,14 @@ export default function Header() {
         </div>
       </nav>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <div
             id="menu-mobile"
-            data-lenis-prevent=""
             data-testid="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
             className="lg:hidden overflow-y-auto max-h-[calc(100dvh-76px)] bg-white/95 backdrop-blur-xl border-b border-black/5"
           >
             <div className="px-5 py-4 flex flex-col gap-1">
-              {[...NAV_ITEMS.filter(item => item.key !== "contact"), {key:"resultats",href:"#resultats"}].map((item) => (
+              {NAV_ITEMS.filter(item => item.key !== "contact").map((item) => (
                 <button
                   key={item.href}
                   data-testid={`mobile-nav-${item.href.replace("#", "")}`}
@@ -144,9 +147,8 @@ export default function Header() {
                 {t.common.contact}
               </button>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

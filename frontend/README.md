@@ -1,6 +1,6 @@
 # INFONEXUS
 
-La vitrine bilingue s’adresse aux cabinets dentaires, aux cabinets de gynécologie et aux autres professionnels de santé au Maroc. Les textes communs et les liens se trouvent dans `src/lib/i18n.jsx` et `src/lib/siteData.js`. Les textes des parcours interactifs sont définis dans leurs composants respectifs. Le formulaire passe par `api/contact.js`. Le site et l’application métier sont indépendants.
+La vitrine bilingue s’adresse aux cabinets dentaires, aux cabinets de gynécologie et aux autres professionnels de santé au Maroc. Les textes communs et les liens se trouvent dans `src/lib/i18n.jsx` et `src/lib/siteData.js`. Le formulaire passe par `api/contact.js`.
 
 ## Tester la vitrine
 
@@ -12,7 +12,7 @@ npm run check
 npm start
 ```
 
-La commande `check` vérifie les montants du simulateur de budget et le traitement du formulaire avec un serveur de messagerie simulé, puis compile le site dans `build/`. Le serveur React local sert uniquement l’interface. Pour exécuter la fonction de contact en développement, utilisez un environnement Vercel de test avec une boîte dédiée.
+La commande `check` teste le formulaire avec une messagerie simulée, compile le site et contrôle le contenu des fichiers livrés. Le serveur React local sert uniquement l’interface. Pour exécuter la fonction de contact en développement, utilisez un environnement Vercel de test avec une boîte dédiée.
 
 Pour les tests de navigation, utilisez Python avec Playwright et Chromium. Après la compilation, lancez les commandes suivantes dans un environnement Python isolé.
 
@@ -40,9 +40,6 @@ Dans l’environnement de test Vercel, configurez côté serveur les variables c
 
 Vérifiez que le fournisseur autorise le mode d’authentification SMTP retenu. Le formulaire signale une indisponibilité si la configuration manque. L’acceptation par le serveur ne garantit pas l’arrivée en boîte de réception. Aucune copie des demandes n’est conservée en base par cette fonction.
 
-## Vérifier la prévisualisation V10
+## Prévisualisation
 
-- Vérifier les valeurs de `src/lib/budget.mjs` avec la grille commerciale pour Marrakech. Les deux premiers postes sont inclus sous réserve de compatibilité. Le service d’accompagnement annuel est une option séparée.
-- Changer la spécialité dans le simulateur et vérifier l’absence de licence de gynécologie pour le dentaire. Tester le chemin vers le formulaire ainsi que la suppression du résumé avant envoi.
-- Le lien WhatsApp ouvre uniquement un message préparé à partir de la simulation. Les champs libres du formulaire, le nom et le téléphone ne sont pas repris par ce lien.
-- Les métadonnées locales décrivent uniquement les deux services disponibles. L’indexation reste désactivée sur la branche de prévisualisation. Avant diffusion, confirmer le domaine, la localisation, les prix et les coordonnées, puis contrôler le référencement sur le domaine de production.
+Vérifier le formulaire de bout en bout avec une boîte de test avant toute diffusion. Conserver les directives de non-indexation. La version autonome désactive les envois. L’impression du guide reprend uniquement les choix prédéfinis du visiteur, jamais ses coordonnées.
