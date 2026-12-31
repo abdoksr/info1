@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/siteData";
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
+import { PrivacyButton } from "./Confidentiality";
 
 const emptyForm = { nom: "", etablissement: "", specialite: "", sujet: "", telephone: "", message: "", website: "" };
 const MAX_MESSAGE = 3000;
@@ -23,14 +24,48 @@ const guidance = {
     remove: "Retirer le résumé",
     capacity: "Caractères disponibles pour votre message",
     tooLong: "Le résumé et le message dépassent 3 000 caractères. Raccourcissez le message ou retirez le résumé.",
-
+    questions: [
+      {
+        question: "Comment se déroule le premier échange ?",
+        answer: "Avant l’appel, notez vos outils et la tâche qui vous ralentit. Pendant l’échange, décrivez un exemple fictif. Nous précisons ensemble le résultat attendu, sans consulter de dossier patient.",
+      },
+      {
+        question: "Comment obtenir un devis pour mon cabinet ?",
+        answer: "Pour le conseil et le classement, indiquez vos outils, le nombre de postes et le volume approximatif de documents. Ces éléments nous aident à préciser la mission, ce que vous recevrez, le délai et le prix.",
+      },
+      {
+        question: "La formation et l’assistance sont-elles incluses ?",
+        answer: "L’offre envisagée pour la licence locale de gynécologie inclut l’installation et la formation initiale sur deux postes au maximum, sous réserve de validation technique. Le matériel est exclu. L’assistance reste facultative. Sa durée et les moyens de contact sont à convenir avant de vous engager.",
+      },
+      {
+        question: "Puis-je déjà utiliser le logiciel ou le stockage cloud ?",
+        answer: "INFONEXUS MEDICAL est en développement. Vous pouvez demander une présentation guidée sur un dossier fictif. L’hébergement cloud reste à l’étude. Nous pouvons déjà évaluer vos besoins de stockage.",
+      },
+    ],
   },
   ar: {
     summary: "الملخّص المرفق بطلبكم",
     remove: "حذف الملخّص",
     capacity: "عدد الأحرف المتبقية لرسالتكم",
     tooLong: "يتجاوز مجموع أحرف الرسالة والملخّص 3000 حرف. اختصروا الرسالة أو احذفوا الملخّص.",
-
+    questions: [
+      {
+        question: "كيف يجري الاتصال الأول؟",
+        answer: "قبل المكالمة، دوّنوا الأدوات التي تستخدمونها والمهمة التي تستغرق وقتاً. أثناء النقاش، صفوا لنا مثالاً افتراضياً لنحدّد معاً النتيجة المطلوبة دون الاطلاع على ملفات المرضى.",
+      },
+      {
+        question: "كيف أحصل على عرض سعر لعيادتي؟",
+        answer: "لطلب الاستشارة أو تنظيم الملفات، حدّدوا الأدوات المستخدمة وعدد محطات العمل والحجم التقريبي للوثائق. تساعدنا هذه المعلومات على تحديد نطاق الخدمة وما ستتسلّمونه ومدة الإنجاز والتكلفة.",
+      },
+      {
+        question: "هل يشمل العرض التكوين والدعم؟",
+        answer: "يشمل العرض المبدئي للرخصة المحلية لبرنامج طب النساء التثبيت والتكوين الأولي على جهازين كحد أقصى بعد التحقق من المتطلبات التقنية. لا يشمل السعر الأجهزة. الدعم اختياري ونتفق مسبقاً على مدته ووسائل التواصل.",
+      },
+      {
+        question: "هل يمكنني استخدام البرنامج أو التخزين السحابي حالياً؟",
+        answer: "برنامج إنفونكسوس ميديكال قيد التطوير. يمكنكم طلب عرض توضيحي باستخدام ملف افتراضي. ما زالت الاستضافة السحابية قيد الدراسة، ويمكننا حالياً تقييم احتياجاتكم من مساحة التخزين.",
+      },
+    ],
   },
 };
 
@@ -229,6 +264,7 @@ export default function Contact({ request }) {
               <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-azure" aria-hidden="true" />
               <div>
                 <p id="contact-privacy">{c.privacy}</p>
+                <PrivacyButton location="contact" className="min-h-9 text-start font-semibold text-azure underline underline-offset-4 hover:text-navy" />
               </div>
             </div>
             <button
@@ -252,7 +288,7 @@ export default function Contact({ request }) {
         <div className="min-w-0 self-start lg:col-start-1 lg:row-start-2">
           <h3 className="mb-3 text-xl font-bold tracking-tight text-navy">{c.faqTitle}</h3>
           <div className="divide-y divide-slate-200 border-y border-slate-200">
-            {c.faq.map(({ question, answer }, index) => (
+            {copy.questions.map(({ question, answer }, index) => (
               <details key={index} className="group">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold leading-relaxed text-navy hover:text-azure [&::-webkit-details-marker]:hidden">
                   {question}

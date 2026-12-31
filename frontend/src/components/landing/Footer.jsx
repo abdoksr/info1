@@ -1,6 +1,7 @@
 import { ArrowRight, Phone, MapPin, Mail, Instagram, MessageCircle } from "lucide-react";
 import { NAV_ITEMS, PHONE_DISPLAY, PHONE_TEL, EMAIL_DISPLAY, WHATSAPP_URL } from "@/lib/siteData";
 import Brand from "./Brand";
+import Confidentiality, { PrivacyButton } from "./Confidentiality";
 import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/lenis";
 
@@ -68,11 +69,13 @@ export default function Footer() {
             </button>
           </div>
         </div>
-        <div className="mt-9 flex flex-col justify-between gap-3 border-t border-white/15 py-6 text-[0.8125rem] text-blue-100/80 sm:flex-row sm:items-center">
+        <div className="mt-9 flex flex-col items-start justify-between gap-2 border-t border-white/15 py-6 text-[0.8125rem] text-blue-100/80 md:flex-row md:items-center">
           <p>© {new Date().getFullYear()} INFONEXUS. {t.footer.rights}</p>
+          <PrivacyButton location="footer" className="min-h-10 font-semibold text-blue-100 underline underline-offset-4 hover:text-white" />
           <p className="inline-flex items-center gap-2"><MapPin className={iconStyle} aria-hidden="true" />{t.footer.baseline}</p>
         </div>
       </div>
+      <Confidentiality />
     </footer>
   );
 }

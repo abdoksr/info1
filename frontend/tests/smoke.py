@@ -176,6 +176,18 @@ def scenario(browser, origin, width, language):
                       "whatsapp": "https://wa.me/212705034031"}.items():
         expect(item(f"contact-{key}-block")).to_have_attribute("href", href)
 
+    for source in ("contact", "footer"):
+        opener = item(source + "-privacy-button")
+        opener.click()
+        expect(item("privacy-dialog")).to_be_visible()
+        expect(item("privacy-email")).to_have_attribute("href", "mailto:contact@infonexus.ma")
+        if source == "footer":
+            item("privacy-close").click()
+        else:
+            page.keyboard.press("Escape")
+        expect(item("privacy-dialog")).to_be_hidden()
+        expect(opener).to_be_focused()
+
     faq = page.locator("#contact details")
     expect(faq).to_have_count(4)
     expect(faq.first).to_be_visible()

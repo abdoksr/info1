@@ -194,25 +194,7 @@ export const translations = {
       "error": "Envoi non confirmé. Votre saisie est conservée. Réessayez ou contactez-nous par téléphone.",
       "preview": "Aperçu hors ligne. L’envoi du formulaire est désactivé.",
       "optional": "facultatif",
-      "faqTitle": "Questions fréquentes",
-      "faq": [
-        {
-          "question": "Quelles informations puis-je partager ?",
-          "answer": "Un nom, un numéro professionnel et quelques mots sur votre besoin suffisent. Gardez les dossiers, les images et toute information sur vos patients au cabinet."
-        },
-        {
-          "question": "Comment obtenir un tarif ?",
-          "answer": "Précisez le nombre de postes, les outils utilisés et ce que vous souhaitez changer. Ces éléments nous aident à évaluer votre demande avant de parler de tarif."
-        },
-        {
-          "question": "Comment joindre l’équipe ?",
-          "answer": "Appelez-nous, écrivez-nous par WhatsApp ou par e-mail. Pour être rappelé, indiquez vos disponibilités dans le formulaire."
-        },
-        {
-          "question": "Le stockage cloud et le logiciel sont-ils disponibles ?",
-          "answer": "Le stockage cloud est à l’étude. Le logiciel de gynécologie-obstétrique INFONEXUS MEDICAL est en développement. Vous pouvez demander une présentation guidée sur un dossier fictif."
-        }
-      ]
+      "faqTitle": "Questions fréquentes"
     },
     "footer": {
       "tagline": "Conseil, organisation documentaire et logiciels métier pour les professionnels de santé au Maroc.",
@@ -457,25 +439,7 @@ export const translations = {
       "error": "تعذّر تأكيد الإرسال. ما أدخلتموه لا يزال ظاهراً. حاولوا مجدداً أو اتصلوا بنا هاتفياً.",
       "preview": "هذه معاينة دون اتصال بالإنترنت. إرسال الطلبات معطّل.",
       "optional": "اختياري",
-      "faqTitle": "أسئلة شائعة",
-      "faq": [
-        {
-          "question": "ما المعلومات التي يمكنني مشاركتها؟",
-          "answer": "يكفي ذكر اسمكم ورقم هاتف العمل ووصف مختصر لاحتياجاتكم. يُرجى عدم إرسال ملفات المرضى أو صورهم أو أي معلومات تخصّهم."
-        },
-        {
-          "question": "كيف أعرف التكلفة؟",
-          "answer": "حدّدوا عدد أجهزة العمل والأدوات المستخدمة وما تودّون تغييره. تساعدنا هذه التفاصيل على تقييم طلبكم قبل مناقشة التكلفة."
-        },
-        {
-          "question": "كيف أتواصل مع الفريق؟",
-          "answer": "يمكنكم الاتصال بنا أو مراسلتنا عبر واتساب أو البريد الإلكتروني. وإذا أردتم أن نتصل بكم، اذكروا الأوقات المناسبة في الاستمارة."
-        },
-        {
-          "question": "هل التخزين السحابي والبرنامج متاحان؟",
-          "answer": "لا يزال التخزين السحابي قيد الدراسة، وبرنامج إنفونكسوس ميديكال لعيادات طب النساء والتوليد قيد التطوير. يمكنكم طلب عرض توضيحي باستخدام ملف افتراضي."
-        }
-      ]
+      "faqTitle": "أسئلة شائعة"
     },
     "footer": {
       "tagline": "استشارات وتنظيم للوثائق وبرامج متخصّصة لمهنيي الصحة في المغرب.",
