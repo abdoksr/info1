@@ -1,7 +1,7 @@
 import { ArrowRight, Building2, Stethoscope } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import dental from "@/assets/dentaire.webp";
-import consultation from "@/assets/consultation.webp";
+import filing from "@/assets/classement.webp";
+import reception from "@/assets/secretariat.webp";
 
 export default function Specialties({ onPrepare }) {
   const { t } = useI18n();
@@ -16,9 +16,9 @@ export default function Specialties({ onPrepare }) {
           const text = copy[key];
           return (
             <article key={key} className="flex min-w-0 flex-col items-start">
-              <img src={isDental ? dental : consultation} alt={text.alt} width={1400}
-                height={isDental ? 936 : 2097} loading="lazy" decoding="async"
-                className={isDental ? "room" : "room object-[center_78%]"} />
+              <img src={isDental ? filing : reception} alt={text.alt} width={1560}
+                height={isDental ? 2340 : 1040} loading="lazy" decoding="async"
+                className={isDental ? "room object-[center_74%]" : "room object-[center_65%]"} />
               <h3 className="mt-6 text-xl sm:text-2xl font-bold tracking-tight text-navy">{text.title}</h3>
               <p className="mt-3 mb-2 leading-relaxed text-slate-700">{text.text}</p>
               <button type="button" data-testid={key+"-cta"} aria-label={text.action+" · "+text.title}

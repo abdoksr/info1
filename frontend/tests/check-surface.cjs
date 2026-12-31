@@ -9,9 +9,9 @@ const crypto = require("node:crypto");
 
 const root = path.resolve(__dirname, "..");
 const approved = new Set([
-  "aa9bff10dd5b04146a731fd3eebc2f8f52005fa496deb03c90bddf8c41494cb6", // Cabinet
-  "966b3aded1f4f39db4dbc2b4de71e2f2600975c2702ad8acedfd732c0e319728", // Consultation
-  "50682aa3fba14224971f08f3bc5ede314dc2da31e204907cebb92e07fa25e4da", // Dentaire
+  "3a8b54d75f550befc015be3cf843372f21387d899817ef12edf3da083a4e345c", // Poste de travail
+  "65685bf9cbd78e6e689d67781d7dc3822f1e40f2047a2dcc837463ed6305ed99", // Secrétariat
+  "fc64045643d389abf943a555ba28af86dd44ac0223695628985659c682bc02b8", // Classement
   "d714c05b9e3cf50f1adc5b63df81813f95cb00d02573beec5a45c3005c42845c", // Marque
   "59ba8fc312102bc7b8508fce30f60b235e078a6407d5acdbc8213fd0826ec9c2", // Icônes
   "b5a0b10ba919ccbf55a0423998298c370a47138ade680f68fe2f10054918948e",

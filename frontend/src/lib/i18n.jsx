@@ -23,7 +23,7 @@ export const translations = {
       "accent": "au rythme de votre cabinet.",
       "subtitle": "À Marrakech, INFONEXUS accompagne les cabinets médicaux et les cliniques dans le choix de leurs outils, le classement des dossiers et la formation des équipes.",
       "services": "Explorer nos services",
-      "alt": "Cabinet dentaire lumineux équipé d’un ordinateur et d’un fauteuil de soins.",
+      "alt": "Poste de travail lumineux avec un ordinateur portable et un second écran.",
       "skip": "Aller au contenu",
       "guide": "Préparer mon échange"
     },
@@ -60,14 +60,14 @@ export const translations = {
         "status": "",
         "text": "La radio reçue ce matin est-elle la plus récente ? Nous aidons l’équipe à distinguer les examens et à les retrouver au fauteuil.",
         "action": "Préparer mon échange",
-        "alt": "Fauteuil de soins et écran sur bras articulé dans un cabinet dentaire."
+        "alt": "Dossiers papier classés à côté d’un ordinateur portable et d’un carnet."
       },
       "gyn": {
         "title": "Gynécologie et obstétrique",
         "status": "",
         "text": "Un compte rendu arrive entre deux consultations. Nous clarifions avec votre secrétariat qui le reçoit, où le classer et comment signaler sa réception.",
         "action": "Préparer mon échange",
-        "alt": "Échographe avec son écran de contrôle et ses sondes en salle d’examen."
+        "alt": "Postes de secrétariat équipés d’ordinateurs portables et de casques avec microphone."
       },
       "other": [
         "Autres spécialités",
@@ -189,7 +189,7 @@ export const translations = {
       "accent": "تناسب إيقاع عيادتكم.",
       "subtitle": "تواكب إنفونكسوس بمراكش العيادات والمصحات في اختيار أدواتها الرقمية وتنظيم ملفاتها وتكوين فرقها.",
       "services": "اكتشفوا خدماتنا",
-      "alt": "عيادة أسنان مضاءة بنور النهار ومجهزة بحاسوب وكرسي للعلاج.",
+      "alt": "مكتب مضاء بنور النهار يضمّ حاسوباً محمولاً وشاشة إضافية.",
       "skip": "الانتقال إلى المحتوى",
       "guide": "التحضير للمكالمة"
     },
@@ -226,14 +226,14 @@ export const translations = {
         "status": "",
         "text": "هل صورة الأشعة التي وصلت اليوم هي الأحدث؟ نساعد الفريق على تمييز الفحوصات والعثور عليها أثناء العلاج.",
         "action": "التحضير للمكالمة",
-        "alt": "كرسي علاج وشاشة مثبّتة على ذراع متحرّكة في عيادة طب الأسنان."
+        "alt": "ملفات ورقية مرتّبة بجانب حاسوب محمول ودفتر ملاحظات."
       },
       "gyn": {
         "title": "طب النساء والتوليد",
         "status": "",
         "text": "عندما يصل تقرير بين استشارتين، نحدّد مع فريق الاستقبال من يتسلّمه وأين يحفظه وكيف يُشعر الطبيب بوصوله.",
         "action": "التحضير للمكالمة",
-        "alt": "جهاز تصوير بالموجات فوق الصوتية مع شاشة ومجسّات في غرفة الفحص."
+        "alt": "مكاتب للسكرتارية مجهّزة بحواسيب محمولة وسمّاعات رأس مع ميكروفون."
       },
       "other": [
         "تخصصات أخرى",

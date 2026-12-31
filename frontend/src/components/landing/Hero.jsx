@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, PhoneCall } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { scrollToId } from "@/lib/scroll";
-import office from "@/assets/cabinet.webp";
+import workstation from "@/assets/poste-numerique.webp";
 
 export default function Hero({ onContact }) {
   const { t } = useI18n();
@@ -32,7 +32,7 @@ export default function Hero({ onContact }) {
             {copy.services} <ArrowDown className="h-4 w-4 text-azure" aria-hidden="true" />
           </button>
         </div>
-        <img src={office} width="1800" height="1202" alt={copy.alt} fetchPriority="high"
+        <img src={workstation} width="1560" height="1041" alt={copy.alt} fetchPriority="high"
           className="office-photo block w-full aspect-[1.5] lg:aspect-[1.11] xl:aspect-[1.19] object-cover object-center" />
       </div>
     </section>

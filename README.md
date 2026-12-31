@@ -1,4 +1,4 @@
-# INFONEXUS · V15
+# INFONEXUS · V16
 
 Site institutionnel bilingue pour les professionnels de santé au Maroc. Seul le dossier `frontend/` sert à la prévisualisation. Les dossiers historiques ne font pas partie du site. Voir les [consignes de validation](frontend/README.md).
 
@@ -6,10 +6,10 @@ Le contenu destiné aux visiteurs se limite au conseil, à l’organisation docu
 
 ## Crédits photographiques
 
-Les photos illustrent des lieux de soins et des outils de travail sans personne visible. Elles ne représentent ni des locaux d’INFONEXUS ni des références clients. Le site utilise des copies locales au format WebP et adapte leur cadrage en CSS.
+Les photographies illustrent le choix des outils, le classement des dossiers et la coordination du secrétariat. Ce sont des images d’illustration, sans lien avec les locaux d’INFONEXUS ou ses clients. Les fichiers sont hébergés avec le site au format WebP. Le cadrage est adapté en CSS.
 
 | Emplacement | Photographie | Crédit | Licence |
 | --- | --- | --- | --- |
-| Accueil | [Poste informatique en cabinet dentaire](https://www.pexels.com/photo/a-dental-equipment-in-the-clinic-6812453/) | Pavel Danilyuk | [Pexels](https://www.pexels.com/license/) |
-| Médecine dentaire | [Cabinet dentaire](https://unsplash.com/photos/modern-dental-office-with-chair-and-equipment-e7MJLM5VGjY) | Benyamin Bohlouli | [Unsplash](https://unsplash.com/license) |
-| Gynécologie et obstétrique | [Échographe](https://www.pexels.com/photo/photo-of-an-ultrasound-machine-7108390/) | Pavel Danilyuk | [Pexels](https://www.pexels.com/license/) |
+| Accueil | [Poste de travail avec deux écrans](https://www.pexels.com/photo/modern-office-desk-with-sunlit-laptop-and-monitor-34109327/) | Jakub Zerdzicki | [Pexels](https://www.pexels.com/license/) |
+| Médecine dentaire | [Classement papier et numérique](https://www.pexels.com/photo/light-workspace-with-laptop-and-documents-6177614/) | Cup of Couple | [Pexels](https://www.pexels.com/license/) |
+| Gynécologie et obstétrique | [Postes de secrétariat](https://www.pexels.com/photo/laptops-and-headphones-placed-on-wooden-table-7709292/) | MART PRODUCTION | [Pexels](https://www.pexels.com/license/) |

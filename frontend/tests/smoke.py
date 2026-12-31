@@ -63,9 +63,12 @@ def inspect_page(page, lang):
     for key, href in CONTACT.items():
         link = page.get_by_test_id("contact-" + key + "-block").get_attribute("href")
         assert link.split("?")[0] == href, link
-    for key in ("cabinet", "dentaire", "consultation"):
+    expect(page.locator('main img[src$=".webp"]')).to_have_count(3)
+    for key in ("poste-numerique", "classement", "secretariat"):
         photo = page.locator(f'main img[src*="/{key}."]')
-        expect(photo.first).to_be_visible()
+        expect(photo).to_have_count(1)
+        expect(photo).to_be_visible()
+        assert not re.search("échographe|fauteuil de soins|جهاز تصوير|كرسي علاج", photo.get_attribute("alt"), re.I)
         expect(photo.first).to_have_attribute("alt", re.compile(r"\S"))
 
 
