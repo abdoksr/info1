@@ -57,13 +57,13 @@ export default function Header() {
           <Brand />
         </button>
 
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
           {NAV_ITEMS.filter(item => item.key !== "contact").map((item) => (
             <button
               key={item.href}
               data-testid={`nav-${item.href.replace("#", "")}`}
               onClick={() => handleNav(item.href)}
-              className="relative px-2 xl:px-3 py-2 text-sm whitespace-nowrap font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
+              className="relative px-2 xl:px-2.5 py-2 text-sm whitespace-nowrap font-medium text-slate-600 hover:text-navy transition-colors duration-200 group"
             >
               {t.nav[item.key]}
               <span className="absolute left-4 right-4 -bottom-0.5 h-px bg-azure scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -71,12 +71,12 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
           <LanguageToggle />
           <a
             data-testid="header-phone-link"
             href={`tel:${PHONE_TEL}`}
-            className="hidden 2xl:flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
+            className="hidden xl:flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
           >
             <Phone className="h-4 w-4" strokeWidth={2.2} />
             <span dir="ltr">{PHONE_DISPLAY}</span>
@@ -119,7 +119,7 @@ export default function Header() {
             className="lg:hidden overflow-y-auto max-h-[calc(100dvh-76px)] bg-white/95 backdrop-blur-xl border-b border-black/5"
           >
             <div className="px-5 py-4 flex flex-col gap-1">
-              {NAV_ITEMS.filter(item => item.key !== "contact").map((item) => (
+              {[...NAV_ITEMS.filter(item => item.key !== "contact"), {key:"resultats",href:"#resultats"}].map((item) => (
                 <button
                   key={item.href}
                   data-testid={`mobile-nav-${item.href.replace("#", "")}`}

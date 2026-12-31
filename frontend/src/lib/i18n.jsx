@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 export const translations = {
   "fr": {
-    "title": "INFONEXUS | Conseil et solutions numériques en santé au Maroc",
+    "title": "INFONEXUS | Conseil numérique pour cabinets médicaux à Marrakech",
     "nav": {
       "accueil": "Accueil",
       "expertises": "Services",
@@ -10,7 +10,8 @@ export const translations = {
       "logiciel": "Logiciel",
       "entreprise": "L’entreprise",
       "contact": "Contact",
-      "devis": "Tarifs"
+      "devis": "Tarifs",
+      "resultats": "Test du prototype"
     },
     "common": {
       "contact": "Nous contacter",
@@ -215,7 +216,8 @@ export const translations = {
       "alt": "Tableau de bord de démonstration avec sept rendez-vous, deux patientes en salle d’attente et un brouillon d’ordonnance.",
       "zoom": "Agrandir l’écran",
       "close": "Fermer l’aperçu",
-      "estimate": "Estimer le budget du logiciel"
+      "estimate": "Estimer le budget du logiciel",
+      "proof": "Voir le parcours en deux clics"
     },
     "company": {
       "label": "L’entreprise · Marrakech",
@@ -244,10 +246,11 @@ export const translations = {
       "role": "Votre premier échange",
       "scope": "En français ou en arabe, nous examinons avec vous un exemple fictif. Vous identifiez la tâche à simplifier et les personnes à associer au projet.",
       "method": "Comment se déroule une mission ?"
-    }
+    },
+    "description": "À Marrakech, INFONEXUS accompagne cabinets médicaux, dentistes et cliniques dans le choix de leurs outils, le classement des dossiers et la formation des équipes."
   },
   "ar": {
-    "title": "إنفونكسوس | استشارات وحلول رقمية لقطاع الصحة بالمغرب",
+    "title": "إنفونكسوس | استشارات رقمية للعيادات الطبية بمراكش",
     "nav": {
       "accueil": "الرئيسية",
       "expertises": "الخدمات",
@@ -255,7 +258,8 @@ export const translations = {
       "logiciel": "البرنامج",
       "entreprise": "عن الشركة",
       "contact": "التواصل",
-      "devis": "الأسعار"
+      "devis": "الأسعار",
+      "resultats": "اختبار النموذج"
     },
     "common": {
       "contact": "تواصلوا معنا",
@@ -460,7 +464,8 @@ export const translations = {
       "alt": "لوحة القيادة التجريبية وتعرض سبعة مواعيد ومريضتين في قاعة الانتظار ومسودة وصفة طبية.",
       "zoom": "تكبير الشاشة",
       "close": "إغلاق المعاينة",
-      "estimate": "تقدير تكلفة البرنامج"
+      "estimate": "تقدير تكلفة البرنامج",
+      "proof": "عرض المسار بنقرتين"
     },
     "company": {
       "label": "عن الشركة · مراكش",
@@ -489,7 +494,8 @@ export const translations = {
       "role": "اللقاء الأول",
       "scope": "ندرس معكم مثالاً افتراضياً بالعربية أو الفرنسية ونحدّد المهمة التي ترغبون في تبسيطها والأشخاص المعنيين بها.",
       "method": "كيف تتم المواكبة؟"
-    }
+    },
+    "description": "تواكب إنفونكسوس بمراكش العيادات الطبية وعيادات الأسنان والمصحات في اختيار الأدوات الرقمية وتنظيم الملفات وتكوين الفرق."
   }
 };
 
@@ -512,7 +518,12 @@ export function LanguageProvider({ children }) {
     }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = translations[lang].title;
+    const page = translations[lang];
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", page.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", page.description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang + "_MA");
   }, [lang]);
 
   return (

@@ -1,8 +1,10 @@
 """Après npm run build, lancer python3 tests/smoke.py avec Playwright et Chromium."""
 
+import json
 import os
 import re
 import unicodedata
+from urllib.parse import parse_qs, urlparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -69,8 +71,13 @@ def scenario(browser, origin, width, language):
         expect(item("mobile-menu")).to_be_hidden()
 
     assert page.locator("main > section").evaluate_all("(els) => els.map(e => e.id)") == [
-        "accueil", "expertises", "devis", "specialites", "logiciel", "entreprise", "contact"
+        "accueil", "expertises", "devis", "specialites", "logiciel", "entreprise", "resultats", "contact"
     ]
+    org = json.loads(page.locator('script[type="application/ld+json"]').text_content())
+    assert org["@type"] == "Organization" and org["address"]["addressLocality"] == "Marrakech"
+    assert len(org["hasOfferCatalog"]["itemListElement"]) == 2
+    assert "noindex" in page.locator('meta[name=robots]').get_attribute("content")
+    assert ("مراكش" if language == "ar" else "Marrakech") in page.title()
     expect(page.locator("#application")).to_have_count(0)
     expect(item("hero-whatsapp")).to_have_attribute("href", "https://wa.me/212705034031")
     assert not re.search(r"Demander une démo|Découvrir ce module|Fonctionnalités|Module choisi|استكشاف هذا القسم",
@@ -106,9 +113,57 @@ def scenario(browser, origin, width, language):
         }""", arg=target, timeout=5000)
 
     navigate("hero-cta-discover", "expertises")
+    item("devis-structure").select_option("dentaire")
+    expect(item("estimate-software")).to_have_count(0)
+    expect(item("devis-service").locator('option[value="logiciel"]')).to_have_count(0)
+    item("devis-service").select_option("stockage")
+    expect(item("quote-initial")).to_have_count(0)
+    navigate("devis-cta", "contact")
+    check_selection("dentaire", "stockage")
+    expect(item("contact-brief")).to_be_visible()
+    item("contact-remove-brief").click()
+    expect(item("contact-brief")).to_have_count(0)
+    navigate("software-budget", "devis")
+    expect(item("devis-structure")).to_have_value("gynecologie")
+    expect(item("quote-initial")).to_contain_text("5 900")
+    item("option-model").check()
+    expect(item("quote-initial")).to_contain_text("6 200")
+    item("option-support").check()
+    expect(item("quote-annual")).to_contain_text("1 200")
+    draft = urlparse(item("devis-whatsapp").get_attribute("href"))
+    assert draft.netloc == "wa.me" and draft.path == "/212705034031"
+    content = normalized(parse_qs(draft.query)["text"][0])
+    assert "6 200" in content and "1 200" in content
+    expect(item("quote-initial")).to_contain_text("6 200")
+    item("plan-custom").check()
+    expect(item("option-model")).to_have_count(0)
+    item("devis-postes").select_option("3")
+    expect(item("quote-initial")).to_contain_text("8 500")
+    item("devis-postes").select_option("6")
+    expect(item("quote-initial")).to_have_count(0)
+    item("devis-reset").click()
+    expect(item("devis-service")).to_have_value("accompagnement")
+    expect(item("option-support")).to_have_count(0)
+    navigate("see-proof", "resultats")
+    for step, asset in ((1, "dossier"), (0, "fiche")):
+        item(f"proof-step-{step}").click()
+        expect(item(f"proof-step-{step}")).to_have_attribute("aria-pressed", "true")
+        expect(item("zoom-evidence").locator("img")).to_have_attribute("src", re.compile(asset))
+    item("zoom-evidence").click()
+    expect(page.locator("dialog[open]")).to_be_visible()
+    page.keyboard.press("Escape")
+    item("proof-method").locator("summary").click()
+    expect(item("proof-method").locator("tbody tr")).to_have_count(4)
+    with page.expect_download() as downloaded:
+        item("pilot-download").click()
+    assert len(downloaded.value.path().read_text(encoding="utf-8-sig").splitlines()) == 4
+    navigate("pilot-cta", "contact")
+    check_selection("gynecologie", "presentation")
+    expect(item("contact-brief")).to_be_visible()
     item("logo-home-button").click()
     page.wait_for_function("window.scrollY < 1 && !document.documentElement.classList.contains('lenis-scrolling')")
     navigate("hero-cta-contact", "contact")
+    expect(page.locator("#contact-heading")).to_be_focused()
     check_selection("", "")
     item("dental-example").click()
     results = set()
@@ -220,6 +275,20 @@ def scenario(browser, origin, width, language):
     assert len(submissions) == 2
     for submission in submissions:
         assert submission == {**data, "specialite": "dentaire", "sujet": "stockage", "website": ""}
+    item("estimate-software").click()
+    item("option-session").check()
+    navigate("devis-cta", "contact")
+    check_selection("gynecologie", "logiciel")
+    expect(item("contact-brief")).to_contain_text("6 400")
+    brief = item("contact-brief").locator("p").inner_text()
+    for field in ("nom", "telephone", "message"):
+        item("contact-input-" + field).fill(data[field])
+    with page.expect_response(origin + "/api/contact", timeout=5000) as response:
+        submit.click()
+    assert response.value.status == 200 and len(submissions) == 3
+    assert submissions[2]["message"] == brief + "\n\n" + data["message"]
+    assert set(submissions[2]) == set(submissions[0])
+    expect(item("contact-brief")).to_have_count(0)
     assert not errors, errors
     context.close()
     print(f"OK — {width}px, {language}, services, spécialités, prototype, exemple interactif, FAQ et formulaire simulé")

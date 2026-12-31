@@ -22,7 +22,7 @@ export default function Footer() {
             </button>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-blue-100/85">{t.footer.tagline}</p>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-instagram"
-              aria-label={`${t.footer.social} · Instagram INFONEXUS`} className={`${linkStyle} mt-2`}>
+              aria-label={`@infonexus.ma · Instagram · ${t.footer.social}`} className={`${linkStyle} mt-2`}>
               <Instagram className={iconStyle} aria-hidden="true" />
               <span dir="ltr">@infonexus.ma</span>
             </a>
@@ -30,12 +30,12 @@ export default function Footer() {
           <nav aria-labelledby="footer-nav">
             <h2 id="footer-nav" className="mb-2 text-base font-bold">{t.footer.navTitle}</h2>
             <ul>
-              {NAV_ITEMS.map((item) => (
+              {[...NAV_ITEMS, { key: "resultats", href: "#resultats" }].map((item) => (
                 <li key={item.href}>
-                  <button type="button" data-testid={`footer-nav-${item.href.replace("#", "")}`}
-                    onClick={() => scrollToId(item.href)} className={linkStyle}>
+                  <a href={item.href} data-testid={`footer-nav-${item.href.replace("#", "")}`}
+                    onClick={e => { e.preventDefault(); scrollToId(item.href); }} className={linkStyle}>
                     {t.nav[item.key]}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

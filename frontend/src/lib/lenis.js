@@ -15,6 +15,10 @@ export function initLenis() {
 export function scrollToId(id) {
   const el = document.querySelector(id);
   if (!el) return;
+  // Reprendre le parcours clavier dans la section choisie.
+  const heading = el.querySelector("h1, h2, h3") || el;
+  if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
   // Une visite dépliée ou un déplacement au clavier peut modifier le défilement natif.
   const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 76);
   if (lenis) {

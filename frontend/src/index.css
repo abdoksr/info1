@@ -136,3 +136,17 @@ html:has(dialog[open]) { overflow: hidden; }
     #project-print h2 { font-size: 20pt; font-weight: 800; color: #0964bb; }
     #project-print h3 { font-size: 17pt; font-weight: 700; margin-top: 20pt; }
 }
+
+main :is(h1,h2,h3)[tabindex="-1"]:focus-visible {
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+@media (min-width:1024px) {
+    #accueil nav button { max-width: 100%; }
+}
+html[lang=ar] main p { line-height: 1.8; }
+@media (max-width: 639px) {
+    #devis label select { font-size: 1rem; }
+    #devis .primary-action { white-space: normal; }
+    #contact select { padding-inline-end: 1.75rem; }
+}

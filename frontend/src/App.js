@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { initLenis, scrollToId } from "@/lib/lenis";
 import { LanguageProvider } from "@/lib/i18n";
 import Quote from "@/components/landing/Quote";
+import Evidence from "@/components/landing/Evidence";
 import Company from "@/components/landing/Company";
 import Software from "@/components/landing/Software";
 import Header from "@/components/landing/Header";
@@ -18,7 +19,20 @@ function App() {
   const [exampleOpen, setExampleOpen] = useState(false);
   const [priceRequest, setPriceRequest] = useState(0);
   const [request, setRequest] = useState(null);
-  useEffect(() => initLenis(), []);
+  useEffect(() => {
+    const dispose = initLenis();
+    function visitAnchor() {
+      const id = window.location.hash;
+      if (/^#[a-z]+$/.test(id) && document.getElementById(id.slice(1))) scrollToId(id);
+    }
+    const timer = requestAnimationFrame(visitAnchor);
+    window.addEventListener("hashchange", visitAnchor);
+    return () => {
+      cancelAnimationFrame(timer);
+      dispose?.();
+      window.removeEventListener("hashchange", visitAnchor);
+    };
+  }, []);
   useEffect(() => {
     if (!exampleOpen) return;
     const id = requestAnimationFrame(() => {
@@ -48,6 +62,7 @@ function App() {
           }} onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
           {exampleOpen && <Application onContact={contact} />}
           <Company onContact={contact} />
+          <Evidence onContact={contact} />
           <Contact request={request} />
         </main>
         <Footer />

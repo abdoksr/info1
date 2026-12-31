@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, Printer } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Printer, MessageCircle } from "lucide-react";
 import { useI18n, translations } from "@/lib/i18n";
+import { WHATSAPP_URL } from "@/lib/siteData";
 import { estimate, rates } from "@/lib/budget.mjs";
 
 const copy = {
@@ -10,21 +11,21 @@ const copy = {
     structure: "Activité", service: "Votre besoin", seats: "Postes de travail", many: "6 ou plus",
     offers: { accompagnement: "Conseil et choix des outils", stockage: "Classement et stockage", logiciel: "Logiciel de gynécologie" },
     plan: "Licence locale envisagée", standard: "Standard", custom: "Sur mesure",
-    choose: "Estimer le logiciel de gynécologie", from: "Dès", currency: "DH",
-    conditions: "Prix indicatifs de décembre 2026, hors matériel. Les taxes, le nombre de postes compatibles et les délais seront précisés au devis.",
-    preview: "En développement · Estimation indicative", terms: "Installation et formation initiale prévues, jusqu’à deux postes après validation technique. Aucun abonnement obligatoire pour la licence locale envisagée.",
+    choose: "Logiciel de gynécologie en développement", from: "Dès", currency: "DH",
+    conditions: "Tarifs indicatifs de décembre 2026, hors matériel. Taxes, compatibilité et délais à confirmer au devis.",
+    preview: "En développement · Estimation indicative", terms: "Installation et formation initiale prévues, jusqu’à deux postes après validation technique. Chaque poste au-delà du deuxième est estimé à 1 000 DH, sous réserve de compatibilité. Aucun abonnement obligatoire pour cette licence.",
     customText: "La base Standard est incluse. Les adaptations à prévoir seront chiffrées ensemble, sans compter deux fois une option.",
     model: "Un modèle d’ordonnance personnalisé", session: "Une séance de formation en plus", support: "Assistance facultative", yearly: "par an",
     extras: "Postes au-delà des deux premiers", initial: "Budget initial estimé", example: "Licence locale de gynécologie",
     separate: "Le coût annuel reste séparé de l’achat initial.", compare: "Voir les options d’intervention",
     local: "Intervention à distance dès 250 DH ou sur place à Marrakech dès 500 DH, par intervention convenue. Migration et stockage externe sur étude.",
-    large: "Une étude de la configuration est nécessaire à partir de six postes. Les tarifs unitaires restent indicatifs.",
+    large: "Pour six postes ou plus, demandez un chiffrage adapté à votre configuration.",
     customPrice: "Sur devis", included: "Ce que vous recevez", decide: "À préciser avant le devis",
     accompagnement: ["Un état des lieux de vos outils", "Un plan d’action par ordre de priorité", "Les logiciels en place et les tâches qui se répètent."],
     stockage: ["Un modèle de classement pour votre équipe", "Une estimation de la capacité nécessaire", "Le volume actuel et les types de fichiers à conserver. L’hébergement est exclu."],
     factors: "Le prix dépend du nombre de postes, du travail à réaliser et de la formation souhaitée. Nous précisons le délai et le coût sur le devis.",
     cta: "Préparer ma demande", softwareCta: "Discuter de cette estimation", print: "Imprimer la fiche",
-    summary: "Mon projet", reset: "Réinitialiser", offer: "Formule", quote: "Périmètre à confirmer",
+    summary: "Mon projet", reset: "Réinitialiser", wa: "Préparer un message WhatsApp", quote: "Périmètre à confirmer",
   },
   ar: {
     label: "الأسعار وعروض الأسعار", title: "ما الميزانية المتوقعة؟",
@@ -32,9 +33,9 @@ const copy = {
     structure: "النشاط", service: "الخدمة المطلوبة", seats: "عدد أجهزة العمل", many: "6 أو أكثر",
     offers: { accompagnement: "الاستشارة واختيار الأدوات", stockage: "تنظيم الملفات وتقدير السعة", logiciel: "برنامج طب النساء" },
     plan: "الرخصة المحلية المقترحة", standard: "الأساسية", custom: "حسب الطلب",
-    choose: "تقدير تكلفة برنامج طب النساء", from: "ابتداءً من", currency: "درهم",
+    choose: "برنامج طب النساء قيد التطوير", from: "ابتداءً من", currency: "درهم",
     conditions: "أسعار تقريبية لشهر دجنبر 2026 لا تشمل الأجهزة. تحدد الضرائب وعدد الأجهزة المتوافقة والآجال في عرض السعر.",
-    preview: "قيد التطوير · ميزانية تقريبية", terms: "تشمل الصيغة المقترحة التثبيت والتكوين الأولي على جهازين كحد أقصى بعد التحقق التقني. لا تتطلب الرخصة المحلية المقترحة اشتراكاً إجبارياً.",
+    preview: "قيد التطوير · ميزانية تقريبية", terms: "تشمل الصيغة المقترحة التثبيت والتكوين الأولي على جهازين كحد أقصى بعد التحقق التقني. تُقدّر تكلفة كل جهاز إضافي بعد الجهاز الثاني بألف درهم بشرط التوافق. لا تتطلب الرخصة اشتراكاً إجبارياً.",
     customText: "تشمل هذه الصيغة العرض الأساسي. تُحدّد كلفة التعديلات بالتشاور معكم دون احتساب أي خيار مرتين.",
     model: "تخصيص نموذج وصفة واحد", session: "حصة تكوين إضافية", support: "دعم اختياري", yearly: "سنوياً",
     extras: "الأجهزة الإضافية بعد الجهازين الأولين", initial: "تقدير التكلفة الأولية", example: "رخصة محلية لطب النساء",
@@ -46,7 +47,7 @@ const copy = {
     stockage: ["نموذج تصنيف مناسب لفريقكم", "تقدير لسعة التخزين المطلوبة", "الحجم الحالي وأنواع الملفات المراد الاحتفاظ بها. لا تشمل الخدمة استضافة الملفات."],
     factors: "تتحدد التكلفة حسب عدد الأجهزة والعمل المطلوب والتكوين المرغوب. نوضّح المدة والسعر في عرض السعر.",
     cta: "تحضير طلبي", softwareCta: "مناقشة هذا التقدير", print: "طباعة الملخص",
-    summary: "مشروعي", reset: "إعادة الضبط", offer: "الصيغة", quote: "نطاق العمل المقترح",
+    summary: "مشروعي", reset: "إعادة الضبط", wa: "تحضير رسالة على WhatsApp", quote: "نطاق العمل المقترح",
   },
 };
 
@@ -60,8 +61,10 @@ function summary(form, lang, cost) {
     c.seats + " · " + (form.seats === "6" ? c.many : form.seats)];
   if (form.service !== "logiciel") return [...lines, c.customPrice, ...c[form.service].slice(0, 2)].join("\n");
   lines.push(c.preview, c[form.plan]);
-  if (form.model && form.plan === "standard") lines.push(c.model);
-  if (form.session) lines.push(c.session);
+  if (cost) lines.push(c.plan + " · " + money(cost.base,lang));
+  if (cost?.extras) lines.push(c.extras + " · " + money(cost.extras,lang));
+  if (form.model && form.plan === "standard") lines.push(c.model + " · " + money(rates.model,lang));
+  if (form.session) lines.push(c.session + " · " + money(rates.session,lang));
   if (cost) lines.push(c.initial + " · " + c.from + " " + money(cost.initial, lang));
   else lines.push(c.large);
   if (form.support) lines.push(c.support + " · " + money(rates.support, lang) + " " + c.yearly);
@@ -85,6 +88,9 @@ export default function Quote({ onContact, startSoftware }) {
   const c = copy[lang];
   const [form,setForm] = useState(() => startSoftware ? {...initial,service:"logiciel",specialite:"gynecologie"} : initial);
   const isApp = form.service === "logiciel";
+  const canEstimate = !form.specialite || form.specialite === "gynecologie";
+  const offers = { ...c.offers };
+  if (!canEstimate) delete offers.logiciel;
   const price = isApp ? estimate(form) : null;
   const set = values => setForm(previous => ({...previous,...values}));
   function changeService(service) {
@@ -109,7 +115,7 @@ export default function Quote({ onContact, startSoftware }) {
             <Choice id="structure" title={c.structure} value={form.specialite} options={t.contact.options.specialite} onChange={changeActivity} />
             <Choice id="postes" title={c.seats} value={form.seats} options={seats} onChange={seats => set({seats})} />
             <div className="sm:col-span-2">
-              <Choice id="service" title={c.service} value={form.service} options={c.offers} onChange={changeService} />
+              <Choice id="service" title={c.service} value={form.service} options={offers} onChange={changeService} />
             </div>
           </div>
           {isApp ? (
@@ -131,12 +137,12 @@ export default function Quote({ onContact, startSoftware }) {
                 </label>
               ))}
             </fieldset>
-          ) : (
+          ) : canEstimate ? (
             <button type="button" className="mt-4 text-start flex items-center gap-2 min-h-11 text-sm font-bold text-azure hover:text-navy" data-testid="estimate-software"
               onClick={() => changeService("logiciel")}>{c.choose} · {c.from.toLocaleLowerCase("fr")} {format(rates.standard)}
               <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
             </button>
-          )}
+          ) : null}
         </div>
         <div className="rounded-2xl bg-[#082440] text-white px-5 sm:px-8 py-7 sm:py-8 self-start min-w-0">
           <div aria-live="polite" aria-atomic="true" data-testid="quote-result">
@@ -176,6 +182,11 @@ export default function Quote({ onContact, startSoftware }) {
             <button type="button" data-testid="devis-cta" onClick={attach} className="min-h-12 rounded-lg bg-white hover:bg-blue-50 text-navy font-bold text-sm inline-flex items-center gap-2 px-4 py-2">
               {isApp ? c.softwareCta : c.cta}<ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
             </button>
+            <a data-testid="devis-whatsapp" href={WHATSAPP_URL + "?text=" + encodeURIComponent(summary(form,lang,price))}
+              target="_blank" rel="noopener noreferrer" aria-label={c.wa} title={c.wa}
+              className="min-h-11 inline-flex items-center gap-2 text-sm font-semibold text-blue-100 hover:text-white">
+              <MessageCircle aria-hidden="true" className="h-4 w-4" /> WhatsApp
+            </a>
             <button type="button" data-testid="devis-print" onClick={() => {
               document.body.classList.add("print-brief");
               try { window.print(); } finally { document.body.classList.remove("print-brief"); }
