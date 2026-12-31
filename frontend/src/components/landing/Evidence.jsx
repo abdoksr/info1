@@ -1,3 +1,4 @@
+import Trial from "./Trial";
 import { useState } from "react";
 import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
@@ -105,6 +106,7 @@ export default function Evidence({ onContact }) {
             </a>
           </div>
         </aside>
+        <Trial tasks={c.tasks} headers={c.headers} />
       </div>
     </section>
   );
