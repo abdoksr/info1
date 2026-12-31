@@ -7,6 +7,7 @@ const OPTIONS = {
   specialite: {
     "": "",
     dentaire: "Médecine dentaire",
+    clinique: "Clinique",
     gynecologie: "Gynécologie et obstétrique",
     autre: "Autre spécialité",
   },

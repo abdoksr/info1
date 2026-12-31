@@ -126,3 +126,13 @@ html:has(dialog[open]) { overflow: hidden; }
     #accueil .primary-action { padding-inline: .875rem; }
     #accueil a { padding-inline: .75rem; }
 }
+
+@media print {
+    body.print-brief .App > :not(main),
+    body.print-brief main > :not(#devis),
+    body.print-brief #devis > :not(#project-print) { display:none !important; }
+    body.print-brief #project-print { display:block; padding: 2rem; }
+    #project-print p { white-space: pre-line; font-size: 13pt; margin-top: 16pt; line-height: 1.65; }
+    #project-print h2 { font-size: 20pt; font-weight: 800; color: #0964bb; }
+    #project-print h3 { font-size: 17pt; font-weight: 700; margin-top: 20pt; }
+}

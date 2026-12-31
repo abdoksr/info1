@@ -69,7 +69,7 @@ def scenario(browser, origin, width, language):
         expect(item("mobile-menu")).to_be_hidden()
 
     assert page.locator("main > section").evaluate_all("(els) => els.map(e => e.id)") == [
-        "accueil", "expertises", "specialites", "logiciel", "entreprise", "contact"
+        "accueil", "expertises", "devis", "specialites", "logiciel", "entreprise", "contact"
     ]
     expect(page.locator("#application")).to_have_count(0)
     expect(item("hero-whatsapp")).to_have_attribute("href", "https://wa.me/212705034031")

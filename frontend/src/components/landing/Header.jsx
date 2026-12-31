@@ -57,7 +57,7 @@ export default function Header() {
           <Brand />
         </button>
 
-        <div className="hidden lg:flex items-center gap-1 xl:gap-3">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
           {NAV_ITEMS.filter(item => item.key !== "contact").map((item) => (
             <button
               key={item.href}
@@ -71,12 +71,12 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="hidden lg:flex items-center gap-1 xl:gap-3">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
           <LanguageToggle />
           <a
             data-testid="header-phone-link"
             href={`tel:${PHONE_TEL}`}
-            className="hidden xl:flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
+            className="hidden 2xl:flex items-center gap-2 text-sm font-semibold text-navy hover:text-azure transition-colors duration-200 whitespace-nowrap"
           >
             <Phone className="h-4 w-4" strokeWidth={2.2} />
             <span dir="ltr">{PHONE_DISPLAY}</span>

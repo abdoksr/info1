@@ -3,6 +3,7 @@ import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import { initLenis, scrollToId } from "@/lib/lenis";
 import { LanguageProvider } from "@/lib/i18n";
+import Quote from "@/components/landing/Quote";
 import Company from "@/components/landing/Company";
 import Software from "@/components/landing/Software";
 import Header from "@/components/landing/Header";
@@ -15,6 +16,7 @@ import Footer from "@/components/landing/Footer";
 
 function App() {
   const [exampleOpen, setExampleOpen] = useState(false);
+  const [priceRequest, setPriceRequest] = useState(0);
   const [request, setRequest] = useState(null);
   useEffect(() => initLenis(), []);
   useEffect(() => {
@@ -26,8 +28,8 @@ function App() {
     return () => cancelAnimationFrame(id);
   }, [exampleOpen]);
 
-  function contact(specialite, sujet = "") {
-    setRequest({ specialite, sujet });
+  function contact(specialite, sujet = "", brief = "") {
+    setRequest({ specialite, sujet, brief });
     scrollToId("#contact");
   }
 
@@ -38,8 +40,12 @@ function App() {
         <main id="contenu">
           <Hero onContact={contact} />
           <Expertise onContact={contact} />
+          <Quote onContact={contact} key={priceRequest} startSoftware={priceRequest > 0} />
           <Specialties onContact={contact} />
-          <Software onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
+          <Software onEstimate={() => {
+            setPriceRequest(n => n + 1);
+            requestAnimationFrame(() => scrollToId("#devis"));
+          }} onContact={contact} open={exampleOpen} onToggle={() => setExampleOpen(!exampleOpen)} />
           {exampleOpen && <Application onContact={contact} />}
           <Company onContact={contact} />
           <Contact request={request} />

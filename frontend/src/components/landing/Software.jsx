@@ -35,7 +35,7 @@ function Preview({ copy, source }) {
   );
 }
 
-export default function Software({ open, onToggle, onContact }) {
+export default function Software({ open, onToggle, onContact, onEstimate }) {
   const { t, isRTL } = useI18n();
   const copy = t.software;
   return (
@@ -53,8 +53,12 @@ export default function Software({ open, onToggle, onContact }) {
             {t.application.presentation} <ArrowRight className="h-4 w-4 rtl:rotate-180 shrink-0" aria-hidden="true" />
           </button>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">{copy.guided}</p>
+          <button type="button" data-testid="software-budget" onClick={onEstimate}
+            className="mt-4 flex min-h-11 items-center gap-2 text-start font-bold text-sm text-azure hover:text-navy">
+            {copy.estimate} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+          </button>
           <button type="button" data-testid="example-toggle" onClick={onToggle} aria-expanded={open}
-            aria-controls={open ? "application" : undefined} className="mt-3 py-2.5 inline-flex items-center gap-2 text-start font-bold text-sm text-azure hover:text-navy">
+            aria-controls={open ? "application" : undefined} className="py-2.5 inline-flex items-center gap-2 text-start font-bold text-sm text-azure hover:text-navy">
             {open ? copy.hide : copy.show}
             <ChevronDown aria-hidden="true" className={"w-4 h-4 shrink-0 " + (open ? "rotate-180" : "")} />
           </button>

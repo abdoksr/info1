@@ -10,33 +10,68 @@ import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 const emptyForm = { nom: "", etablissement: "", specialite: "", sujet: "", telephone: "", message: "", website: "" };
+const MAX_MESSAGE = 3000;
 const offlinePreview = window.location.protocol === "file:" ||
   document.querySelector('meta[name="offline-preview"]') !== null;
 
 const fieldStyle = "h-11 rounded-lg border-slate-300 bg-white shadow-none focus-visible:ring-azure focus-visible:border-azure";
 const labelStyle = "block text-sm font-semibold leading-5 text-slate-800";
 
+const guidance = {
+  fr: {
+    summary: "Résumé joint à votre demande",
+    remove: "Retirer le résumé",
+    capacity: "Caractères disponibles pour votre message",
+    tooLong: "Le résumé et le message dépassent 3 000 caractères. Raccourcissez le message ou retirez le résumé.",
+
+  },
+  ar: {
+    summary: "الملخّص المرفق بطلبكم",
+    remove: "حذف الملخّص",
+    capacity: "عدد الأحرف المتبقية لرسالتكم",
+    tooLong: "يتجاوز مجموع أحرف الرسالة والملخّص 3000 حرف. اختصروا الرسالة أو احذفوا الملخّص.",
+
+  },
+};
+
 export default function Contact({ request }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const copy = guidance[lang];
   const [form, setForm] = useState(emptyForm);
+  const [brief, setBrief] = useState("");
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
 
   useEffect(() => {
     if (!request) return;
-    setForm(previous => ({ ...previous, ...request }));
+    const { specialite = "", sujet = "", brief = "" } = request;
+    setForm(previous => ({ ...previous, specialite, sujet }));
+    setBrief(brief);
     setFeedback("");
   }, [request]);
+
+  const summary = (typeof brief === "string" ? brief : brief?.[lang] || "").trim();
+  const prefix = summary ? summary + "\n\n" : "";
+  const messageLimit = Math.max(0, MAX_MESSAGE - prefix.length);
+  // Ne jamais tronquer une saisie si un nouveau résumé ou un changement de langue la rend trop longue.
+  const overLimit = prefix.length + form.message.length > MAX_MESSAGE;
+
+  function removeBrief() {
+    setBrief("");
+    setFeedback("");
+    document.getElementById("message")?.focus({ preventScroll: true });
+  }
 
   const update = (k) => (e) => {
     const value = e.target.value;
     setFeedback("");
+    if (k === "specialite" || k === "sujet") setBrief("");
     setForm((previous) => ({ ...previous, [k]: value }));
   };
 
   const submit = async (e) => {
     e.preventDefault();
-    if (loading || offlinePreview) return;
+    if (loading || offlinePreview || overLimit) return;
     const phone = form.telephone.replace(/[\s().-]/gu, "");
     if (!form.nom.trim() || !/^\+?[0-9٠-٩۰-۹]{7,15}$/.test(phone)) {
       setFeedback("validationError");
@@ -50,7 +85,7 @@ export default function Contact({ request }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, message: prefix + form.message }),
         signal: controller.signal,
         redirect: "error",
       });
@@ -60,6 +95,7 @@ export default function Contact({ request }) {
       setFeedback("success");
       toast.success(t.contact.success);
       setForm(emptyForm);
+      setBrief("");
     } catch {
       setFeedback("error");
     } finally {
@@ -163,20 +199,40 @@ export default function Contact({ request }) {
               ))}
             </div>
             {form.sujet === "presentation" && <p className="text-sm leading-relaxed text-slate-600">{t.application.explanation}</p>}
+            {summary && (
+              <div data-testid="contact-brief" className="min-w-0 rounded-xl bg-blue-50 px-4 pt-3 pb-1 text-sm leading-relaxed text-slate-700">
+                <h4 className="font-bold text-navy">{copy.summary}</h4>
+                <p dir="auto" className="mt-1 whitespace-pre-line [overflow-wrap:anywhere]">{summary}</p>
+                <button type="button" disabled={loading} onClick={removeBrief} data-testid="contact-remove-brief"
+                  className="min-h-10 text-start text-xs font-bold text-azure underline underline-offset-4 hover:text-navy disabled:opacity-50">
+                  {copy.remove}
+                </button>
+              </div>
+            )}
             <div className="space-y-1.5">
               <Label htmlFor="message" className={labelStyle}>{c.fields.message}</Label>
               <Textarea
-                id="message" name="message" disabled={loading} maxLength={3000} aria-describedby="contact-privacy"
+                id="message" name="message" disabled={loading} maxLength={messageLimit} aria-invalid={overLimit}
+                aria-describedby={summary ? "contact-privacy contact-message-capacity" : "contact-privacy"}
                 data-testid="contact-input-message" value={form.message} onChange={update("message")}
                 placeholder={c.placeholders.message} className={`${fieldStyle} min-h-[88px] resize-y`}
               />
+              {summary && (
+                <p id="contact-message-capacity" data-testid="contact-message-capacity"
+                  role={overLimit ? "alert" : undefined}
+                  className={overLimit ? "text-sm font-semibold text-red-700" : "text-xs text-slate-600"}>
+                  {overLimit ? copy.tooLong : <>{copy.capacity} · <bdi>{messageLimit - form.message.length}</bdi></>}
+                </p>
+              )}
             </div>
-            <p id="contact-privacy" className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-600">
+            <div className="flex gap-2 text-[0.8125rem] leading-relaxed text-slate-600">
               <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-azure" aria-hidden="true" />
-              {c.privacy}
-            </p>
+              <div>
+                <p id="contact-privacy">{c.privacy}</p>
+              </div>
+            </div>
             <button
-              type="submit" data-testid="contact-submit-button" disabled={loading || offlinePreview}
+              type="submit" data-testid="contact-submit-button" disabled={loading || offlinePreview || overLimit}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-azure px-4 py-3 text-sm font-semibold text-white transition-colors enabled:hover:bg-navy disabled:cursor-not-allowed disabled:bg-slate-500"
             >
               {loading ? (

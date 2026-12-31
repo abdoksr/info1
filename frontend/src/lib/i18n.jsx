@@ -9,7 +9,8 @@ export const translations = {
       "specialites": "Spécialités",
       "logiciel": "Logiciel",
       "entreprise": "L’entreprise",
-      "contact": "Contact"
+      "contact": "Contact",
+      "devis": "Tarifs"
     },
     "common": {
       "contact": "Nous contacter",
@@ -160,7 +161,7 @@ export const translations = {
         "nom": "Votre nom",
         "etablissement": "Cabinet ou établissement",
         "telephone": "Téléphone professionnel",
-        "specialite": "Votre spécialité",
+        "specialite": "Votre activité",
         "sujet": "Objet de la demande",
         "message": "Message (facultatif)"
       },
@@ -169,6 +170,7 @@ export const translations = {
           "": "À préciser",
           "dentaire": "Médecine dentaire",
           "gynecologie": "Gynécologie-obstétrique",
+          "clinique": "Clinique",
           "autre": "Autre spécialité"
         },
         "sujet": {
@@ -232,7 +234,8 @@ export const translations = {
       "caption": "Tableau de bord du prototype · Données fictives",
       "alt": "Tableau de bord de démonstration avec sept rendez-vous, deux patientes en salle d’attente et un brouillon d’ordonnance.",
       "zoom": "Agrandir l’écran",
-      "close": "Fermer l’aperçu"
+      "close": "Fermer l’aperçu",
+      "estimate": "Estimer le budget du logiciel"
     },
     "company": {
       "label": "L’entreprise · Marrakech",
@@ -271,7 +274,8 @@ export const translations = {
       "specialites": "التخصصات",
       "logiciel": "البرنامج",
       "entreprise": "عن الشركة",
-      "contact": "التواصل"
+      "contact": "التواصل",
+      "devis": "الأسعار"
     },
     "common": {
       "contact": "تواصلوا معنا",
@@ -422,7 +426,7 @@ export const translations = {
         "nom": "الاسم الكامل",
         "etablissement": "العيادة أو المؤسسة",
         "telephone": "هاتف العمل",
-        "specialite": "تخصصكم",
+        "specialite": "نشاطكم",
         "sujet": "موضوع الطلب",
         "message": "رسالة (اختيارية)"
       },
@@ -431,6 +435,7 @@ export const translations = {
           "": "تحديد التخصص",
           "dentaire": "طب الأسنان",
           "gynecologie": "طب النساء والتوليد",
+          "clinique": "مصحة",
           "autre": "تخصص آخر"
         },
         "sujet": {
@@ -494,7 +499,8 @@ export const translations = {
       "caption": "لوحة القيادة التجريبية · بيانات افتراضية",
       "alt": "لوحة القيادة التجريبية وتعرض سبعة مواعيد ومريضتين في قاعة الانتظار ومسودة وصفة طبية.",
       "zoom": "تكبير الشاشة",
-      "close": "إغلاق المعاينة"
+      "close": "إغلاق المعاينة",
+      "estimate": "تقدير تكلفة البرنامج"
     },
     "company": {
       "label": "عن الشركة · مراكش",

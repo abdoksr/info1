@@ -73,7 +73,7 @@ test("Envoi accepté en TLS avec adresse de destination fixe et contenu échapp�
 
 test("La spécialité et le sujet sont facultatifs et traduits séparément dans les deux formats", async () => {
   const specialites = {
-    "": "", dentaire: "Médecine dentaire", gynecologie: "Gynécologie et obstétrique", autre: "Autre spécialité",
+    "": "", dentaire: "Médecine dentaire", clinique: "Clinique", gynecologie: "Gynécologie et obstétrique", autre: "Autre spécialité",
   };
   const sujets = {
     "": "", accompagnement: "Accompagnement du cabinet", stockage: "Stockage des données",

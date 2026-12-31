@@ -8,6 +8,7 @@ export const LOGO_URL = logoImg;
 
 export const NAV_ITEMS = [
   { key: "expertises", href: "#expertises" },
+  { key: "devis", href: "#devis" },
   { key: "specialites", href: "#specialites" },
   { key: "logiciel", href: "#logiciel" },
   { key: "entreprise", href: "#entreprise" },
